@@ -1,0 +1,200 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    function isDayKey(value) {
+      return value is string && value.matches('^\\d{4}-\\d{2}-\\d{2}$');
+    }
+
+    function isWeekday(value) {
+      return value in ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'];
+    }
+
+    function isLevel(value) {
+      return value is int && value >= 1 && value <= 16;
+    }
+
+    function isValidVectorLevels(v) {
+      return v is map
+        && v.keys().hasOnly(['push', 'pull', 'legs', 'core'])
+        && isLevel(v.push)
+        && isLevel(v.pull)
+        && isLevel(v.legs)
+        && isLevel(v.core);
+    }
+
+    function isValidPendingRestDay(v) {
+      return v == null
+        || (v is map
+          && v.keys().hasOnly(['day', 'effectiveFromDayKey'])
+          && isWeekday(v.day)
+          && isDayKey(v.effectiveFromDayKey));
+    }
+
+    function isValidLadderPbValue(v) {
+      return v == null || (v is int && v >= 1);
+    }
+
+    function isValidLadderPbs(v) {
+      return v is map
+        && v.keys().hasOnly(['1', '2', '3', '4'])
+        && isValidLadderPbValue(v['1'])
+        && isValidLadderPbValue(v['2'])
+        && isValidLadderPbValue(v['3'])
+        && isValidLadderPbValue(v['4']);
+    }
+
+    function isValidLifetimeStats(v) {
+      return v is map
+        && v.keys().hasOnly(['push', 'pull', 'squat', 'rope'])
+        && v.push is int && v.push >= 0
+        && v.pull is int && v.pull >= 0
+        && v.squat is int && v.squat >= 0
+        && v.rope is int && v.rope >= 0;
+    }
+
+    function isValidSettings(v) {
+      return v is map
+        && v.keys().hasOnly([
+          'soundEnabled',
+          'hapticsEnabled',
+          'reducedMotion',
+          'combatAssist',
+          'reminderEnabled',
+          'reminderTime'
+        ])
+        && v.soundEnabled is bool
+        && v.hapticsEnabled is bool
+        && v.reducedMotion in ['auto', 'on', 'off']
+        && v.combatAssist is bool
+        && v.reminderEnabled is bool
+        && (v.reminderTime == null
+          || (v.reminderTime is string
+            && v.reminderTime.matches('^([01]\\d|2[0-3]):[0-5]\\d$')));
+    }
+
+    function isValidUserStats(d) {
+      return d.schemaVersion == 1
+        && isLevel(d.powerLevel)
+        && isLevel(d.calibratedStartingLevel)
+        && isValidVectorLevels(d.vectorLevels)
+        && d.clearedLevels is list
+        && d.clearedLevels.size() <= 16
+        && d.dailyCap is int && d.dailyCap >= 500 && d.dailyCap <= 15000
+        && d.bossXP is int && d.bossXP >= 0 && d.bossXP <= d.dailyCap
+        && d.bossEpochBaseXP is int && d.bossEpochBaseXP >= 0 && d.bossEpochBaseXP <= d.dailyCap
+        && d.lifetimeXP is int && d.lifetimeXP >= 0
+        && d.streak is int && d.streak >= 0
+        && (d.lastLoggedDate == null || isDayKey(d.lastLoggedDate))
+        && d.fatigueState in ['none', 'bean_offered', 'fatigued', 'cleared']
+        && d.fatigueXpDrained is int && d.fatigueXpDrained >= 0
+        && d.missedDayKeys is list
+        && d.excusedDayKeys is list
+        && d.restDays is list && d.restDays.size() == 1 && isWeekday(d.restDays[0])
+        && isValidPendingRestDay(d.pendingRestDay)
+        && d.senzuBeans is int && d.senzuBeans >= 0 && d.senzuBeans <= 3
+        && d.lastBeanStreakMilestone is int
+        && d.lastBeanStreakMilestone >= 0
+        && d.lastBeanStreakMilestone % 14 == 0
+        && d.zenkai_damage_buff_percent is int
+        && d.zenkai_damage_buff_percent >= 0
+        && d.zenkai_damage_buff_percent <= 25
+        && d.zenkai_damage_buff_percent % 5 == 0
+        && d.consecutive_limit_breaks is int
+        && d.consecutive_limit_breaks >= 0
+        && d.consecutive_limit_breaks <= 2
+        && d.bossesDefeated is int && d.bossesDefeated >= 0
+        && d.lv16Clears is int && d.lv16Clears >= 0 && d.lv16Clears <= d.bossesDefeated
+        && d.bossHP is int && d.bossHP >= 1000
+        && d.bossRegen is int && d.bossRegen >= 15 && d.bossRegen <= 300
+        && isValidLadderPbs(d.thursday_ladder_pb_seconds)
+        && isValidLifetimeStats(d.lifetime_stats)
+        && (d.lastRecalibratedAt == null || d.lastRecalibratedAt is timestamp)
+        && d.consentAcceptedAt is timestamp
+        && d.bossEpochStartedAt is timestamp
+        && d.limitBreakEpochStartedAt is timestamp
+        && d.createdAt is timestamp
+        && d.updatedAt is timestamp
+        && d.updatedAt >= d.createdAt
+        && d.analyticsOptIn is bool
+        && isValidSettings(d.settings);
+    }
+
+    function isValidSetLog(d, setId) {
+      return d.id is string && d.id == setId && d.id.size() > 0
+        && isDayKey(d.dayKey)
+        && d.exerciseId is string
+        && d.exerciseId.matches('^[a-z0-9]+(?:-[a-z0-9]+)*$')
+        && d.column in [
+          'push1',
+          'push2',
+          'pull',
+          'legs',
+          'core',
+          'rope',
+          'warmup',
+          'ladder',
+          'run',
+          'mobility',
+          'cardio'
+        ]
+        && (d.setIndex == null || (d.setIndex is int && d.setIndex >= 0 && d.setIndex <= 99))
+        && d.source in ['home', 'arena', 'makeup']
+        && d.xpAwarded is int && d.xpAwarded >= 0
+        && d.isPartial is bool
+        && d.isLimitBreak is bool
+        && d.deleted is bool
+        && !(d.isPartial && d.isLimitBreak)
+        && (d.reps == null
+          || (d.reps is int && d.reps >= 1
+            && d.targetReps is int && d.targetReps >= 1
+            && d.seconds == null))
+        && (d.seconds == null
+          || (d.seconds is int && d.seconds >= 1
+            && d.targetSeconds is int && d.targetSeconds >= 1
+            && d.reps == null))
+        && (d.exerciseId != 'sunday-run'
+          || (d.distanceKm is number && d.distanceKm > 0
+            && d.durationMinutes is number && d.durationMinutes > 0))
+        && (d.damageDealt == null || (d.damageDealt is int && d.damageDealt >= 1))
+        && (d.ladderElapsedSeconds == null
+          || (d.ladderElapsedSeconds is int && d.ladderElapsedSeconds >= 1))
+        && (d.makeupForDayKey == null || isDayKey(d.makeupForDayKey))
+        && (d.fightId == null || (d.fightId is string && d.fightId.size() > 0))
+        && d.createdAt is timestamp
+        && d.updatedAt is timestamp
+        && d.updatedAt >= d.createdAt;
+    }
+
+    match /user_stats/{uid} {
+      allow read: if isOwner(uid);
+      allow create: if isOwner(uid) && isValidUserStats(request.resource.data);
+      allow update: if isOwner(uid)
+        && isValidUserStats(request.resource.data)
+        && request.resource.data.calibratedStartingLevel == resource.data.calibratedStartingLevel
+        && request.resource.data.consentAcceptedAt == resource.data.consentAcceptedAt
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if isOwner(uid);
+
+      match /sets/{setId} {
+        allow read: if isOwner(uid);
+        allow create: if isOwner(uid) && isValidSetLog(request.resource.data, setId);
+        allow update: if isOwner(uid)
+          && isValidSetLog(request.resource.data, setId)
+          && request.resource.data.id == resource.data.id
+          && request.resource.data.dayKey == resource.data.dayKey
+          && request.resource.data.source == resource.data.source
+          && request.resource.data.createdAt == resource.data.createdAt;
+        allow delete: if isOwner(uid);
+      }
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
