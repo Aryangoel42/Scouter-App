@@ -18,6 +18,7 @@
     "services/**/*",
     "components/**/*",
     "screens/**/*",
+    "navigation/**/*",
     "content/**/*"
   ]
 }
