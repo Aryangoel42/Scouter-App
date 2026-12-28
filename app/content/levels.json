@@ -1,0 +1,2253 @@
+{
+  "version": 1,
+  "weekly": {
+    "restDayDefault": "SAT",
+    "warmupBonusXP": 25,
+    "mobilityXP": 25,
+    "ladderPbBonusXP": 150,
+    "warmup": [
+      {
+        "id": "warmup-high-knees",
+        "name": "High Knees",
+        "source": "2x25 High Knees",
+        "column": "warmup",
+        "sets": 2,
+        "reps": 25,
+        "perSide": false,
+        "primary": false
+      },
+      {
+        "id": "warmup-jumping-jacks",
+        "name": "Jumping Jacks",
+        "source": "2x25 Jumping Jacks",
+        "column": "warmup",
+        "sets": 2,
+        "reps": 25,
+        "perSide": false,
+        "primary": false
+      },
+      {
+        "id": "warmup-butt-kickers",
+        "name": "Butt Kickers",
+        "source": "2x25 Butt Kickers",
+        "column": "warmup",
+        "sets": 2,
+        "reps": 25,
+        "perSide": false,
+        "primary": false
+      }
+    ],
+    "thursdayLadder": [
+      {
+        "id": "ladder-jump-rope",
+        "name": "Jump Rope (Singles)",
+        "source": "60x3 Jump Ropes",
+        "column": "ladder",
+        "sets": 3,
+        "reps": 60,
+        "perSide": false,
+        "primary": false
+      },
+      {
+        "id": "ladder-sit-ups",
+        "name": "Sit-ups",
+        "source": "50x3 Sit-ups",
+        "column": "ladder",
+        "sets": 3,
+        "reps": 50,
+        "perSide": false,
+        "primary": false
+      },
+      {
+        "id": "ladder-leg-raises",
+        "name": "Leg Raises",
+        "source": "40x3 Leg Raises",
+        "column": "ladder",
+        "sets": 3,
+        "reps": 40,
+        "perSide": false,
+        "primary": false
+      },
+      {
+        "id": "ladder-mountain-climbers",
+        "name": "Mountain Climbers",
+        "source": "30x3 Mountain Climbers",
+        "column": "ladder",
+        "sets": 3,
+        "reps": 30,
+        "perSide": false,
+        "primary": false
+      },
+      {
+        "id": "ladder-double-unders",
+        "name": "Double Unders",
+        "source": "20x3 Double Unders",
+        "column": "ladder",
+        "sets": 3,
+        "reps": 20,
+        "perSide": false,
+        "primary": false,
+        "tier1Substitute": {
+          "name": "Singles",
+          "reps": 60
+        }
+      },
+      {
+        "id": "ladder-burpees",
+        "name": "Burpees",
+        "source": "10x3 Burpees",
+        "column": "ladder",
+        "sets": 3,
+        "reps": 10,
+        "perSide": false,
+        "primary": false
+      }
+    ]
+  },
+  "strikeBundles": {
+    "1": [
+      {
+        "label": "PUSH",
+        "move": "push",
+        "name": "Push-ups",
+        "reps": 10,
+        "dmgPerRep": 10,
+        "damage": 100
+      },
+      {
+        "label": "DIP",
+        "move": "dip",
+        "name": "Dips / tricep extensions",
+        "reps": 8,
+        "dmgPerRep": 10,
+        "damage": 80
+      },
+      {
+        "label": "PULL",
+        "move": "pull",
+        "name": "Pulls / rows",
+        "reps": 5,
+        "dmgPerRep": 10,
+        "damage": 50
+      },
+      {
+        "label": "ROPE",
+        "move": "rope",
+        "name": "Singles",
+        "reps": 100,
+        "dmgPerRep": 0.5,
+        "damage": 50
+      }
+    ],
+    "2": [
+      {
+        "label": "PUSH",
+        "move": "push",
+        "name": "Push-ups",
+        "reps": 10,
+        "dmgPerRep": 25,
+        "damage": 250
+      },
+      {
+        "label": "DIP",
+        "move": "dip",
+        "name": "Dips / sphinx",
+        "reps": 10,
+        "dmgPerRep": 25,
+        "damage": 250
+      },
+      {
+        "label": "PULL",
+        "move": "pull",
+        "name": "Pull-ups",
+        "reps": 5,
+        "dmgPerRep": 25,
+        "damage": 125
+      },
+      {
+        "label": "ROPE",
+        "move": "rope",
+        "name": "Double unders",
+        "reps": 25,
+        "dmgPerRep": 2,
+        "damage": 50
+      }
+    ],
+    "3": [
+      {
+        "label": "PUSH",
+        "move": "push",
+        "name": "Archer / pseudo-planche push-ups",
+        "reps": 8,
+        "dmgPerRep": 50,
+        "damage": 400
+      },
+      {
+        "label": "DIP",
+        "move": "dip",
+        "name": "Tiger bend / dips",
+        "reps": 8,
+        "dmgPerRep": 50,
+        "damage": 400
+      },
+      {
+        "label": "PULL",
+        "move": "pull",
+        "name": "L-pull / muscle-ups",
+        "reps": 5,
+        "dmgPerRep": 50,
+        "damage": 250
+      },
+      {
+        "label": "ROPE",
+        "move": "rope",
+        "name": "Double unders",
+        "reps": 50,
+        "dmgPerRep": 2,
+        "damage": 100
+      }
+    ],
+    "4": [
+      {
+        "label": "PUSH",
+        "move": "push",
+        "name": "HSPU / planche push-ups",
+        "reps": 5,
+        "dmgPerRep": 100,
+        "damage": 500
+      },
+      {
+        "label": "DIP",
+        "move": "dip",
+        "name": "One-arm push-ups / dips",
+        "reps": 5,
+        "dmgPerRep": 100,
+        "damage": 500
+      },
+      {
+        "label": "PULL",
+        "move": "pull",
+        "name": "Muscle-ups / one-arm pulls",
+        "reps": 3,
+        "dmgPerRep": 100,
+        "damage": 300
+      },
+      {
+        "label": "ROPE",
+        "move": "rope",
+        "name": "Triple unders",
+        "reps": 10,
+        "dmgPerRep": 15,
+        "damage": 150
+      }
+    ]
+  },
+  "levels": [
+    {
+      "level": 1,
+      "tier": 1,
+      "form": {
+        "short": "BASE",
+        "full": "Base Form"
+      },
+      "boss": {
+        "name": "Nappa",
+        "maxHP": 1000,
+        "regenPerMin": 15
+      },
+      "backdrop": "Rocky Wasteland",
+      "xpCap": 500,
+      "graduationBenchmark": "15 clean floor push-ups",
+      "main": [
+        {
+          "id": "lv1-incline-push-ups",
+          "name": "Incline Push-ups",
+          "source": "Incline Push (3x10)",
+          "column": "push1",
+          "sets": 3,
+          "reps": 10,
+          "perSide": false,
+          "primary": true
+        },
+        {
+          "id": "lv1-bench-dips",
+          "name": "Bench Dips",
+          "source": "Bench Dips (3x8)",
+          "column": "push2",
+          "sets": 3,
+          "reps": 8,
+          "perSide": false,
+          "primary": false
+        },
+        {
+          "id": "lv1-dead-hang",
+          "name": "Dead Hang",
+          "source": "Dead Hang (3x30s)",
+          "column": "pull",
+          "sets": 3,
+          "seconds": 30,
+          "perSide": false,
+          "primary": false
+        },
+        {
+          "id": "lv1-inverted-rows",
+          "name": "Inverted Rows",
+          "source": "Inv. Rows (3x8)",
+          "column": "pull",
+          "sets": 3,
+          "reps": 8,
+          "perSide": false,
+          "primary": true
+        },
+        {
+          "id": "lv1-air-squats",
+          "name": "Air Squats",
+          "source": "Air Squat (3x15)",
+          "column": "legs",
+          "sets": 3,
+          "reps": 15,
+          "perSide": false,
+          "primary": true
+        },
+        {
+          "id": "lv1-calf-raises",
+          "name": "Calf Raises",
+          "source": "Calf Raise (3x20)",
+          "column": "legs",
+          "sets": 3,
+          "reps": 20,
+          "perSide": false,
+          "primary": false
+        },
+        {
+          "id": "lv1-knee-plank",
+          "name": "Knee Plank",
+          "source": "Knee Plank (3x30s)",
+          "column": "core",
+          "sets": 3,
+          "seconds": 30,
+          "perSide": false,
+          "primary": false
+        },
+        {
+          "id": "lv1-crunches",
+          "name": "Crunches",
+          "source": "Crunches (3x15)",
+          "column": "core",
+          "sets": 3,
+          "reps": 15,
+          "perSide": false,
+          "primary": false
+        }
+      ],
+      "tuesday": {
+        "rope": [
+          {
+            "id": "lv1-rope-jump-rope-singles",
+            "name": "Jump Rope Singles",
+            "source": "Rope: 5m Singles",
+            "column": "rope",
+            "sets": 5,
+            "seconds": 60,
+            "perSide": false,
+            "primary": false,
+            "unitLabel": "minute"
+          }
+        ],
+        "halfVolume": [
+          "lv1-incline-push-ups",
+          "lv1-bench-dips",
+          "lv1-dead-hang",
+          "lv1-air-squats"
+        ]
+      },
+      "sunday": {
+        "runKm": 2.4,
+        "style": "Walk/Jog",
+        "sourceLabel": "Run: 1.5 mi Walk/Jog",
+        "timeCapMin": null,
+        "sprints": null,
+        "sprintsMode": null,
+        "default": "run"
+      }
+    },
+    {
+      "level": 2,
+      "tier": 1,
+      "form": {
+        "short": "KAIOKEN",
+        "full": "Kaioken"
+      },
+      "boss": {
+        "name": "Vegeta (Scouter)",
+        "maxHP": 1400,
+        "regenPerMin": 20
+      },
+      "backdrop": "Gizard Wasteland",
+      "xpCap": 600,
+      "graduationBenchmark": "3 strict pull-up negatives",
+      "main": [
+        {
+          "id": "lv2-floor-push-ups",
+          "name": "Floor Push-ups",
+          "source": "Floor Push (4x10)",
+          "column": "push1",
+          "sets": 4,
+          "reps": 10,
+          "perSide": false,
+          "primary": true
+        },
+        {
+          "id": "lv2-bench-dips",
+          "name": "Bench Dips",
+          "source": "Bench Dips (4x10)",
+          "column": "push2",
+          "sets": 4,
+          "reps": 10,
+          "perSide": false,
+          "primary": false
+        },
+        {
+          "id": "lv2-pull-up-negatives",
+          "name": "Pull-up Negatives",
+          "source": "Pull Negs (4x4)",
+          "column": "pull",
+          "sets": 4,
+          "reps": 4,
+          "perSide": false,
+          "primary": true
+        },
+        {
+          "id": "lv2-inverted-rows",
+          "name": "Inverted Rows",
+          "source": "Inv. Rows (3x10)",
+          "column": "pull",
+          "sets": 3,
+          "reps": 10,
+          "perSide": false,
+          "primary": false
+        },
+        {
+          "id": "lv2-air-squats",
+          "name": "Air Squats",
+          "source": "Air Squat (4x15)",
+          "column": "legs",
+          "sets": 4,
+          "reps": 15,
+          "perSide": false,
+          "primary": true
+        },
+        {
+          "id": "lv2-calf-raises",
+          "name": "Calf Raises",
+          "source": "Calf Raise (4x20)",
+          "column": "legs",
+          "sets": 4,
+          "reps": 20,
+          "perSide": false,
+          "primary": false
+        },
+        {
+          "id": "lv2-plank",
+          "name": "Plank",
+          "source": "Plank (3x45s)",
+          "column": "core",
+          "sets": 3,
+          "seconds": 45,
+          "perSide": false,
+          "primary": false
+        },
+        {
+          "id": "lv2-sit-ups",
+          "name": "Sit-ups",
+          "source": "Sit-ups (3x15)",
+          "column": "core",
+          "sets": 3,
+          "reps": 15,
+          "perSide": false,
+          "primary": false
+        }
+      ],
+      "tuesday": {
+        "rope": [
+          {
+            "id": "lv2-rope-jump-rope-singles",
+            "name": "Jump Rope Singles",
+            "source": "Rope: 300 Singles",
+            "column": "rope",
+            "sets": 3,
+            "reps": 100,
+            "perSide": false,
+            "primary": false
+          }
+        ],
+        "halfVolume": [
+          "lv2-floor-push-ups",
+          "lv2-bench-dips",
+          "lv2-pull-up-negatives",
+          "lv2-air-squats"
+        ]
+      },
+      "sunday": {
+        "runKm": 3.2,
+        "style": "Slow",
+        "sourceLabel": "Run: 2 mi Slow",
+        "timeCapMin": null,
+        "sprints": null,
+        "sprintsMode": null,
+        "default": "run"
+      }
+    },
+    {
+      "level": 3,
+      "tier": 1,
+      "form": {
+        "short": "FSSJ",
+        "full": "False SSJ"
+      },
+      "boss": {
+        "name": "Lord Slug",
+        "maxHP": 1900,
+        "regenPerMin": 20
+      },
+      "backdrop": "Frozen West City",
+      "xpCap": 750,
+      "graduationBenchmark": "10 floor tricep extensions",
+      "main": [
+        {
+          "id": "lv3-floor-push-ups",
+          "name": "Floor Push-ups",
+          "source": "Floor Push (5x12)",
+          "column": "push1",
+          "sets": 5,
+          "reps": 12,
+          "perSide": false,
+          "primary": true
+        },
+        {
+          "id": "lv3-kneeling-tricep-extensions",
+          "name": "Kneeling Tricep Extensions",
+          "source": "Kneel Tri Ext (3x10)",
+          "column": "push2",
+          "sets": 3,
+          "reps": 10,
+          "perSide": false,
+          "primary": false
+        },
+        {
+          "id": "lv3-strict-pull-ups",
+          "name": "Strict Pull-ups",
+          "source": "Strict Pull (4x3)",
+          "column": "pull",
+          "sets": 4,
+          "reps": 3,
+          "perSide": false,
+          "primary": true
+        },
+        {
+          "id": "lv3-dead-hang",
+          "name": "Dead Hang",
+          "source": "Dead Hang (3x45s)",
+          "column": "pull",
+          "sets": 3,
+          "seconds": 45,
+          "perSide": false,
+          "primary": false
+        },
+        {
+          "id": "lv3-air-squats",
+          "name": "Air Squats",
+          "source": "Air Squat (5x15)",
+          "column": "legs",
+          "sets": 5,
+          "reps": 15,
+          "perSide": false,
+          "primary": true
+        },
+        {
+          "id": "lv3-calf-raises",
+          "name": "Calf Raises",
+          "source": "Calf Raise (5x20)",
+          "column": "legs",
+          "sets": 5,
+          "reps": 20,
+          "perSide": false,
+          "primary": false
+        },
+        {
+          "id": "lv3-hollow-hold",
+          "name": "Hollow Hold",
+          "source": "Hollow Hold (3x30s)",
+          "column": "core",
+          "sets": 3,
+          "seconds": 30,
+          "perSide": false,
+          "primary": false
+        },
+        {
+          "id": "lv3-sit-ups",
+          "name": "Sit-ups",
+          "source": "Sit-ups (4x15)",
+          "column": "core",
+          "sets": 4,
+          "reps": 15,
+          "perSide": false,
+          "primary": false
+        }
+      ],
+      "tuesday": {
+        "rope": [
+          {
+            "id": "lv3-rope-jump-rope-singles",
+            "name": "Jump Rope Singles",
+            "source": "Rope: 500 Singles",
+            "column": "rope",
+            "sets": 5,
+            "reps": 100,
+            "perSide": false,
+            "primary": false
+          }
+        ],
+        "halfVolume": [
+          "lv3-floor-push-ups",
+          "lv3-kneeling-tricep-extensions",
+          "lv3-strict-pull-ups",
+          "lv3-air-squats"
+        ]
+      },
+      "sunday": {
+        "runKm": 4.8,
+        "style": "Easy",
+        "sourceLabel": "Run: 3 mi Easy",
+        "timeCapMin": null,
+        "sprints": null,
+        "sprintsMode": null,
+        "default": "run"
+      }
+    },
+    {
+      "level": 4,
+      "tier": 1,
+      "form": {
+        "short": "SSJ 1",
+        "full": "Super Saiyan 1"
+      },
+      "boss": {
+        "name": "Frieza (Full Power)",
+        "maxHP": 2500,
+        "regenPerMin": 25
+      },
+      "backdrop": "Dying Namek",
+      "xpCap": 1000,
+      "graduationBenchmark": "8 consecutive pull-ups",
+      "main": [
+        {
+          "id": "lv4-floor-push-ups",
+          "name": "Floor Push-ups",
+          "source": "Floor Push (6x15)",
+          "column": "push1",
+          "sets": 6,
+          "reps": 15,
+          "perSide": false,
+          "primary": true
+        },
+        {
+          "id": "lv4-standing-tricep-extensions",
+          "name": "Standing Tricep Extensions",
+          "source": "Stand Tri Ext (4x10)",
+          "column": "push2",
+          "sets": 4,
+          "reps": 10,
+          "perSide": false,
+          "primary": false
+        },
+        {
+          "id": "lv4-strict-pull-ups",
+          "name": "Strict Pull-ups",
+          "source": "Strict Pull (5x5)",
+          "column": "pull",
+          "sets": 5,
+          "reps": 5,
+          "perSide": false,
+          "primary": true
+        },
+        {
+          "id": "lv4-air-squats",
+          "name": "Air Squats",
+          "source": "Air Squat (6x15)",
+          "column": "legs",
+          "sets": 6,
+          "reps": 15,
+          "perSide": false,
+          "primary": true
+        },
+        {
+          "id": "lv4-calf-raises",
+          "name": "Calf Raises",
+          "source": "Calf Raise (6x20)",
+          "column": "legs",
+          "sets": 6,
+          "reps": 20,
+          "perSide": false,
+          "primary": false
+        },
+        {
+          "id": "lv4-tuck-l-sit",
+          "name": "Tuck L-Sit",
+          "source": "Tuck L-Sit (3x15s)",
+          "column": "core",
+          "sets": 3,
+          "seconds": 15,
+          "perSide": false,
+          "primary": false
+        },
+        {
+          "id": "lv4-sit-ups",
+          "name": "Sit-ups",
+          "source": "Sit-ups (5x15)",
+          "column": "core",
+          "sets": 5,
+          "reps": 15,
+          "perSide": false,
+          "primary": false
+        }
+      ],
+      "tuesday": {
+        "rope": [
+          {
+            "id": "lv4-rope-jump-rope-singles",
+            "name": "Jump Rope Singles",
+            "source": "Rope: 750 Singles",
+            "column": "rope",
+            "sets": 8,
+            "reps": 100,
+            "perSide": false,
+            "primary": false,
+            "lastSetReps": 50
+          }
+        ],
+        "halfVolume": [
+          "lv4-floor-push-ups",
+          "lv4-standing-tricep-extensions",
+          "lv4-strict-pull-ups",
+          "lv4-air-squats"
+        ]
+      },
+      "sunday": {
+        "runKm": 4.8,
+        "style": "Tempo",
+        "sourceLabel": "Run: 3 mi Tempo",
+        "timeCapMin": null,
+        "sprints": null,
+        "sprintsMode": null,
+        "default": "run"
+      }
+    },
+    {
+      "level": 5,
+      "tier": 2,
+      "form": {
+        "short": "SSJ G2",
+        "full": "SSJ Grade 2"
+      },
+      "boss": {
+        "name": "Perfect Cell",
+        "maxHP": 3500,
+        "regenPerMin": 40
+      },
+      "backdrop": "Hyperbolic Time Chamber",
+      "xpCap": 1500,
+      "graduationBenchmark": "120 push-ups in under 12 min",
+      "main": [
+        {
+          "id": "lv5-decline-push-ups",
+          "name": "Decline Push-ups",
+          "source": "Decline Push (5x15)",
+          "column": "push1",
+          "sets": 5,
+          "reps": 15,
+          "perSide": false,
+          "primary": true
+        },
+        {
+          "id": "lv5-diamond-push-ups",
+          "name": "Diamond Push-ups",
+          "source": "Diamond Push (4x12)",
+          "column": "push2",
+          "sets": 4,
+          "reps": 12,
+          "perSide": false,
+          "primary": false
+        },
+        {
+          "id": "lv5-strict-pull-ups",
+          "name": "Strict Pull-ups",
+          "source": "Strict Pull (6x6)",
+          "column": "pull",
+          "sets": 6,
+          "reps": 6,
+          "perSide": false,
+          "primary": true
+        },
+        {
+          "id": "lv5-air-squats",
+          "name": "Air Squats",
+          "source": "Air Squat (10x15)",
+          "column": "legs",
+          "sets": 10,
+          "reps": 15,
+          "perSide": false,
+          "primary": true
+        },
+        {
+          "id": "lv5-calf-raises",
+          "name": "Calf Raises",
+          "source": "Calf Raise (10x15)",
+          "column": "legs",
+          "sets": 10,
+          "reps": 15,
+          "perSide": false,
+          "primary": false
+        },
+        {
+          "id": "lv5-plank",
+          "name": "Plank",
+          "source": "Plank (3x60s)",
+          "column": "core",
+          "sets": 3,
+          "seconds": 60,
+          "perSide": false,
+          "primary": false
+        },
+        {
+          "id": "lv5-sit-ups",
+          "name": "Sit-ups",
+          "source": "Sit-ups (6x15)",
+          "column": "core",
+          "sets": 6,
+          "reps": 15,
+          "perSide": false,
+          "primary": false
+        }
+      ],
+      "tuesday": {
+        "rope": [
+          {
+            "id": "lv5-rope-jump-rope-singles",
+            "name": "Jump Rope Singles",
+            "source": "Rope: 1000 Singles",
+            "column": "rope",
+            "sets": 10,
+            "reps": 100,
+            "perSide": false,
+            "primary": false
+          }
+        ],
+        "halfVolume": [
+          "lv5-decline-push-ups",
+          "lv5-diamond-push-ups",
+          "lv5-strict-pull-ups",
+          "lv5-air-squats"
+        ]
+      },
+      "sunday": {
+        "runKm": 6.4,
+        "style": "Easy",
+        "sourceLabel": "Run: 4 mi Easy",
+        "timeCapMin": null,
+        "sprints": null,
+        "sprintsMode": null,
+        "default": "run"
+      }
+    },
+    {
+      "level": 6,
+      "tier": 2,
+      "form": {
+        "short": "S-KAIO",
+        "full": "Super Kaioken"
+      },
+      "boss": {
+        "name": "Pikkon",
+        "maxHP": 4500,
+        "regenPerMin": 50
+      },
+      "backdrop": "Other World Arena",
+      "xpCap": 1800,
+      "graduationBenchmark": "50 total pull-ups completed",
+      "main": [
+        {
+          "id": "lv6-decline-push-ups",
+          "name": "Decline Push-ups",
+          "source": "Decline Push (6x15)",
+          "column": "push1",
+          "sets": 6,
+          "reps": 15,
+          "perSide": false,
+          "primary": true
+        },
+        {
+          "id": "lv6-diamond-push-ups",
+          "name": "Diamond Push-ups",
+          "source": "Diamond Push (5x15)",
+          "column": "push2",
+          "sets": 5,
+          "reps": 15,
+          "perSide": false,
+          "primary": false
+        },
+        {
+          "id": "lv6-strict-pull-ups",
+          "name": "Strict Pull-ups",
+          "source": "Strict Pull (8x7)",
+          "column": "pull",
+          "sets": 8,
+          "reps": 7,
+          "perSide": false,
+          "primary": true
+        },
+        {
+          "id": "lv6-air-squats",
+          "name": "Air Squats",
+          "source": "Air Squat (12x15)",
+          "column": "legs",
+          "sets": 12,
+          "reps": 15,
+          "perSide": false,
+          "primary": true
+        },
+        {
+          "id": "lv6-calf-raises",
+          "name": "Calf Raises",
+          "source": "Calf Raise (15x15)",
+          "column": "legs",
+          "sets": 15,
+          "reps": 15,
+          "perSide": false,
+          "primary": false
+        },
+        {
+          "id": "lv6-hollow-hold",
+          "name": "Hollow Hold",
+          "source": "Hollow Hold (3x45s)",
+          "column": "core",
+          "sets": 3,
+          "seconds": 45,
+          "perSide": false,
+          "primary": false
+        },
+        {
+          "id": "lv6-sit-ups",
+          "name": "Sit-ups",
+          "source": "Sit-ups (8x15)",
+          "column": "core",
+          "sets": 8,
+          "reps": 15,
+          "perSide": false,
+          "primary": false
+        }
+      ],
+      "tuesday": {
+        "rope": [
+          {
+            "id": "lv6-rope-5-singles-1-double-drill",
+            "name": "5 Singles / 1 Double Drill",
+            "source": "Rope: 5S/1D Drill",
+            "column": "rope",
+            "sets": 5,
+            "seconds": 60,
+            "perSide": false,
+            "primary": false,
+            "unitLabel": "minute"
+          }
+        ],
+        "halfVolume": [
+          "lv6-decline-push-ups",
+          "lv6-diamond-push-ups",
+          "lv6-strict-pull-ups",
+          "lv6-air-squats"
+        ]
+      },
+      "sunday": {
+        "runKm": 6.4,
+        "style": "Tempo",
+        "sourceLabel": "Run: 4 mi Tempo",
+        "timeCapMin": null,
+        "sprints": null,
+        "sprintsMode": null,
+        "default": "run"
+      }
+    },
+    {
+      "level": 7,
+      "tier": 2,
+      "form": {
+        "short": "SSJ 2",
+        "full": "Super Saiyan 2"
+      },
+      "boss": {
+        "name": "Majin Vegeta",
+        "maxHP": 5500,
+        "regenPerMin": 60
+      },
+      "backdrop": "Rocky Canyons",
+      "xpCap": 2200,
+      "graduationBenchmark": "80 pull-ups & 120 push-ups logged",
+      "main": [
+        {
+          "id": "lv7-wide-push-ups",
+          "name": "Wide Push-ups",
+          "source": "Wide Push (5x15)",
+          "column": "push1",
+          "sets": 5,
+          "reps": 15,
+          "perSide": false,
+          "primary": true
+        },
+        {
+          "id": "lv7-sphinx-push-ups",
+          "name": "Sphinx Push-ups",
+          "source": "Sphinx Push (4x10)",
+          "column": "push2",
+          "sets": 4,
+          "reps": 10,
+          "perSide": false,
+          "primary": false
+        },
+        {
+          "id": "lv7-strict-pull-ups",
+          "name": "Strict Pull-ups",
+          "source": "Strict Pull (10x8)",
+          "column": "pull",
+          "sets": 10,
+          "reps": 8,
+          "perSide": false,
+          "primary": true
+        },
+        {
+          "id": "lv7-air-squats",
+          "name": "Air Squats",
+          "source": "Air Squat (15x15)",
+          "column": "legs",
+          "sets": 15,
+          "reps": 15,
+          "perSide": false,
+          "primary": true
+        },
+        {
+          "id": "lv7-calf-raises",
+          "name": "Calf Raises",
+          "source": "Calf Raise (20x15)",
+          "column": "legs",
+          "sets": 20,
+          "reps": 15,
+          "perSide": false,
+          "primary": false
+        },
+        {
+          "id": "lv7-floor-l-sit",
+          "name": "Floor L-Sit",
+          "source": "Floor L-Sit (3x20s)",
+          "column": "core",
+          "sets": 3,
+          "seconds": 20,
+          "perSide": false,
+          "primary": false
+        },
+        {
+          "id": "lv7-sit-ups",
+          "name": "Sit-ups",
+          "source": "Sit-ups (10x15)",
+          "column": "core",
+          "sets": 10,
+          "reps": 15,
+          "perSide": false,
+          "primary": false
+        }
+      ],
+      "tuesday": {
+        "rope": [
+          {
+            "id": "lv7-rope-double-unders",
+            "name": "Double Unders",
+            "source": "Rope: 50 Doubles",
+            "column": "rope",
+            "sets": 1,
+            "reps": 50,
+            "perSide": false,
+            "primary": false
+          }
+        ],
+        "halfVolume": [
+          "lv7-wide-push-ups",
+          "lv7-sphinx-push-ups",
+          "lv7-strict-pull-ups",
+          "lv7-air-squats"
+        ]
+      },
+      "sunday": {
+        "runKm": 8,
+        "style": "Easy",
+        "sourceLabel": "Run: 5 mi Easy",
+        "timeCapMin": null,
+        "sprints": null,
+        "sprintsMode": null,
+        "default": "run"
+      }
+    },
+    {
+      "level": 8,
+      "tier": 2,
+      "form": {
+        "short": "SSJ 3",
+        "full": "Super Saiyan 3"
+      },
+      "boss": {
+        "name": "Majin Buu (Fat)",
+        "maxHP": 6500,
+        "regenPerMin": 75
+      },
+      "backdrop": "West City Skies",
+      "xpCap": 2500,
+      "graduationBenchmark": "Full notebook completed in < 60 min",
+      "main": [
+        {
+          "id": "lv8-push-ups",
+          "name": "Push-ups",
+          "source": "25x10 Push-ups (reps x sets)",
+          "column": "push1",
+          "sets": 10,
+          "reps": 25,
+          "perSide": false,
+          "primary": true
+        },
+        {
+          "id": "lv8-diamond-sphinx-push-ups",
+          "name": "Diamond/Sphinx Push-ups",
+          "source": "15x10 Diamond/Sphinx (reps x sets)",
+          "column": "push2",
+          "sets": 10,
+          "reps": 15,
+          "perSide": false,
+          "primary": false
+        },
+        {
+          "id": "lv8-pull-ups",
+          "name": "Pull-ups",
+          "source": "10x10 Pull-ups (reps x sets)",
+          "column": "pull",
+          "sets": 10,
+          "reps": 10,
+          "perSide": false,
+          "primary": true
+        },
+        {
+          "id": "lv8-squats",
+          "name": "Squats",
+          "source": "20x10 Squat (reps x sets)",
+          "column": "legs",
+          "sets": 10,
+          "reps": 20,
+          "perSide": false,
+          "primary": true
+        },
+        {
+          "id": "lv8-calf-raises",
+          "name": "Calf Raises",
+          "source": "25x10 Calf Raise (reps x sets)",
+          "column": "legs",
+          "sets": 10,
+          "reps": 25,
+          "perSide": false,
+          "primary": false
+        },
+        {
+          "id": "lv8-sit-ups",
+          "name": "Sit-ups",
+          "source": "15x10 Sit-ups (reps x sets)",
+          "column": "core",
+          "sets": 10,
+          "reps": 15,
+          "perSide": false,
+          "primary": false
+        },
+        {
+          "id": "lv8-plank",
+          "name": "Plank",
+          "source": "3x60s Plank",
+          "column": "core",
+          "sets": 3,
+          "seconds": 60,
+          "perSide": false,
+          "primary": false
+        },
+        {
+          "id": "lv8-hollow-hold",
+          "name": "Hollow Hold",
+          "source": "3x45s Hollow",
+          "column": "core",
+          "sets": 3,
+          "seconds": 45,
+          "perSide": false,
+          "primary": false
+        },
+        {
+          "id": "lv8-l-sit",
+          "name": "L-Sit",
+          "source": "3x30s L-Sit",
+          "column": "core",
+          "sets": 3,
+          "seconds": 30,
+          "perSide": false,
+          "primary": false
+        }
+      ],
+      "tuesday": {
+        "rope": [
+          {
+            "id": "lv8-rope-doubles",
+            "name": "Double Unders (3 x 20 x 5)",
+            "source": "Rope: 3x(20x5) DU",
+            "column": "rope",
+            "sets": 15,
+            "reps": 20,
+            "perSide": false,
+            "primary": false
+          },
+          {
+            "id": "lv8-rope-singles",
+            "name": "Jump Rope Singles",
+            "source": "Rope: 1000 Singles",
+            "column": "rope",
+            "sets": 10,
+            "reps": 100,
+            "perSide": false,
+            "primary": false
+          }
+        ],
+        "halfVolume": [
+          "lv8-push-ups",
+          "lv8-diamond-sphinx-push-ups",
+          "lv8-pull-ups",
+          "lv8-squats"
+        ]
+      },
+      "sunday": {
+        "runKm": 8,
+        "style": "Steady",
+        "sourceLabel": "Run: 5+ mi",
+        "timeCapMin": null,
+        "sprints": null,
+        "sprintsMode": null,
+        "default": "run"
+      }
+    },
+    {
+      "level": 9,
+      "tier": 3,
+      "form": {
+        "short": "SSJ 4",
+        "full": "Super Saiyan 4"
+      },
+      "boss": {
+        "name": "Baby Vegeta",
+        "maxHP": 7500,
+        "regenPerMin": 90
+      },
+      "backdrop": "New Planet Plant",
+      "xpCap": 3200,
+      "graduationBenchmark": "3 clean pistol squats per leg",
+      "main": [
+        {
+          "id": "lv9-archer-push-ups",
+          "name": "Archer Push-ups",
+          "source": "Archer Push (5x10/s)",
+          "column": "push1",
+          "sets": 5,
+          "reps": 10,
+          "perSide": true,
+          "primary": true
+        },
+        {
+          "id": "lv9-decline-diamond-push-ups",
+          "name": "Decline Diamond Push-ups",
+          "source": "Decline Diamond (4x12)",
+          "column": "push2",
+          "sets": 4,
+          "reps": 12,
+          "perSide": false,
+          "primary": false
+        },
+        {
+          "id": "lv9-archer-pull-ups",
+          "name": "Archer Pull-ups",
+          "source": "Archer Pull (4x4/s)",
+          "column": "pull",
+          "sets": 4,
+          "reps": 4,
+          "perSide": true,
+          "primary": true
+        },
+        {
+          "id": "lv9-wide-pull-ups",
+          "name": "Wide Pull-ups",
+          "source": "Wide Pull (4x6)",
+          "column": "pull",
+          "sets": 4,
+          "reps": 6,
+          "perSide": false,
+          "primary": false
+        },
+        {
+          "id": "lv9-assisted-pistol-squats",
+          "name": "Assisted Pistol Squats",
+          "source": "Assist Pistol (4x6/s)",
+          "column": "legs",
+          "sets": 4,
+          "reps": 6,
+          "perSide": true,
+          "primary": true
+        },
+        {
+          "id": "lv9-jump-squats",
+          "name": "Jump Squats",
+          "source": "Jump Squat (4x15)",
+          "column": "legs",
+          "sets": 4,
+          "reps": 15,
+          "perSide": false,
+          "primary": false
+        },
+        {
+          "id": "lv9-hanging-knee-tucks",
+          "name": "Hanging Knee Tucks",
+          "source": "Hang Knee Tuck (4x12)",
+          "column": "core",
+          "sets": 4,
+          "reps": 12,
+          "perSide": false,
+          "primary": false
+        },
+        {
+          "id": "lv9-floor-l-sit",
+          "name": "Floor L-Sit",
+          "source": "Floor L-Sit (3x30s)",
+          "column": "core",
+          "sets": 3,
+          "seconds": 30,
+          "perSide": false,
+          "primary": false
+        }
+      ],
+      "tuesday": {
+        "rope": [
+          {
+            "id": "lv9-rope-double-unders",
+            "name": "Double Unders",
+            "source": "Rope: 150 Doubles",
+            "column": "rope",
+            "sets": 3,
+            "reps": 50,
+            "perSide": false,
+            "primary": false
+          }
+        ],
+        "halfVolume": [
+          "lv9-archer-push-ups",
+          "lv9-decline-diamond-push-ups",
+          "lv9-archer-pull-ups",
+          "lv9-assisted-pistol-squats"
+        ]
+      },
+      "sunday": {
+        "runKm": 9.7,
+        "style": "Easy",
+        "sourceLabel": "Run: 6 mi Easy",
+        "timeCapMin": null,
+        "sprints": null,
+        "sprintsMode": null,
+        "default": "run"
+      }
+    },
+    {
+      "level": 10,
+      "tier": 3,
+      "form": {
+        "short": "SSG",
+        "full": "SSJ God"
+      },
+      "boss": {
+        "name": "Beerus",
+        "maxHP": 8500,
+        "regenPerMin": 110
+      },
+      "backdrop": "Earth's Stratosphere",
+      "xpCap": 4000,
+      "graduationBenchmark": "5 strict L-sit pull-ups",
+      "main": [
+        {
+          "id": "lv10-archer-push-ups",
+          "name": "Archer Push-ups",
+          "source": "Archer Push (5x12/s)",
+          "column": "push1",
+          "sets": 5,
+          "reps": 12,
+          "perSide": true,
+          "primary": true
+        },
+        {
+          "id": "lv10-tiger-bend-push-ups",
+          "name": "Tiger Bend Push-ups",
+          "source": "Tiger Bend (4x8)",
+          "column": "push2",
+          "sets": 4,
+          "reps": 8,
+          "perSide": false,
+          "primary": false
+        },
+        {
+          "id": "lv10-l-sit-pull-ups",
+          "name": "L-Sit Pull-ups",
+          "source": "L-Sit Pull (5x5)",
+          "column": "pull",
+          "sets": 5,
+          "reps": 5,
+          "perSide": false,
+          "primary": true
+        },
+        {
+          "id": "lv10-full-pistol-squats",
+          "name": "Full Pistol Squats",
+          "source": "Full Pistol (4x6/s)",
+          "column": "legs",
+          "sets": 4,
+          "reps": 6,
+          "perSide": true,
+          "primary": true
+        },
+        {
+          "id": "lv10-calf-raises",
+          "name": "Calf Raises",
+          "source": "Calf Raise (10x25)",
+          "column": "legs",
+          "sets": 10,
+          "reps": 25,
+          "perSide": false,
+          "primary": false
+        },
+        {
+          "id": "lv10-hanging-leg-raises",
+          "name": "Hanging Leg Raises",
+          "source": "Hang Leg Raise (4x10)",
+          "column": "core",
+          "sets": 4,
+          "reps": 10,
+          "perSide": false,
+          "primary": false
+        },
+        {
+          "id": "lv10-floor-v-sit-tuck",
+          "name": "Floor V-Sit Tuck",
+          "source": "Floor V-Sit Tuck (3x20s)",
+          "column": "core",
+          "sets": 3,
+          "seconds": 20,
+          "perSide": false,
+          "primary": false
+        }
+      ],
+      "tuesday": {
+        "rope": [
+          {
+            "id": "lv10-rope-unbroken-double-unders",
+            "name": "Unbroken Double Unders",
+            "source": "Rope: 50 Unbroken DU",
+            "column": "rope",
+            "sets": 3,
+            "reps": 50,
+            "perSide": false,
+            "primary": false,
+            "unitLabel": "round"
+          }
+        ],
+        "halfVolume": [
+          "lv10-archer-push-ups",
+          "lv10-tiger-bend-push-ups",
+          "lv10-l-sit-pull-ups",
+          "lv10-full-pistol-squats"
+        ]
+      },
+      "sunday": {
+        "runKm": 8,
+        "style": "Easy",
+        "sourceLabel": "Run: 5 mi + Sprints",
+        "timeCapMin": null,
+        "sprints": {
+          "name": "Sprints",
+          "sets": 5
+        },
+        "sprintsMode": "addOn",
+        "default": "run"
+      }
+    },
+    {
+      "level": 11,
+      "tier": 3,
+      "form": {
+        "short": "SSB",
+        "full": "SSJ Blue"
+      },
+      "boss": {
+        "name": "Golden Frieza",
+        "maxHP": 9500,
+        "regenPerMin": 130
+      },
+      "backdrop": "Rocky Seashore",
+      "xpCap": 5000,
+      "graduationBenchmark": "1 chest-to-waist pull-up",
+      "main": [
+        {
+          "id": "lv11-pseudo-planche-push-ups",
+          "name": "Pseudo Planche Push-ups",
+          "source": "Pseudo-Planche (5x8)",
+          "column": "push1",
+          "sets": 5,
+          "reps": 8,
+          "perSide": false,
+          "primary": true
+        },
+        {
+          "id": "lv11-tiger-bend-push-ups",
+          "name": "Tiger Bend Push-ups",
+          "source": "Tiger Bend (5x10)",
+          "column": "push2",
+          "sets": 5,
+          "reps": 10,
+          "perSide": false,
+          "primary": false
+        },
+        {
+          "id": "lv11-chest-to-bar-pull-ups",
+          "name": "Chest-to-Bar Pull-ups",
+          "source": "Chest-to-Bar (5x5)",
+          "column": "pull",
+          "sets": 5,
+          "reps": 5,
+          "perSide": false,
+          "primary": true
+        },
+        {
+          "id": "lv11-close-grip-pull-ups",
+          "name": "Close-Grip Pull-ups",
+          "source": "Close Pull (4x8)",
+          "column": "pull",
+          "sets": 4,
+          "reps": 8,
+          "perSide": false,
+          "primary": false
+        },
+        {
+          "id": "lv11-pistol-squats",
+          "name": "Pistol Squats",
+          "source": "Pistol Squat (5x8/s)",
+          "column": "legs",
+          "sets": 5,
+          "reps": 8,
+          "perSide": true,
+          "primary": true
+        },
+        {
+          "id": "lv11-explosive-jumps",
+          "name": "Explosive Jumps",
+          "source": "Explosive Jump (4x12)",
+          "column": "legs",
+          "sets": 4,
+          "reps": 12,
+          "perSide": false,
+          "primary": false
+        },
+        {
+          "id": "lv11-toes-to-bar",
+          "name": "Toes-to-Bar",
+          "source": "Toes-to-Bar (4x10)",
+          "column": "core",
+          "sets": 4,
+          "reps": 10,
+          "perSide": false,
+          "primary": false
+        },
+        {
+          "id": "lv11-tuck-wipers",
+          "name": "Tuck Wipers",
+          "source": "Tuck Wipers (4x8)",
+          "column": "core",
+          "sets": 4,
+          "reps": 8,
+          "perSide": false,
+          "primary": false
+        }
+      ],
+      "tuesday": {
+        "rope": [
+          {
+            "id": "lv11-rope-unbroken-double-unders",
+            "name": "Unbroken Double Unders",
+            "source": "Rope: 75 Unbroken DU",
+            "column": "rope",
+            "sets": 3,
+            "reps": 75,
+            "perSide": false,
+            "primary": false,
+            "unitLabel": "round"
+          }
+        ],
+        "halfVolume": [
+          "lv11-pseudo-planche-push-ups",
+          "lv11-tiger-bend-push-ups",
+          "lv11-chest-to-bar-pull-ups",
+          "lv11-pistol-squats"
+        ]
+      },
+      "sunday": {
+        "runKm": 10,
+        "style": "10K",
+        "sourceLabel": "Run: 10K (<60m)",
+        "timeCapMin": 60,
+        "sprints": null,
+        "sprintsMode": null,
+        "default": "run"
+      }
+    },
+    {
+      "level": 12,
+      "tier": 3,
+      "form": {
+        "short": "SSB KK",
+        "full": "SSB Kaioken"
+      },
+      "boss": {
+        "name": "Hit",
+        "maxHP": 10000,
+        "regenPerMin": 150
+      },
+      "backdrop": "Nameless Planet Ring",
+      "xpCap": 6000,
+      "graduationBenchmark": "3 continuous bar muscle-ups",
+      "main": [
+        {
+          "id": "lv12-decline-pseudo-planche-push-ups",
+          "name": "Decline Pseudo Planche Push-ups",
+          "source": "Decline Pseudo (5x10)",
+          "column": "push1",
+          "sets": 5,
+          "reps": 10,
+          "perSide": false,
+          "primary": true
+        },
+        {
+          "id": "lv12-wall-handstand-hold",
+          "name": "Wall Handstand Hold",
+          "source": "Wall HS Hold (3x60s)",
+          "column": "push2",
+          "sets": 3,
+          "seconds": 60,
+          "perSide": false,
+          "primary": false
+        },
+        {
+          "id": "lv12-kipping-muscle-ups",
+          "name": "Kipping Muscle-ups",
+          "source": "Kip Muscle-up (5x3)",
+          "column": "pull",
+          "sets": 5,
+          "reps": 3,
+          "perSide": false,
+          "primary": true
+        },
+        {
+          "id": "lv12-high-pull-ups",
+          "name": "High Pull-ups",
+          "source": "High Pull (4x5)",
+          "column": "pull",
+          "sets": 4,
+          "reps": 5,
+          "perSide": false,
+          "primary": false
+        },
+        {
+          "id": "lv12-shrimp-squats",
+          "name": "Shrimp Squats",
+          "source": "Shrimp Squat (4x6/s)",
+          "column": "legs",
+          "sets": 4,
+          "reps": 6,
+          "perSide": true,
+          "primary": true
+        },
+        {
+          "id": "lv12-pistol-squats",
+          "name": "Pistol Squats",
+          "source": "Pistol Squat (5x10/s)",
+          "column": "legs",
+          "sets": 5,
+          "reps": 10,
+          "perSide": true,
+          "primary": false
+        },
+        {
+          "id": "lv12-strict-wipers",
+          "name": "Strict Wipers",
+          "source": "Strict Wipers (4x10)",
+          "column": "core",
+          "sets": 4,
+          "reps": 10,
+          "perSide": false,
+          "primary": false
+        },
+        {
+          "id": "lv12-tuck-front-lever",
+          "name": "Tuck Front Lever",
+          "source": "Tuck Front Lever (4x10s)",
+          "column": "core",
+          "sets": 4,
+          "seconds": 10,
+          "perSide": false,
+          "primary": false
+        }
+      ],
+      "tuesday": {
+        "rope": [
+          {
+            "id": "lv12-rope-unbroken-double-unders",
+            "name": "Unbroken Double Unders",
+            "source": "Rope: 100 Unbroken DU",
+            "column": "rope",
+            "sets": 3,
+            "reps": 100,
+            "perSide": false,
+            "primary": false,
+            "unitLabel": "round"
+          }
+        ],
+        "halfVolume": [
+          "lv12-decline-pseudo-planche-push-ups",
+          "lv12-wall-handstand-hold",
+          "lv12-kipping-muscle-ups",
+          "lv12-shrimp-squats"
+        ]
+      },
+      "sunday": {
+        "runKm": 10,
+        "style": "Tempo",
+        "sourceLabel": "Run: 10K Tempo",
+        "timeCapMin": null,
+        "sprints": null,
+        "sprintsMode": null,
+        "default": "run"
+      }
+    },
+    {
+      "level": 13,
+      "tier": 4,
+      "form": {
+        "short": "SSB EVO",
+        "full": "SSB Evolution"
+      },
+      "boss": {
+        "name": "Merged Zamasu",
+        "maxHP": 13000,
+        "regenPerMin": 180
+      },
+      "backdrop": "Ruined Future City",
+      "xpCap": 7500,
+      "graduationBenchmark": "5 strict bar muscle-ups",
+      "main": [
+        {
+          "id": "lv13-wall-handstand-push-ups",
+          "name": "Wall Handstand Push-ups",
+          "source": "Wall HSPU (5x5)",
+          "column": "push1",
+          "sets": 5,
+          "reps": 5,
+          "perSide": false,
+          "primary": true
+        },
+        {
+          "id": "lv13-impossible-dips",
+          "name": "Impossible Dips",
+          "source": "Impossible Dips (4x5)",
+          "column": "push2",
+          "sets": 4,
+          "reps": 5,
+          "perSide": false,
+          "primary": false
+        },
+        {
+          "id": "lv13-strict-muscle-ups",
+          "name": "Strict Muscle-ups",
+          "source": "Strict Muscle-up (4x3)",
+          "column": "pull",
+          "sets": 4,
+          "reps": 3,
+          "perSide": false,
+          "primary": true
+        },
+        {
+          "id": "lv13-typewriter-pull-ups",
+          "name": "Typewriter Pull-ups",
+          "source": "Typewriter Pull (4x5)",
+          "column": "pull",
+          "sets": 4,
+          "reps": 5,
+          "perSide": false,
+          "primary": false
+        },
+        {
+          "id": "lv13-tempo-pistol-squats",
+          "name": "Tempo Pistol Squats",
+          "source": "Tempo Pistol (5x8/s)",
+          "column": "legs",
+          "sets": 5,
+          "reps": 8,
+          "perSide": true,
+          "primary": true
+        },
+        {
+          "id": "lv13-calf-raises",
+          "name": "Calf Raises",
+          "source": "Calf Raise (10x30)",
+          "column": "legs",
+          "sets": 10,
+          "reps": 30,
+          "perSide": false,
+          "primary": false
+        },
+        {
+          "id": "lv13-advanced-tuck-front-lever",
+          "name": "Advanced Tuck Front Lever",
+          "source": "Adv Tuck FL (4x12s)",
+          "column": "core",
+          "sets": 4,
+          "seconds": 12,
+          "perSide": false,
+          "primary": false
+        },
+        {
+          "id": "lv13-v-sit-hold",
+          "name": "V-Sit Hold",
+          "source": "V-Sit Hold (3x20s)",
+          "column": "core",
+          "sets": 3,
+          "seconds": 20,
+          "perSide": false,
+          "primary": false
+        }
+      ],
+      "tuesday": {
+        "rope": [
+          {
+            "id": "lv13-rope-heavy-rope",
+            "name": "Heavy Rope",
+            "source": "Rope: 500 Heavy Rope",
+            "column": "rope",
+            "sets": 5,
+            "reps": 100,
+            "perSide": false,
+            "primary": false
+          }
+        ],
+        "halfVolume": [
+          "lv13-wall-handstand-push-ups",
+          "lv13-impossible-dips",
+          "lv13-strict-muscle-ups",
+          "lv13-tempo-pistol-squats"
+        ]
+      },
+      "sunday": {
+        "runKm": 12.9,
+        "style": "Easy",
+        "sourceLabel": "Run: 8 mi Easy",
+        "timeCapMin": null,
+        "sprints": null,
+        "sprintsMode": null,
+        "default": "run"
+      }
+    },
+    {
+      "level": 14,
+      "tier": 4,
+      "form": {
+        "short": "UI SIGN",
+        "full": "UI Sign"
+      },
+      "boss": {
+        "name": "Kefla",
+        "maxHP": 16500,
+        "regenPerMin": 220
+      },
+      "backdrop": "Tournament Arena (Intact)",
+      "xpCap": 9000,
+      "graduationBenchmark": "10s freestanding handstand hold",
+      "main": [
+        {
+          "id": "lv14-deficit-wall-handstand-push-ups",
+          "name": "Deficit Wall Handstand Push-ups",
+          "source": "Deficit Wall HSPU (5x5)",
+          "column": "push1",
+          "sets": 5,
+          "reps": 5,
+          "perSide": false,
+          "primary": true
+        },
+        {
+          "id": "lv14-elevated-one-arm-push-ups",
+          "name": "Elevated One-Arm Push-ups",
+          "source": "Elev 1-Arm Push (4x5/s)",
+          "column": "push2",
+          "sets": 4,
+          "reps": 5,
+          "perSide": true,
+          "primary": false
+        },
+        {
+          "id": "lv14-strict-muscle-ups",
+          "name": "Strict Muscle-ups",
+          "source": "Strict Muscle-up (5x4)",
+          "column": "pull",
+          "sets": 5,
+          "reps": 4,
+          "perSide": false,
+          "primary": true
+        },
+        {
+          "id": "lv14-one-arm-negatives",
+          "name": "One-Arm Negatives",
+          "source": "1-Arm Negs (4x3/s)",
+          "column": "pull",
+          "sets": 4,
+          "reps": 3,
+          "perSide": true,
+          "primary": false
+        },
+        {
+          "id": "lv14-deficit-pistol-squats",
+          "name": "Deficit Pistol Squats",
+          "source": "Deficit Pistol (5x10/s)",
+          "column": "legs",
+          "sets": 5,
+          "reps": 10,
+          "perSide": true,
+          "primary": true
+        },
+        {
+          "id": "lv14-broad-jumps",
+          "name": "Broad Jumps",
+          "source": "Broad Jump (5x5)",
+          "column": "legs",
+          "sets": 5,
+          "reps": 5,
+          "perSide": false,
+          "primary": false
+        },
+        {
+          "id": "lv14-straddle-front-lever",
+          "name": "Straddle Front Lever",
+          "source": "Straddle FL (4x8s)",
+          "column": "core",
+          "sets": 4,
+          "seconds": 8,
+          "perSide": false,
+          "primary": false
+        },
+        {
+          "id": "lv14-tuck-planche",
+          "name": "Tuck Planche",
+          "source": "Tuck Planche (4x10s)",
+          "column": "core",
+          "sets": 4,
+          "seconds": 10,
+          "perSide": false,
+          "primary": false
+        }
+      ],
+      "tuesday": {
+        "rope": [
+          {
+            "id": "lv14-rope-triple-under-drill",
+            "name": "Triple Under Drill",
+            "source": "Rope: Triple Under Drill",
+            "column": "rope",
+            "sets": 5,
+            "seconds": 60,
+            "perSide": false,
+            "primary": false,
+            "unitLabel": "minute"
+          }
+        ],
+        "halfVolume": [
+          "lv14-deficit-wall-handstand-push-ups",
+          "lv14-elevated-one-arm-push-ups",
+          "lv14-strict-muscle-ups",
+          "lv14-deficit-pistol-squats"
+        ]
+      },
+      "sunday": {
+        "runKm": 13,
+        "style": "Hill Sprints",
+        "sourceLabel": "Run: 10x Hill Sprints",
+        "timeCapMin": null,
+        "sprints": {
+          "name": "Hill Sprints",
+          "sets": 10
+        },
+        "sprintsMode": "alternate",
+        "default": "sprints"
+      }
+    },
+    {
+      "level": 15,
+      "tier": 4,
+      "form": {
+        "short": "MUI",
+        "full": "Mastered UI"
+      },
+      "boss": {
+        "name": "Jiren",
+        "maxHP": 20000,
+        "regenPerMin": 260
+      },
+      "backdrop": "Tournament Arena (Shattered)",
+      "xpCap": 11000,
+      "graduationBenchmark": "5s full front lever hold",
+      "main": [
+        {
+          "id": "lv15-freestanding-handstand-push-ups",
+          "name": "Freestanding Handstand Push-ups",
+          "source": "Freestand HSPU (4x3)",
+          "column": "push1",
+          "sets": 4,
+          "reps": 3,
+          "perSide": false,
+          "primary": true
+        },
+        {
+          "id": "lv15-floor-one-arm-push-ups",
+          "name": "Floor One-Arm Push-ups",
+          "source": "Floor 1-Arm Push (4x3/s)",
+          "column": "push2",
+          "sets": 4,
+          "reps": 3,
+          "perSide": true,
+          "primary": false
+        },
+        {
+          "id": "lv15-assisted-one-arm-pull-ups",
+          "name": "Assisted One-Arm Pull-ups",
+          "source": "Assist 1-Arm Pull (4x3/s)",
+          "column": "pull",
+          "sets": 4,
+          "reps": 3,
+          "perSide": true,
+          "primary": true
+        },
+        {
+          "id": "lv15-strict-muscle-ups",
+          "name": "Strict Muscle-ups",
+          "source": "Strict Muscle-up (5x5)",
+          "column": "pull",
+          "sets": 5,
+          "reps": 5,
+          "perSide": false,
+          "primary": false
+        },
+        {
+          "id": "lv15-dragon-pistol-squats",
+          "name": "Dragon Pistol Squats",
+          "source": "Dragon Pistol (4x6/s)",
+          "column": "legs",
+          "sets": 4,
+          "reps": 6,
+          "perSide": true,
+          "primary": true
+        },
+        {
+          "id": "lv15-explosive-pistol-squats",
+          "name": "Explosive Pistol Squats",
+          "source": "Explosive Pistol (4x6/s)",
+          "column": "legs",
+          "sets": 4,
+          "reps": 6,
+          "perSide": true,
+          "primary": false
+        },
+        {
+          "id": "lv15-full-front-lever",
+          "name": "Full Front Lever",
+          "source": "Full Front Lever (4x6s)",
+          "column": "core",
+          "sets": 4,
+          "seconds": 6,
+          "perSide": false,
+          "primary": false
+        },
+        {
+          "id": "lv15-manna-tuck",
+          "name": "Manna Tuck",
+          "source": "Manna Tuck (4x10s)",
+          "column": "core",
+          "sets": 4,
+          "seconds": 10,
+          "perSide": false,
+          "primary": false
+        }
+      ],
+      "tuesday": {
+        "rope": [
+          {
+            "id": "lv15-rope-50-double-unders-5-triple-unders",
+            "name": "50 Double Unders + 5 Triple Unders",
+            "source": "Rope: 50 DU + 5 Triples",
+            "column": "rope",
+            "sets": 3,
+            "reps": 1,
+            "perSide": false,
+            "primary": false,
+            "unitLabel": "round"
+          }
+        ],
+        "halfVolume": [
+          "lv15-freestanding-handstand-push-ups",
+          "lv15-floor-one-arm-push-ups",
+          "lv15-assisted-one-arm-pull-ups",
+          "lv15-dragon-pistol-squats"
+        ]
+      },
+      "sunday": {
+        "runKm": 16.1,
+        "style": "Easy",
+        "sourceLabel": "Run: 10 mi Easy",
+        "timeCapMin": null,
+        "sprints": null,
+        "sprintsMode": null,
+        "default": "run"
+      }
+    },
+    {
+      "level": 16,
+      "tier": 4,
+      "form": {
+        "short": "PUI",
+        "full": "Perfected UI"
+      },
+      "boss": {
+        "name": "Planet-Eater Moro",
+        "maxHP": 25000,
+        "regenPerMin": 300
+      },
+      "backdrop": "Destroyed Earth Crater",
+      "xpCap": 15000,
+      "graduationBenchmark": "1 clean one-arm pull-up per arm",
+      "main": [
+        {
+          "id": "lv16-planche-push-ups",
+          "name": "Planche Push-ups",
+          "source": "Planche Push (3x3)",
+          "column": "push1",
+          "sets": 3,
+          "reps": 3,
+          "perSide": false,
+          "primary": true
+        },
+        {
+          "id": "lv16-floor-one-arm-push-ups",
+          "name": "Floor One-Arm Push-ups",
+          "source": "Floor 1-Arm Push (4x5/s)",
+          "column": "push2",
+          "sets": 4,
+          "reps": 5,
+          "perSide": true,
+          "primary": false
+        },
+        {
+          "id": "lv16-one-arm-pull-ups",
+          "name": "One-Arm Pull-ups",
+          "source": "1-Arm Pull-up (3x1/s)",
+          "column": "pull",
+          "sets": 3,
+          "reps": 1,
+          "perSide": true,
+          "primary": true
+        },
+        {
+          "id": "lv16-slow-muscle-ups",
+          "name": "Slow Muscle-ups",
+          "source": "Slow Muscle-up (3x3)",
+          "column": "pull",
+          "sets": 3,
+          "reps": 3,
+          "perSide": false,
+          "primary": false
+        },
+        {
+          "id": "lv16-full-pistol-squats",
+          "name": "Full Pistol Squats",
+          "source": "Full Pistol Mastery (set count assumed 5x10/s per decision Q5a)",
+          "column": "legs",
+          "sets": 5,
+          "reps": 10,
+          "perSide": true,
+          "primary": true
+        },
+        {
+          "id": "lv16-sissy-squats",
+          "name": "Sissy Squats",
+          "source": "Sissy Squat (4x12)",
+          "column": "legs",
+          "sets": 4,
+          "reps": 12,
+          "perSide": false,
+          "primary": false
+        },
+        {
+          "id": "lv16-planche-to-front-lever-transfers",
+          "name": "Planche-to-Front-Lever Transfers",
+          "source": "Planche-to-FL Transfers (3x3)",
+          "column": "core",
+          "sets": 3,
+          "reps": 3,
+          "perSide": false,
+          "primary": false
+        }
+      ],
+      "tuesday": {
+        "rope": [
+          {
+            "id": "lv16-rope-triple-unders",
+            "name": "Triple Unders",
+            "source": "Rope: 10+ Triple Unders",
+            "column": "rope",
+            "sets": 3,
+            "reps": 10,
+            "perSide": false,
+            "primary": false
+          }
+        ],
+        "halfVolume": [
+          "lv16-planche-push-ups",
+          "lv16-floor-one-arm-push-ups",
+          "lv16-one-arm-pull-ups",
+          "lv16-full-pistol-squats"
+        ]
+      },
+      "sunday": {
+        "runKm": 21.1,
+        "style": "Half-Marathon",
+        "sourceLabel": "Run: Half-Marathon",
+        "timeCapMin": null,
+        "sprints": null,
+        "sprintsMode": null,
+        "default": "run"
+      }
+    }
+  ]
+}

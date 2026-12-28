@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "name": "Scouter",
+    "slug": "scouter",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#0b0e14",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.scouter.app"
+    },
+    "android": {
+      "package": "com.scouter.app",
+      "backgroundColor": "#0b0e14"
+    },
+    "plugins": [
+      [
+        "expo-build-properties",
+        {
+          "ios": {
+            "deploymentTarget": "16.0"
+          },
+          "android": {
+            "minSdkVersion": 29
+          }
+        }
+      ],
+      "expo-font"
+    ]
+  }
+}

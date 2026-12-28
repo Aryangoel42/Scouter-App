@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://scouter.local/schema/calibration.schema.json",
+  "title": "Scouter Calibration Content",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "formula", "defaults", "vectors"],
+  "properties": {
+    "version": {
+      "type": "integer",
+      "const": 1
+    },
+    "formula": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["vectorLevel", "twoMove", "startingLevel", "power"],
+      "properties": {
+        "vectorLevel": { "type": "string", "minLength": 1 },
+        "twoMove": { "type": "string", "minLength": 1 },
+        "startingLevel": { "type": "string", "minLength": 1 },
+        "power": { "type": "string", "minLength": 1 }
+      }
+    },
+    "defaults": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["push", "pull", "legs", "core"],
+      "properties": {
+        "push": { "$ref": "#/$defs/defaultInput" },
+        "pull": { "$ref": "#/$defs/defaultInput" },
+        "legs": { "$ref": "#/$defs/defaultInput" },
+        "core": { "$ref": "#/$defs/defaultInput" }
+      }
+    },
+    "vectors": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["push", "pull", "legs", "core"],
+      "properties": {
+        "push": { "$ref": "#/$defs/vector" },
+        "pull": { "$ref": "#/$defs/vector" },
+        "legs": { "$ref": "#/$defs/vector" },
+        "core": { "$ref": "#/$defs/vector" }
+      }
+    }
+  },
+  "$defs": {
+    "range": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["min", "max"],
+      "properties": {
+        "min": { "type": "integer", "minimum": 0 },
+        "max": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "defaultInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tier", "value"],
+      "properties": {
+        "tier": { "type": "integer", "minimum": 1, "maximum": 4 },
+        "value": { "type": "integer", "minimum": 0 },
+        "secondValue": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "twoMove": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["moveA", "moveB"],
+      "properties": {
+        "moveA": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name", "cap"],
+          "properties": {
+            "name": { "type": "string", "minLength": 1 },
+            "cap": { "type": "integer", "minimum": 1 }
+          }
+        },
+        "moveB": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name", "cap", "range"],
+          "properties": {
+            "name": { "type": "string", "minLength": 1 },
+            "cap": { "type": "integer", "minimum": 1 },
+            "range": { "$ref": "#/$defs/range" }
+          }
+        }
+      }
+    },
+    "tierEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tier", "name", "twoMove"],
+      "properties": {
+        "tier": { "type": "integer", "minimum": 1, "maximum": 4 },
+        "name": { "type": "string", "minLength": 1 },
+        "twoMove": {
+          "oneOf": [
+            { "type": "null" },
+            { "$ref": "#/$defs/twoMove" }
+          ]
+        }
+      }
+    },
+    "vector": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "unit", "range", "cap", "tiers"],
+      "properties": {
+        "label": { "type": "string", "minLength": 1 },
+        "unit": { "type": "string", "enum": ["reps", "seconds"] },
+        "range": { "$ref": "#/$defs/range" },
+        "cap": { "type": "integer", "minimum": 1 },
+        "tiers": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": { "$ref": "#/$defs/tierEntry" }
+        }
+      }
+    }
+  }
+}
