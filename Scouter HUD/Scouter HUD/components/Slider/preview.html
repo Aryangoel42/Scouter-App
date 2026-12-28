@@ -1,0 +1,18 @@
+<!-- @dsCard group="Inputs" height=200 subtitle="Setup screens only · 44px touch row · gold fill, chamfered thumb" -->
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Slider</title>
+<style>.wrap{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:720px}</style></head>
+<body class="sc-crt">
+<div class="wrap">
+  <label class="sc-slider">
+    <span class="sc-slider__head"><span class="sc-slider__label">Target intensity</span><output class="sc-slider__value"><span data-v>70</span><small>%</small></output></span>
+    <span class="sc-slider__rail"><span class="sc-chamfer sc-slider__track"></span><span class="sc-slider__ticks"></span><input type="range" min="0" max="100" value="70"></span>
+    <span class="sc-slider__scale"><span>0</span><span>50</span><span>100</span></span>
+  </label>
+  <label class="sc-slider sc-slider--alert">
+    <span class="sc-slider__head"><span class="sc-slider__label">Target intensity</span><output class="sc-slider__value"><span data-v>92</span><small>% · over limit</small></output></span>
+    <span class="sc-slider__rail"><span class="sc-chamfer sc-slider__track"></span><span class="sc-slider__ticks"></span><input type="range" min="0" max="100" value="92"></span>
+    <span class="sc-slider__scale"><span>0</span><span>50</span><span>100</span></span>
+  </label>
+</div>
+</body></html>

@@ -1,0 +1,161 @@
+/* Scouter HUD — generated from tokens.json */
+:root, [data-theme="dark"] {
+  --night-950: #0b0e14; /* Primitive. Deepest night; the obsidian ground. */
+  --night-950-a70: rgba(11, 14, 20, 0.7); /* Primitive. Night at 70% for scrims. */
+  --night-950-a92: rgba(11, 14, 20, 0.92); /* Primitive. Night at 92% for text plates on images. */
+  --night-900: #141a24; /* Primitive. Slate surface. */
+  --night-900-a85: rgba(20, 26, 36, 0.85); /* Primitive. Slate at 85% for glass cards. */
+  --night-850: #1c2431; /* Primitive. Raised slate for wells and tracks. */
+  --mist-400: #8fa3b3; /* Primitive. Cool grey for secondary text. */
+  --mint-50: #e6ffef; /* Primitive. Green-tinted white for body text. */
+  --green-500: #00ff66; /* Primitive. Scouter phosphor green. */
+  --green-500-a50: rgba(0, 255, 102, 0.5); /* Primitive. Phosphor at 50% for inactive edges. */
+  --green-500-a04: rgba(0, 255, 102, 0.04); /* Primitive. Phosphor at 4% for scanlines. */
+  --gold-500: #f3c304; /* Primitive. Transformation gold. */
+  --gold-500-a20: rgba(243, 195, 4, 0.2); /* Primitive. Transformation gold at 20% for partial-set fills. */
+  --crimson-500: #ff2a54; /* Primitive. Alert crimson. */
+  --crimson-500-a28: rgba(255, 42, 84, 0.28); /* Primitive. Crimson at 28% for the alert wash. */
+  --crimson-500-a22: rgba(255, 42, 84, 0.22); /* Primitive. Crimson at 22% for the visor glass. */
+  --wine-900-a84: rgba(58, 10, 24, 0.84); /* Primitive. Deep wine for the visor's outer falloff. */
+  --obsidian: var(--night-950); /* Semantic. Page and screen background, under the CRT scanline grid. Text on scouter-green, saiyan-gold and kaioken-crimson fills (see on-accent). */
+  --slate: var(--night-900); /* Semantic. Solid card surface where translucency is not wanted (sheets, modals). */
+  --slate-glass: var(--night-900-a85); /* Semantic. Default HUD card fill: slate at 85% so scanlines and imagery read through. */
+  --slate-raised: var(--night-850); /* Semantic. Slider tracks, empty rep pips, pressed ghost buttons, input wells. */
+  --scouter-green: var(--green-500); /* Semantic. Structure and data: card borders, target reticles, telemetry numbers, section labels. 14.2:1 on obsidian, 12.9:1 on slate. */
+  --scouter-green-dim: var(--green-500-a50); /* Semantic. Inactive borders, empty rep-pip outlines, slider track edge, reticle ticks, dividers. 4.0:1 on slate, 3.9:1 on slate-raised (meets 3:1 for meaningful shapes). Never text. */
+  --scanline: var(--green-500-a04); /* Semantic. The 1px CRT scanline drawn every scanline-pitch over obsidian. Nothing else. */
+  --saiyan-gold: var(--gold-500); /* Semantic. Interaction and 'what you're doing now' only: the primary button, the active card's edge, the current rep pip, the active nav tab, slider fill and thumb, and a just-unlocked transformation badge. At most one gold element per region; never on read-only data. 11.6:1 on obsidian. */
+  --partial-fill: var(--gold-500-a20); /* Semantic. Partial-set background tint in checklists (gold at 20%). */
+  --kaioken-crimson: var(--crimson-500); /* Semantic. Alerts and high-intensity tags only (HR zone 5, failed rep, REC). Text on obsidian 5.3:1 and slate 4.8:1; not as text on slate-raised (4.2:1). */
+  --ink: var(--mint-50); /* Semantic. Body copy and focus rings on obsidian, slate and slate-glass (16.5:1+). */
+  --ink-muted: var(--mist-400); /* Semantic. Secondary copy, units, denominators, inactive nav labels on obsidian, slate and slate-raised (6.0:1+). */
+  --on-accent: var(--obsidian); /* Semantic. Text and glyphs on scouter-green, saiyan-gold and kaioken-crimson fills (14.2 / 11.6 / 5.3:1). */
+  --scrim: var(--night-950-a70); /* Semantic. Darkening layer over Backdrop images: top of a screen under the status and app bars, edges of a viewport, under arena-tile labels. */
+  --scrim-strong: var(--night-950-a92); /* Semantic. Directly behind text set on an image (arena-tile name and meta), so ink and ink-muted keep 4.5:1 whatever the scene. */
+  --crimson-wash: var(--crimson-500-a28); /* Semantic. Bottom-up tint added to a Backdrop in an alert state (zone 5, boss arena). Never under text without a scrim. */
+  --visor-tint: var(--crimson-500-a22); /* Semantic. Centre of the reddish-pink scouter visor (ScouterVisor, Calibration). Only behind the visor's own HUD. */
+  --visor-deep: var(--wine-900-a84); /* Semantic. Edge of the scouter visor, fading to obsidian. Green and gold HUD text on it holds 10:1+. */
+  --btn-primary-fill: var(--saiyan-gold); /* Component. Primary button fill and edge. */
+  --btn-primary-label: var(--on-accent); /* Component. Primary button label (11.6:1 on its fill). */
+  --btn-ghost-edge: var(--scouter-green); /* Component. Ghost button edge and label. */
+  --btn-danger-fill: var(--kaioken-crimson); /* Component. Danger button fill. */
+  --card-fill: var(--slate-glass); /* Component. HudCard fill. */
+  --card-edge: var(--scouter-green); /* Component. HudCard edge at rest. */
+  --card-edge-active: var(--saiyan-gold); /* Component. Edge of the one active card. */
+  --card-edge-alert: var(--kaioken-crimson); /* Component. Edge of an alert card. */
+  --pip-done: var(--scouter-green); /* Component. Completed rep pip. */
+  --pip-now: var(--saiyan-gold); /* Component. Rep in progress. */
+  --pip-fail: var(--kaioken-crimson); /* Component. Failed rep hatch. */
+  --pip-empty: var(--slate-raised); /* Component. Remaining rep pip, outlined in scouter-green-dim. */
+  --nav-active: var(--saiyan-gold); /* Component. Active tab label, icon and bar. */
+  --nav-idle: var(--ink-muted); /* Component. Inactive tab label and icon. */
+  --focus-ring: var(--ink); /* Component. 2px focus outline on every control (16:1 on obsidian, 9:1 on gold). */
+  --skeleton-base: var(--slate-raised); /* Component. Loading placeholder blocks. */
+  --skeleton-sweep: var(--scouter-green-dim); /* Component. The scan line that sweeps a loading placeholder. */
+  --glow-green: 0 0 6px rgba(0, 255, 102, 0.55); /* Opt-in glow (sc-chamfer--glow) for the one green panel that must stand out, such as a scan in progress. Cards are unlit by default. */
+  --glow-gold: 0 0 8px rgba(243, 195, 4, 0.6); /* Glow of the active card and the primary button. Applied as filter: drop-shadow so it follows the chamfer. */
+  --glow-crimson: 0 0 8px rgba(255, 42, 84, 0.6); /* Glow of alert cards, danger buttons and alert tags. */
+  --text-glow-green: 0 0 10px rgba(0, 255, 102, 0.45); /* text-shadow on the live rep count and the app-bar wordmark only. */
+  --text-glow-gold: 0 0 8px rgba(243, 195, 4, 0.5); /* text-shadow on a gold value while it is being changed (slider value during drag). */
+}
+:root {
+  --space-1: 4px; /* Pip gaps, icon-to-label gap; also the scanline pitch. */
+  --space-2: 8px; /* Inside badges, between stacked readouts. */
+  --space-3: 12px; /* Gap between cards on a screen. */
+  --space-4: 16px; /* Card padding and the screen side gutter. */
+  --space-5: 24px; /* Between screen sections. */
+  --space-6: 32px; /* Top of a screen title, empty-state padding. */
+  --radius-none: 0; /* Every surface. Corners are chamfered with bevel-md / bevel-sm, never rounded. */
+  --bevel-md: 8px; /* Cards, buttons, sliders, the screen frame. */
+  --bevel-sm: 4px; /* Badges, tags, pips, the slider thumb. */
+  --stroke-hud: 1.5px; /* Glowing border on cards, buttons and reticle rings. */
+  --stroke-hair: 1px; /* Dividers, reticle ticks, scanlines. */
+  --scanline-pitch: 4px; /* Repeat of the CRT grid: one 1px scanline every 4px. */
+  --scanline-weight: 1px; /* Thickness of one scanline. */
+  --backdrop-screen: 0.45; /* Scene behind a whole screen, under glass cards. */
+  --backdrop-panel: 0.9; /* Scene inside a framed viewport or arena tile, where it is the content. */
+  --backdrop-full: 0.7; /* Full-bleed splash and results screens with only a title and one button over it. */
+  --font-pixel: "Press Start 2P", ui-monospace, monospace;
+  --font-body: "Space Mono", ui-monospace, monospace;
+  --font-telemetry: "JetBrains Mono", "Space Mono", ui-monospace, monospace;
+  --text-pixel-display: 400 20px/28px var(--font-pixel); /* Screen titles. One per screen. Always uppercase. */
+  --text-pixel-title: 400 14px/20px var(--font-pixel); /* App bar title, card titles. */
+  --text-pixel-label: 400 10px/16px var(--font-pixel); /* Button labels, nav tabs. */
+  --text-pixel-micro: 400 10px/14px var(--font-pixel); /* Badges, tags, card eyebrow labels, telemetry labels, nav tabs. The mobile floor for pixel type: nothing smaller. */
+  --text-body: 400 14px/20px var(--font-body); /* Coaching copy, descriptions, list rows. */
+  --text-body-sm: 400 12px/18px var(--font-body); /* Helper text, timestamps. */
+  --text-telemetry-xl: 700 64px/64px var(--font-telemetry); /* The live rep count. One per screen, tabular figures. */
+  --text-telemetry-lg: 500 28px/32px var(--font-telemetry); /* Hero readouts: power level, total volume. */
+  --text-telemetry: 500 16px/20px var(--font-telemetry); /* Telemetry cell values, slider values. */
+  --text-telemetry-sm: 400 12px/16px var(--font-telemetry); /* Coordinates, denominators, units, status bar. */
+}
+.pixel-display {
+  font-family: var(--font-pixel);
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.pixel-title {
+  font-family: var(--font-pixel);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.pixel-label {
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  line-height: 16px;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+}
+.pixel-micro {
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  line-height: 14px;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+}
+.body {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body-sm {
+  font-family: var(--font-body);
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.telemetry-xl {
+  font-family: var(--font-telemetry);
+  font-size: 64px;
+  line-height: 64px;
+  font-weight: 700;
+  letter-spacing: -2px;
+}
+.telemetry-lg {
+  font-family: var(--font-telemetry);
+  font-size: 28px;
+  line-height: 32px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.telemetry {
+  font-family: var(--font-telemetry);
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.telemetry-sm {
+  font-family: var(--font-telemetry);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+}

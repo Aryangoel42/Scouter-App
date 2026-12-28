@@ -1,0 +1,28 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Cover</title>
+<style>
+  html,body{margin:0;padding:0;background:var(--obsidian)}
+  .cover{position:relative;width:960px;height:288px;overflow:hidden;background:var(--obsidian)}
+  svg{position:absolute;top:0;left:0}
+  .g{fill:var(--scouter-green)} .y{fill:var(--saiyan-gold)} .r{fill:var(--kaioken-crimson)}
+  .p{fill:none;stroke:var(--obsidian);stroke-width:var(--stroke-hud)}
+  .txt{position:absolute;left:48px;bottom:40px}
+  .name{margin:0;font-family:var(--font-pixel);font-size:64px;line-height:.95;font-weight:400;color:var(--ink)}
+  .tag{margin:16px 0 0;font-family:var(--font-body);font-size:13px;line-height:18px;color:var(--ink-muted)}
+</style></head>
+<body>
+<div class="cover">
+  <!-- blocks: scouter-green 520x112, saiyan-gold 216x112, kaioken-crimson 64x112, on obsidian ground
+       arrangement: top-band skeleton (pixel name too wide for its zone); a strip of unequal chamfered bands, gaps space-4, bleeding off the top
+       pattern: plus grid cut from the green slab — "precise, technical, mono" + the Scouter target crosshair; 24 plusses at space-5 pitch
+       scales: gaps space-4 (16), pitch space-5 (24), corner cuts 2x bevel-md (16) on TL+BR, plus stroke stroke-hud -->
+  <svg width="960" height="112" viewBox="0 0 960 112" aria-hidden="true">
+    <g class="g"><polygon points="0,0 520,0 520,96 504,112 -16,112 -16,16"/></g>
+    <g class="y"><polygon points="552,0 752,0 752,96 736,112 536,112 536,16"/></g>
+    <g class="r"><polygon points="784,0 832,0 832,96 816,112 768,112 768,16"/></g>
+    <path class="p" d="M300 32h8M304 28v8M324 32h8M328 28v8M348 32h8M352 28v8M372 32h8M376 28v8M396 32h8M400 28v8M420 32h8M424 28v8M444 32h8M448 28v8M468 32h8M472 28v8M300 56h8M304 52v8M324 56h8M328 52v8M348 56h8M352 52v8M372 56h8M376 52v8M396 56h8M400 52v8M420 56h8M424 52v8M444 56h8M448 52v8M468 56h8M472 52v8M300 80h8M304 76v8M324 80h8M328 76v8M348 80h8M352 76v8M372 80h8M376 76v8M396 80h8M400 76v8M420 80h8M424 76v8M444 80h8M448 76v8M468 80h8M472 76v8"/>
+  </svg>
+  <div class="txt"><h1 class="name">Scouter HUD</h1><p class="tag">Retro 16-bit arcade meets tactical scouter readout — dark, chamfered, glowing.</p></div>
+</div>
+</body></html>

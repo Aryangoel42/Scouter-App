@@ -1,0 +1,194 @@
+{
+  "version": 1,
+  "formula": {
+    "vectorLevel": "(tier - 1) * 4 + clamp(1, 4, ceil(value / cap * 4))",
+    "twoMove": "min(vectorLevel(tier, moveA, capA), vectorLevel(tier, moveB, capB))",
+    "startingLevel": "min(push, pull, legs, core)",
+    "power": "level * 1150 + sum(vectorLevels) * 65 + lifetimeXP"
+  },
+  "defaults": {
+    "push": {
+      "tier": 2,
+      "value": 24,
+      "secondValue": 12
+    },
+    "pull": {
+      "tier": 2,
+      "value": 12
+    },
+    "legs": {
+      "tier": 2,
+      "value": 32,
+      "secondValue": 24
+    },
+    "core": {
+      "tier": 2,
+      "value": 50
+    }
+  },
+  "vectors": {
+    "push": {
+      "label": "Push & Dips",
+      "unit": "reps",
+      "range": {
+        "min": 1,
+        "max": 40
+      },
+      "cap": 30,
+      "tiers": [
+        {
+          "tier": 1,
+          "name": "Incline",
+          "twoMove": null
+        },
+        {
+          "tier": 2,
+          "name": "Floor + Dip",
+          "twoMove": {
+            "moveA": {
+              "name": "Floor push-ups",
+              "cap": 30
+            },
+            "moveB": {
+              "name": "Dips",
+              "cap": 15,
+              "range": {
+                "min": 0,
+                "max": 30
+              }
+            }
+          }
+        },
+        {
+          "tier": 3,
+          "name": "Archer",
+          "twoMove": null
+        },
+        {
+          "tier": 4,
+          "name": "Planche",
+          "twoMove": null
+        }
+      ]
+    },
+    "pull": {
+      "label": "Pull",
+      "unit": "reps",
+      "range": {
+        "min": 1,
+        "max": 25
+      },
+      "cap": 15,
+      "tiers": [
+        {
+          "tier": 1,
+          "name": "Hang / Neg",
+          "twoMove": null
+        },
+        {
+          "tier": 2,
+          "name": "Pull-up",
+          "twoMove": null
+        },
+        {
+          "tier": 3,
+          "name": "L-Pull",
+          "twoMove": null
+        },
+        {
+          "tier": 4,
+          "name": "Muscle-up",
+          "twoMove": null
+        }
+      ]
+    },
+    "legs": {
+      "label": "Legs & Rope",
+      "unit": "reps",
+      "range": {
+        "min": 5,
+        "max": 60
+      },
+      "cap": 40,
+      "tiers": [
+        {
+          "tier": 1,
+          "name": "Squat + SU",
+          "twoMove": {
+            "moveA": {
+              "name": "Squats",
+              "cap": 40
+            },
+            "moveB": {
+              "name": "Single-unders",
+              "cap": 100,
+              "range": {
+                "min": 0,
+                "max": 200
+              }
+            }
+          }
+        },
+        {
+          "tier": 2,
+          "name": "Vol + DU",
+          "twoMove": {
+            "moveA": {
+              "name": "Squats",
+              "cap": 40
+            },
+            "moveB": {
+              "name": "Double-unders",
+              "cap": 30,
+              "range": {
+                "min": 0,
+                "max": 60
+              }
+            }
+          }
+        },
+        {
+          "tier": 3,
+          "name": "Pistol",
+          "twoMove": null
+        },
+        {
+          "tier": 4,
+          "name": "Triple-U",
+          "twoMove": null
+        }
+      ]
+    },
+    "core": {
+      "label": "Core Hold",
+      "unit": "seconds",
+      "range": {
+        "min": 10,
+        "max": 90
+      },
+      "cap": 60,
+      "tiers": [
+        {
+          "tier": 1,
+          "name": "Plank",
+          "twoMove": null
+        },
+        {
+          "tier": 2,
+          "name": "Hollow",
+          "twoMove": null
+        },
+        {
+          "tier": 3,
+          "name": "L-Sit",
+          "twoMove": null
+        },
+        {
+          "tier": 4,
+          "name": "Lever",
+          "twoMove": null
+        }
+      ]
+    }
+  }
+}

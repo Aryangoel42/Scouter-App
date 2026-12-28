@@ -1,0 +1,1 @@
+Original 2048px renders of the hero on the dark ground, one per tier or pose; file names match the Hero sprites cutouts (`ssj2.png` ↔ `hero-ssj2.webp`). Each has a Gemini sparkle watermark bottom-right — crop it or use the cutouts. `locked.png` is the scouter-style silhouette for a tier not yet reached.

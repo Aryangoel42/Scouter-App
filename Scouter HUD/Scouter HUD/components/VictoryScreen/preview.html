@@ -1,0 +1,43 @@
+<!-- @dsCard group="Screens" height=844 width=390 subtitle="390 × 844 · Journey 2, steps 7–8 — evolution and the new matrix" -->
+<!doctype html>
+<html><head><meta charset="utf-8"><title>VictoryScreen</title>
+<style>
+  body{padding:0;display:flex;justify-content:center;background:var(--obsidian)}
+  .phone{width:390px;height:844px;position:relative;overflow:hidden;display:flex;flex-direction:column}
+  .phone::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:5;background-image:repeating-linear-gradient(to bottom,var(--scanline) 0 var(--scanline-weight),transparent var(--scanline-weight) var(--scanline-pitch))}
+  .main{position:relative;z-index:1;flex:1;min-height:0;display:flex;flex-direction:column;gap:12px;padding:4px 16px 16px}
+  .appbar{display:flex;justify-content:space-between;align-items:center;height:40px;flex:none}
+  .scroll{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:12px;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none}
+  .scroll::-webkit-scrollbar{display:none}
+  .bar{display:flex;align-items:center;gap:8px;height:40px;flex:none}
+  .bar h1{margin:0;flex:1;color:var(--ink)}
+  .back{appearance:none;border:0;background:none;color:var(--scouter-green);width:44px;height:44px;display:grid;place-items:center;margin-left:-12px;cursor:pointer}
+  .field{position:relative;flex:1;min-height:0}
+  .boss-spr{position:absolute;right:-10px;bottom:0;height:300px;width:auto;image-rendering:pixelated}
+  .hero-spr{position:absolute;left:-6px;bottom:0;height:150px;width:auto;image-rendering:pixelated;transform:scaleX(-1)}
+  .log{min-height:20px;margin:0;font-family:var(--font-body);font-size:12px;line-height:18px;color:var(--ink)}
+  .engage{position:absolute;inset:auto 0 0 0}
+  .victory{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;gap:12px;padding:60px 16px 16px;background:var(--scrim-strong)}
+  .victory[hidden]{display:none}
+  .victory h2{margin:0;color:var(--saiyan-gold);text-shadow:var(--text-glow-gold)}
+  .victory .sc-stage{--stage-h:280px}
+  .victory p{margin:0;font-family:var(--font-body);font-size:14px;line-height:20px;color:var(--ink)}
+</style></head>
+<body>
+<div class="phone" data-sc-shake>
+  <div class="sc-backdrop sc-backdrop--full"><img src="/_blob/a3e39577c445ac700155646b5f006b4f" alt="" style="--bd-y:40%"></div>
+  <div class="sc-status sc-layer"><span>19:16</span><span class="sc-status__right"><span class="sc-status__bars" role="img" aria-label="Signal 3 of 3"><i></i><i></i><i></i></span><span class="sc-status__batt">BAT 82%</span></span></div>
+  <div class="main"></div>
+  <section class="victory sc-enter" style="background:var(--scrim)" data-sc-victory aria-live="assertive" aria-label="Victory">
+    <h2 class="pixel-display">LIMIT BREAK</h2>
+    <div class="sc-stage"><span class="sc-chamfer sc-badge sc-badge--gold sc-stage__level">LV 9 · SSJ 4</span><img class="sc-stage__sprite" src="/_blob/11bf2104f36c19d1f5ad773a235072c6" alt="Your new form: Super Saiyan 4, level 9"></div>
+    <p>Majin Buu defeated. Your form evolves to Super Saiyan 4.</p>
+    <section class="sc-chamfer sc-card" aria-label="New matrix" style="display:grid;gap:8px">
+      <span class="sc-card__eyebrow">New matrix · Tier 3 · Next boss: Baby Vegeta</span>
+      <div class="sc-tele-grid" style="grid-template-columns:1fr 1fr"><div class="sc-tele"><span class="sc-tele__label">Unlocked</span><span class="sc-tele__value" style="font-size:14px">Archer push-ups</span></div><div class="sc-tele"><span class="sc-tele__label">Unlocked</span><span class="sc-tele__value" style="font-size:14px">Pistol squats</span></div></div>
+    </section>
+    <a class="sc-chamfer sc-btn sc-btn--primary sc-btn--block" href="#home" style="margin-top:auto;text-decoration:none">Return to chamber</a>
+  </section>
+  <nav class="sc-nav sc-layer" style="--tabs:3" aria-label="Primary"><a href="#home"><span class="sc-icon" data-sc-icon="home"></span>HOME</a><a href="#arena" aria-current="page"><span class="sc-icon" data-sc-icon="arena"></span>ARENA</a><a href="#scouter"><span class="sc-icon" data-sc-icon="scouter"></span>SCOUTER</a></nav>
+</div>
+</body></html>

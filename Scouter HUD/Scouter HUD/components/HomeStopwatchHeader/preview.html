@@ -1,0 +1,269 @@
+<!-- @dsCard group="Logging" height=640 width=390 subtitle="Thursday ladder pinned stopwatch header + 6 rungs × 3 boxes (R16 PB logic)." -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>HomeStopwatchHeader</title>
+<style>
+  body { display:flex; justify-content:center; align-items:flex-start; min-height:100vh; padding:16px; background:var(--obsidian); }
+  .sw-wrap { width:358px; display:grid; gap:12px; }
+  .sw-modebar { display:flex; gap:6px; flex-wrap:wrap; align-items:center; justify-content:space-between; }
+  .sw-chip {
+    appearance:none; border:1px solid var(--scouter-green-dim); background:var(--slate-raised);
+    color:var(--ink-muted); min-height:44px; padding:0 10px; cursor:pointer;
+    font-family:var(--font-pixel); font-size:10px; line-height:14px; text-transform:uppercase;
+    clip-path:polygon(4px 0,100% 0,100% calc(100% - 4px),calc(100% - 4px) 100%,0 100%,0 4px);
+  }
+  .sw-chip[aria-pressed="true"] { border-color:var(--scouter-green); color:var(--scouter-green); background:var(--slate); }
+  .sw-chip:focus-visible { outline:2px solid var(--focus-ring); outline-offset:2px; }
+
+  .sw-header {
+    --c: var(--bevel-md);
+    --edge: var(--scouter-green);
+    --fill: var(--slate);
+    padding: 12px 14px;
+    display:grid;
+    gap:10px;
+  }
+  .sw-header.is-running { --edge: var(--saiyan-gold); --glow: var(--glow-gold); }
+  .sw-header.is-pb { --edge: var(--saiyan-gold); --glow: var(--glow-gold); }
+  .sw-top { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+  .sw-eyebrow { font-family:var(--font-pixel); font-size:10px; line-height:14px; color:var(--scouter-green); text-transform:uppercase; }
+  .sw-header.is-running .sw-eyebrow { color:var(--saiyan-gold); }
+  .sw-pb { font-family:var(--font-telemetry); font-size:12px; line-height:16px; color:var(--ink-muted); font-variant-numeric:tabular-nums; }
+  .sw-pb b { color:var(--scouter-green); font-weight:500; }
+
+  .sw-main { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+  .sw-clock {
+    font-family:var(--font-telemetry); font-size:32px; line-height:36px; font-weight:700;
+    color:var(--scouter-green); font-variant-numeric:tabular-nums; letter-spacing:-0.5px;
+    text-shadow:var(--text-glow-green);
+  }
+  .sw-header.is-running .sw-clock { color:var(--saiyan-gold); text-shadow:var(--text-glow-gold); }
+  .sw-start { min-width:116px; min-height:44px; padding:0 16px; }
+
+  .sw-banner {
+    --c: var(--bevel-sm);
+    --edge: var(--saiyan-gold);
+    --fill: var(--saiyan-gold);
+    --glow: var(--glow-gold);
+    color:var(--on-accent);
+    padding:8px 12px;
+    display:flex; justify-content:space-between; align-items:center; gap:8px;
+    font-family:var(--font-pixel); font-size:10px; line-height:14px; text-transform:uppercase;
+  }
+  .sw-banner--green {
+    --edge: var(--scouter-green);
+    --fill: var(--obsidian);
+    --glow: var(--glow-green);
+    color:var(--scouter-green);
+  }
+
+  .sw-card { --c:var(--bevel-md); --edge:var(--scouter-green); --fill:var(--slate-glass); padding:14px; display:grid; gap:12px; }
+  .sw-rung { display:flex; justify-content:space-between; align-items:center; gap:8px; padding-bottom:10px; border-bottom:1px solid var(--scouter-green-dim); }
+  .sw-rung:last-child { padding-bottom:0; border-bottom:0; }
+  .sw-rung__info { display:grid; gap:2px; min-width:0; }
+  .sw-rung__name { margin:0; font-family:var(--font-pixel); font-size:10px; line-height:14px; color:var(--ink); text-transform:uppercase; }
+  .sw-rung__meta { font-family:var(--font-telemetry); font-size:12px; line-height:16px; color:var(--ink-muted); font-variant-numeric:tabular-nums; }
+  .sw-rung__boxes { display:flex; gap:6px; flex:none; }
+  .sw-rung__boxes .sc-check { width:44px; height:44px; }
+  .sw-hint { font-family:var(--font-body); font-size:12px; line-height:16px; color:var(--ink-muted); margin:0; }
+</style></head>
+<body class="sc-crt">
+<div class="sw-wrap">
+  <div class="sw-modebar" role="group" aria-label="PB Scenario">
+    <button class="sw-chip" type="button" data-pb-mode="existing" aria-pressed="true">PB 14:20</button>
+    <button class="sw-chip" type="button" data-pb-mode="first" aria-pressed="false">First Run (No PB)</button>
+    <button class="sw-chip" type="button" id="sw-reset">Reset</button>
+  </div>
+
+  <header class="sc-chamfer sw-header" id="sw-header" aria-label="Ladder stopwatch">
+    <div class="sw-top">
+      <span class="sw-eyebrow" id="sw-state-label">Thursday Ladder · Time Trial</span>
+      <span class="sw-pb sc-num" id="sw-pb-readout">PB <b>14:20</b></span>
+    </div>
+    <div class="sw-main">
+      <span class="sw-clock sc-num" id="sw-clock" aria-live="off">00:00</span>
+      <button class="sc-chamfer sc-btn sc-btn--primary sw-start" type="button" id="sw-start">START</button>
+    </div>
+    <div class="sc-chamfer sw-banner" id="sw-banner" hidden role="status">
+      <span id="sw-banner-text">+150 XP NEW PB</span>
+      <span class="sc-num" id="sw-banner-time">00:00</span>
+    </div>
+  </header>
+
+  <section class="sc-chamfer sw-card" aria-label="Descending ladder rungs">
+    <div id="sw-rungs"></div>
+    <p class="sw-hint">Ticking the 3rd Burpees box stops the wall-clock stopwatch. First run sets your PB with no bonus (R16).</p>
+  </section>
+</div>
+
+<script>
+(function () {
+  var RUNGS = [
+    { id: 'ladder-jump-rope', name: 'Jump Rope (Singles)', reps: 60, sets: 3 },
+    { id: 'ladder-sit-ups', name: 'Sit-ups', reps: 50, sets: 3 },
+    { id: 'ladder-leg-raises', name: 'Leg Raises', reps: 40, sets: 3 },
+    { id: 'ladder-mountain-climbers', name: 'Mountain Climbers', reps: 30, sets: 3 },
+    { id: 'ladder-double-unders', name: 'Double Unders', reps: 20, sets: 3, note: 'T1: 60 Singles' },
+    { id: 'ladder-burpees', name: 'Burpees', reps: 10, sets: 3, stopsClock: true }
+  ];
+
+  var header = document.getElementById('sw-header');
+  var stateLabel = document.getElementById('sw-state-label');
+  var pbReadout = document.getElementById('sw-pb-readout');
+  var clockEl = document.getElementById('sw-clock');
+  var startBtn = document.getElementById('sw-start');
+  var banner = document.getElementById('sw-banner');
+  var bannerText = document.getElementById('sw-banner-text');
+  var bannerTime = document.getElementById('sw-banner-time');
+  var rungsEl = document.getElementById('sw-rungs');
+  var resetBtn = document.getElementById('sw-reset');
+
+  var state = {
+    pbSeconds: 860, // 14:20 existing PB
+    running: false,
+    stopped: false,
+    startedAtMs: 0,
+    elapsedSec: 0,
+    iv: null,
+    checks: {}
+  };
+
+  function fmt(sec) {
+    var s = Math.max(0, Math.floor(sec));
+    var m = Math.floor(s / 60);
+    var r = s % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
+  }
+
+  function renderHeader() {
+    header.classList.toggle('is-running', state.running);
+    pbReadout.innerHTML = state.pbSeconds === null ? 'PB <b>NONE</b>' : 'PB <b>' + fmt(state.pbSeconds) + '</b>';
+    clockEl.textContent = fmt(state.elapsedSec);
+    if (state.running) {
+      stateLabel.textContent = 'Running · Wall Clock';
+      startBtn.textContent = 'RUNNING';
+      startBtn.disabled = true;
+    } else if (state.stopped) {
+      stateLabel.textContent = 'Stopped · Ladder Logged';
+      startBtn.textContent = 'DONE';
+      startBtn.disabled = true;
+    } else {
+      stateLabel.textContent = 'Thursday Ladder · Time Trial';
+      startBtn.textContent = 'START';
+      startBtn.disabled = false;
+    }
+  }
+
+  function stopClock() {
+    if (!state.running) return;
+    if (state.iv) { clearInterval(state.iv); state.iv = null; }
+    state.elapsedSec = Math.floor((Date.now() - state.startedAtMs) / 1000);
+    state.running = false;
+    state.stopped = true;
+    banner.hidden = false;
+    banner.classList.remove('sw-banner--green');
+    header.classList.remove('is-pb');
+    bannerTime.textContent = fmt(state.elapsedSec);
+
+    if (state.pbSeconds === null) {
+      state.pbSeconds = state.elapsedSec;
+      banner.classList.add('sw-banner--green');
+      bannerText.textContent = 'PB SET · NO BONUS (FIRST RUN)';
+    } else if (state.elapsedSec < state.pbSeconds) {
+      state.pbSeconds = state.elapsedSec;
+      header.classList.add('is-pb');
+      bannerText.textContent = '+150 XP NEW PB';
+      if (window.Scouter && window.Scouter.blip) window.Scouter.blip([880, 1175, 1568], 240);
+    } else {
+      banner.classList.add('sw-banner--green');
+      bannerText.textContent = 'TIME LOGGED · PB UNCHANGED';
+    }
+    renderHeader();
+  }
+
+  function renderRungs() {
+    rungsEl.innerHTML = '';
+    RUNGS.forEach(function (r) {
+      var row = document.createElement('div');
+      row.className = 'sw-rung';
+      var info = document.createElement('div');
+      info.className = 'sw-rung__info';
+      var title = document.createElement('h3');
+      title.className = 'sw-rung__name';
+      title.textContent = r.name;
+      var meta = document.createElement('span');
+      meta.className = 'sw-rung__meta sc-num';
+      meta.textContent = r.sets + '×' + r.reps + (r.note ? ' · ' + r.note : '');
+      info.appendChild(title);
+      info.appendChild(meta);
+
+      var boxes = document.createElement('div');
+      boxes.className = 'sw-rung__boxes';
+      for (var i = 1; i <= r.sets; i++) {
+        (function (idx) {
+          var key = r.id + '-' + idx;
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'sc-chamfer sc-check';
+          btn.setAttribute('data-rung', r.id);
+          btn.setAttribute('data-set', String(idx));
+          btn.setAttribute('aria-pressed', state.checks[key] ? 'true' : 'false');
+          btn.setAttribute('aria-label', r.name + ' set ' + idx + ' of ' + r.sets + (r.stopsClock && idx === r.sets ? ' (stops stopwatch)' : ''));
+          btn.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8l3 3 7-7"/></svg>';
+          btn.addEventListener('click', function () {
+            var next = !state.checks[key];
+            state.checks[key] = next;
+            btn.setAttribute('aria-pressed', next ? 'true' : 'false');
+            if (window.Scouter && window.Scouter.blip) window.Scouter.blip(next ? 988 : 440, 60);
+            if (next && r.stopsClock && idx === r.sets) {
+              stopClock();
+            }
+          });
+          boxes.appendChild(btn);
+        })(i);
+      }
+
+      row.appendChild(info);
+      row.appendChild(boxes);
+      rungsEl.appendChild(row);
+    });
+  }
+
+  function resetAll() {
+    if (state.iv) { clearInterval(state.iv); state.iv = null; }
+    state.running = false;
+    state.stopped = false;
+    state.elapsedSec = 0;
+    state.checks = {};
+    banner.hidden = true;
+    header.classList.remove('is-pb');
+    renderHeader();
+    renderRungs();
+  }
+
+  startBtn.addEventListener('click', function () {
+    if (state.running || state.stopped) return;
+    state.running = true;
+    state.startedAtMs = Date.now();
+    state.elapsedSec = 0;
+    if (window.Scouter && window.Scouter.blip) window.Scouter.blip(523, 90);
+    state.iv = setInterval(function () {
+      state.elapsedSec = Math.floor((Date.now() - state.startedAtMs) / 1000);
+      clockEl.textContent = fmt(state.elapsedSec);
+    }, 250);
+    renderHeader();
+  });
+
+  document.querySelectorAll('[data-pb-mode]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('[data-pb-mode]').forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      state.pbSeconds = btn.getAttribute('data-pb-mode') === 'first' ? null : 860;
+      resetAll();
+    });
+  });
+
+  resetBtn.addEventListener('click', resetAll);
+  renderHeader();
+  renderRungs();
+})();
+</script>
+</body></html>

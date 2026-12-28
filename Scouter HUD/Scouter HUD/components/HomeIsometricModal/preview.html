@@ -1,0 +1,335 @@
+<!-- @dsCard group="Logging" height=560 width=390 subtitle="Core-hold timer modal: 3 s prep, countdown, 00:00 done, stop early partial hold." -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>HomeIsometricModal</title>
+<style>
+  body { display:flex; justify-content:center; align-items:flex-start; min-height:100vh; padding:16px; background:var(--obsidian); }
+  .iso-shell { width:358px; display:grid; gap:12px; }
+  .iso-picker { display:flex; gap:6px; flex-wrap:wrap; }
+  .iso-chip {
+    appearance:none; border:1px solid var(--scouter-green-dim); background:var(--slate-raised);
+    color:var(--ink-muted); min-height:44px; padding:0 12px; cursor:pointer;
+    font-family:var(--font-pixel); font-size:10px; line-height:14px; text-transform:uppercase;
+    clip-path:polygon(4px 0,100% 0,100% calc(100% - 4px),calc(100% - 4px) 100%,0 100%,0 4px);
+  }
+  .iso-chip[aria-pressed="true"] { border-color:var(--scouter-green); color:var(--scouter-green); background:var(--slate); }
+  .iso-chip:focus-visible { outline:2px solid var(--focus-ring); outline-offset:2px; }
+
+  .iso-modal {
+    --c: var(--bevel-md);
+    --edge: var(--scouter-green);
+    --fill: var(--slate);
+    padding: 20px 16px 16px;
+    display: grid;
+    gap: 16px;
+    text-align: center;
+  }
+  .iso-modal.is-prep { --edge: var(--saiyan-gold); --glow: var(--glow-gold); }
+  .iso-modal.is-running { --edge: var(--scouter-green); --glow: var(--glow-green); }
+  .iso-modal.is-done { --edge: var(--scouter-green); --glow: var(--glow-green); }
+
+  .iso-head { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+  .iso-eyebrow { font-family:var(--font-pixel); font-size:10px; line-height:14px; color:var(--scouter-green); text-transform:uppercase; }
+  .iso-modal.is-prep .iso-eyebrow { color:var(--saiyan-gold); }
+  .iso-phase {
+    font-family:var(--font-telemetry); font-size:12px; line-height:16px;
+    color:var(--ink-muted); letter-spacing:.06em; text-transform:uppercase;
+  }
+  .iso-title { margin:0; font-family:var(--font-pixel); font-size:14px; line-height:20px; color:var(--ink); text-transform:uppercase; }
+  .iso-target { font-family:var(--font-telemetry); font-size:12px; line-height:16px; color:var(--ink-muted); font-variant-numeric:tabular-nums; }
+
+  .iso-dial {
+    position:relative; width:196px; height:196px; margin:0 auto;
+    display:grid; place-items:center;
+    background:radial-gradient(circle, rgba(0,255,102,.08) 0%, transparent 68%);
+  }
+  .iso-dial svg { position:absolute; inset:0; width:100%; height:100%; transform:rotate(-90deg); }
+  .iso-ring-bg { fill:none; stroke:var(--slate-raised); stroke-width:8; }
+  .iso-ring-fg { fill:none; stroke:var(--scouter-green); stroke-width:8; stroke-linecap:butt; transition:stroke-dashoffset 120ms linear, stroke 120ms linear; }
+  .iso-modal.is-prep .iso-ring-fg { stroke:var(--saiyan-gold); }
+  .iso-clock {
+    position:relative; z-index:1; display:grid; gap:4px; place-items:center;
+  }
+  .iso-time {
+    font-family:var(--font-telemetry); font-size:44px; line-height:48px; font-weight:700;
+    letter-spacing:-1px; font-variant-numeric:tabular-nums; color:var(--scouter-green);
+    text-shadow:var(--text-glow-green);
+  }
+  .iso-modal.is-prep .iso-time { color:var(--saiyan-gold); text-shadow:var(--text-glow-gold); font-size:56px; line-height:56px; }
+  .iso-sub { font-family:var(--font-pixel); font-size:10px; line-height:14px; color:var(--ink-muted); text-transform:uppercase; }
+
+  .iso-result {
+    --c: var(--bevel-sm);
+    --edge: var(--scouter-green);
+    --fill: var(--obsidian);
+    padding: 10px 12px;
+    display:flex; justify-content:space-between; align-items:center; gap:8px;
+    font-family:var(--font-telemetry); font-size:12px; line-height:16px; color:var(--ink);
+  }
+  .iso-result b { color:var(--scouter-green); font-family:var(--font-pixel); font-size:10px; }
+  .iso-actions { display:grid; gap:8px; }
+  .iso-row { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .iso-haptic { font-family:var(--font-telemetry); font-size:12px; line-height:16px; color:var(--ink-muted); min-height:16px; font-variant-numeric:tabular-nums; }
+  .iso-modal .sc-btn:focus-visible { outline:2px solid var(--focus-ring); outline-offset:3px; }
+
+  .iso-fast { display:flex; align-items:center; justify-content:space-between; font-family:var(--font-telemetry); font-size:12px; color:var(--ink-muted); }
+  .iso-fast label { display:inline-flex; align-items:center; gap:8px; cursor:pointer; min-height:44px; }
+</style></head>
+<body class="sc-crt">
+<div class="iso-shell">
+  <div class="iso-picker" role="group" aria-label="Select isometric hold">
+    <button class="iso-chip" type="button" data-iso-pick data-name="Plank" data-sec="60" aria-pressed="true">Plank 60s</button>
+    <button class="iso-chip" type="button" data-iso-pick data-name="Hollow Hold" data-sec="45" aria-pressed="false">Hollow 45s</button>
+    <button class="iso-chip" type="button" data-iso-pick data-name="L-Sit" data-sec="30" aria-pressed="false">L-Sit 30s</button>
+  </div>
+
+  <section class="sc-chamfer iso-modal" id="iso-modal" role="dialog" aria-modal="true" aria-labelledby="iso-title">
+    <div class="iso-head">
+      <span class="iso-eyebrow" id="iso-eyebrow">Core Hold Timer</span>
+      <span class="iso-phase sc-num" id="iso-phase">READY</span>
+    </div>
+    <div>
+      <h2 class="iso-title" id="iso-title">PLANK</h2>
+      <div class="iso-target sc-num" id="iso-target">Set 1 of 3 · Target 01:00 (60s)</div>
+    </div>
+
+    <div class="iso-dial" aria-live="polite">
+      <svg viewBox="0 0 180 180" aria-hidden="true">
+        <circle class="iso-ring-bg" cx="90" cy="90" r="80"></circle>
+        <circle class="iso-ring-fg" id="iso-ring" cx="90" cy="90" r="80" stroke-dasharray="502.65" stroke-dashoffset="0"></circle>
+      </svg>
+      <div class="iso-clock">
+        <span class="iso-time sc-num" id="iso-time">01:00</span>
+        <span class="iso-sub" id="iso-sub">3S PREP THEN HOLD</span>
+      </div>
+    </div>
+
+    <div class="sc-chamfer iso-result" id="iso-result" hidden role="status">
+      <span id="iso-result-text">Set marked complete</span>
+      <b id="iso-result-xp">+10 XP</b>
+    </div>
+
+    <div class="iso-actions">
+      <button class="sc-chamfer sc-btn sc-btn--primary sc-btn--block" type="button" id="iso-start">START 3S PREP</button>
+      <div class="iso-row">
+        <button class="sc-chamfer sc-btn sc-btn--ghost" type="button" id="iso-stop-early" disabled>STOP EARLY</button>
+        <button class="sc-chamfer sc-btn sc-btn--text" type="button" id="iso-cancel">CANCEL</button>
+      </div>
+    </div>
+    <div class="iso-haptic sc-num" id="iso-status" aria-live="polite">Haptic cue fires at 00:00</div>
+  </section>
+
+  <div class="iso-fast">
+    <label><input type="checkbox" id="iso-fast-toggle"> 10× speed (preview)</label>
+    <span class="sc-num" id="iso-set-badge">SET LOG: 0/3 DONE</span>
+  </div>
+</div>
+
+<script>
+(function () {
+  var CIRC = 2 * Math.PI * 80;
+  var modal = document.getElementById('iso-modal');
+  var eyebrow = document.getElementById('iso-eyebrow');
+  var phaseEl = document.getElementById('iso-phase');
+  var titleEl = document.getElementById('iso-title');
+  var targetEl = document.getElementById('iso-target');
+  var timeEl = document.getElementById('iso-time');
+  var subEl = document.getElementById('iso-sub');
+  var ring = document.getElementById('iso-ring');
+  var resultBox = document.getElementById('iso-result');
+  var resultText = document.getElementById('iso-result-text');
+  var resultXP = document.getElementById('iso-result-xp');
+  var startBtn = document.getElementById('iso-start');
+  var stopEarlyBtn = document.getElementById('iso-stop-early');
+  var cancelBtn = document.getElementById('iso-cancel');
+  var statusEl = document.getElementById('iso-status');
+  var fastToggle = document.getElementById('iso-fast-toggle');
+  var setBadge = document.getElementById('iso-set-badge');
+
+  var state = {
+    name: 'Plank',
+    targetSec: 60,
+    doneSets: 0,
+    phase: 'ready', // ready | prep | running | done | partial
+    remaining: 60,
+    prepLeft: 3,
+    rafId: null,
+    phaseStartMs: 0,
+    durationMs: 0
+  };
+
+  function calcXP(logged, target) {
+    if (logged <= 0) return 0;
+    return Math.max(1, Math.round(10 * logged / target));
+  }
+  function fmtMMSS(sec) {
+    var s = Math.max(0, Math.ceil(sec));
+    var m = Math.floor(s / 60);
+    var r = s % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
+  }
+  function stopLoop() {
+    if (state.rafId) { cancelAnimationFrame(state.rafId); state.rafId = null; }
+  }
+  function render() {
+    modal.classList.toggle('is-prep', state.phase === 'prep');
+    modal.classList.toggle('is-running', state.phase === 'running');
+    modal.classList.toggle('is-done', state.phase === 'done');
+    titleEl.textContent = state.name.toUpperCase();
+    var nextSet = Math.min(3, state.doneSets + 1);
+    targetEl.textContent = 'Set ' + nextSet + ' of 3 · Target ' + fmtMMSS(state.targetSec) + ' (' + state.targetSec + 's)';
+    setBadge.textContent = 'SET LOG: ' + state.doneSets + '/3 DONE';
+
+    if (state.phase === 'ready') {
+      eyebrow.textContent = 'Core Hold Timer';
+      phaseEl.textContent = 'READY';
+      timeEl.textContent = fmtMMSS(state.targetSec);
+      subEl.textContent = '3S PREP THEN HOLD';
+      ring.style.strokeDashoffset = '0';
+      startBtn.textContent = 'START 3S PREP';
+      startBtn.disabled = false;
+      stopEarlyBtn.disabled = true;
+      resultBox.hidden = true;
+      statusEl.textContent = 'Haptic cue fires at 00:00';
+    } else if (state.phase === 'prep') {
+      eyebrow.textContent = 'Get Into Position';
+      phaseEl.textContent = 'PREP';
+      timeEl.textContent = String(Math.max(1, Math.ceil(state.prepLeft)));
+      subEl.textContent = 'BRACE CORE';
+      var prepFrac = state.prepLeft / 3;
+      ring.style.strokeDashoffset = String(CIRC * (1 - prepFrac));
+      startBtn.textContent = 'HOLDING SOON...';
+      startBtn.disabled = true;
+      stopEarlyBtn.disabled = true;
+      resultBox.hidden = true;
+      statusEl.textContent = '3s prep countdown active';
+    } else if (state.phase === 'running') {
+      eyebrow.textContent = 'Hold Active';
+      phaseEl.textContent = 'RUNNING';
+      timeEl.textContent = fmtMMSS(state.remaining);
+      subEl.textContent = 'HOLD UNBROKEN';
+      var frac = state.remaining / state.targetSec;
+      ring.style.strokeDashoffset = String(CIRC * (1 - frac));
+      startBtn.textContent = 'HOLD IN PROGRESS';
+      startBtn.disabled = true;
+      stopEarlyBtn.disabled = false;
+      resultBox.hidden = true;
+      statusEl.textContent = 'Stop early logs a partial hold';
+    } else if (state.phase === 'done') {
+      eyebrow.textContent = 'Hold Complete';
+      phaseEl.textContent = 'DONE';
+      timeEl.textContent = '00:00';
+      subEl.textContent = 'SET MARKED COMPLETE';
+      ring.style.strokeDashoffset = String(CIRC);
+      startBtn.textContent = 'START NEXT SET';
+      startBtn.disabled = false;
+      stopEarlyBtn.disabled = true;
+      resultBox.hidden = false;
+      resultText.textContent = state.name + ' · ' + state.targetSec + 's full hold logged';
+      resultXP.textContent = '+10 XP';
+      statusEl.textContent = '00:00 reached · Vibrate / success chime';
+    } else if (state.phase === 'partial') {
+      eyebrow.textContent = 'Partial Hold Logged';
+      phaseEl.textContent = 'STOPPED EARLY';
+      timeEl.textContent = fmtMMSS(state.remaining);
+      subEl.textContent = 'PARTIAL SET';
+      var pFrac = state.remaining / state.targetSec;
+      ring.style.strokeDashoffset = String(CIRC * (1 - pFrac));
+      startBtn.textContent = 'RESET TIMER';
+      startBtn.disabled = false;
+      stopEarlyBtn.disabled = true;
+      resultBox.hidden = false;
+      var logged = Math.max(1, Math.round(state.targetSec - state.remaining));
+      var xp = calcXP(logged, state.targetSec);
+      resultText.textContent = logged + 's / ' + state.targetSec + 's partial hold logged';
+      resultXP.textContent = '+' + xp + ' XP';
+      statusEl.textContent = 'Partial hold saved (proportioned XP)';
+    }
+  }
+
+  function speed() { return fastToggle.checked ? 10 : 1; }
+
+  function tick() {
+    var elapsedSec = ((Date.now() - state.phaseStartMs) / 1000) * speed();
+    if (state.phase === 'prep') {
+      state.prepLeft = 3 - elapsedSec;
+      if (state.prepLeft <= 0) {
+        state.phase = 'running';
+        state.phaseStartMs = Date.now();
+        state.remaining = state.targetSec;
+        if (window.Scouter && window.Scouter.blip) window.Scouter.blip(880, 70);
+      }
+      render();
+      state.rafId = requestAnimationFrame(tick);
+      return;
+    }
+    if (state.phase === 'running') {
+      state.remaining = Math.max(0, state.targetSec - elapsedSec);
+      if (state.remaining <= 0) {
+        stopLoop();
+        state.phase = 'done';
+        state.doneSets = Math.min(3, state.doneSets + 1);
+        if (window.Scouter && window.Scouter.blip) window.Scouter.blip(1175, 160);
+        render();
+        return;
+      }
+      render();
+      state.rafId = requestAnimationFrame(tick);
+    }
+  }
+
+  startBtn.addEventListener('click', function () {
+    if (state.phase === 'ready' || state.phase === 'done' || state.phase === 'partial') {
+      stopLoop();
+      if (state.phase === 'partial') { state.phase = 'ready'; state.remaining = state.targetSec; render(); return; }
+      state.phase = 'prep';
+      state.prepLeft = 3;
+      state.phaseStartMs = Date.now();
+      if (window.Scouter && window.Scouter.blip) window.Scouter.blip(523, 60);
+      render();
+      state.rafId = requestAnimationFrame(tick);
+    }
+  });
+
+  stopEarlyBtn.addEventListener('click', function () {
+    if (state.phase !== 'running') return;
+    stopLoop();
+    state.phase = 'partial';
+    state.doneSets = Math.min(3, state.doneSets + 1);
+    if (window.Scouter && window.Scouter.blip) window.Scouter.blip(440, 80);
+    render();
+  });
+
+  cancelBtn.addEventListener('click', function () {
+    stopLoop();
+    state.phase = 'ready';
+    state.remaining = state.targetSec;
+    render();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      stopLoop();
+      state.phase = 'ready';
+      state.remaining = state.targetSec;
+      render();
+    }
+  });
+
+  document.querySelectorAll('[data-iso-pick]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      stopLoop();
+      document.querySelectorAll('[data-iso-pick]').forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      state.name = btn.getAttribute('data-name');
+      state.targetSec = +btn.getAttribute('data-sec');
+      state.phase = 'ready';
+      state.remaining = state.targetSec;
+      state.doneSets = 0;
+      render();
+    });
+  });
+
+  window.ScouterIsoTest = { calcXP: calcXP, fmtMMSS: fmtMMSS };
+  render();
+})();
+</script>
+</body></html>

@@ -1,0 +1,349 @@
+<!-- @dsCard group="Screens" height=844 width=390 subtitle="390 × 844 · Stage 0.13 (D7) — two-move steppers, visor lock, ← EDIT VALUES" -->
+<!doctype html>
+<html><head><meta charset="utf-8"><title>CalibrationScreen</title>
+<style>
+  body{padding:0;display:flex;justify-content:center;background:var(--obsidian)}
+  .phone{width:390px;height:844px;position:relative;overflow:hidden;display:flex;flex-direction:column;background:var(--obsidian)}
+  .phone::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:5;background-image:repeating-linear-gradient(to bottom,var(--scanline) 0 var(--scanline-weight),transparent var(--scanline-weight) var(--scanline-pitch))}
+  .phone > .sc-status{position:absolute;top:0;left:0;right:0;z-index:3}
+  .sc-visor{--visor-h:340px;flex:none;padding-top:40px}
+  .deck{position:relative;z-index:1;flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:12px;padding:12px 16px 12px;scrollbar-width:none}
+  .deck::-webkit-scrollbar{display:none}
+  .intro{display:grid;gap:4px}
+  .intro h1{margin:0}
+  .intro p{margin:0;color:var(--ink-muted)}
+  .steppers{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+  .stepper{display:flex;flex-direction:column;gap:6px;padding:8px;background:var(--obsidian);border:1px solid var(--scouter-green-dim)}
+  .stepper__head{display:flex;justify-content:space-between;align-items:baseline;gap:4px}
+  .stepper__lbl{font-family:var(--font-body);font-size:11px;line-height:14px;color:var(--ink)}
+  .stepper__cap{font-family:var(--font-telemetry);font-size:10px;line-height:12px;color:var(--ink-muted);font-variant-numeric:tabular-nums}
+  .stepper__ctrl{display:flex;align-items:center;justify-content:space-between;gap:4px}
+  .stepper__btn{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;background:none;border:0;--fill:var(--slate);--edge:var(--scouter-green-dim);color:var(--scouter-green);font-family:var(--font-pixel);font-size:12px;line-height:12px;cursor:pointer;flex:none}
+  .stepper__btn:hover:not(:disabled){--edge:var(--saiyan-gold);color:var(--saiyan-gold)}
+  .stepper__btn:disabled{opacity:.4;cursor:not-allowed}
+  .stepper__val{flex:1;text-align:center;font-family:var(--font-telemetry);font-size:18px;line-height:22px;color:var(--ink);font-variant-numeric:tabular-nums}
+  .stepper__score{font-family:var(--font-pixel);font-size:10px;line-height:12px;color:var(--saiyan-gold);text-align:center}
+  .two-note{margin:2px 0 0;font-family:var(--font-body);font-size:11px;line-height:14px;color:var(--ink-muted)}
+  .foot{position:relative;z-index:2;flex:none;padding:12px 16px 24px;background:linear-gradient(to top,var(--obsidian) 75%,transparent);display:flex;gap:8px}
+  .foot .sc-btn{min-height:48px}
+  .foot .sc-btn--ghost{flex:0 0 auto;padding:0 12px;font-size:10px}
+  .foot .sc-btn--primary{flex:1}
+</style></head>
+<body>
+<div class="phone" data-sc-cal-v2 id="cal-root">
+  <div class="sc-status sc-layer"><span>06:40</span><span class="sc-status__right"><span class="sc-status__bars" role="img" aria-label="Signal 3 of 3"><i></i><i></i><i></i></span><span class="sc-status__batt">BAT 82%</span></span></div>
+  <section class="sc-visor" aria-label="Scouter visor">
+    <div class="sc-visor__top">
+      <div>
+        <svg class="sc-visor__glyphs" viewBox="0 0 76 10" aria-hidden="true"><rect x="0" y="0" width="2" height="2"/><rect x="2" y="0" width="2" height="2"/><rect x="0" y="2" width="2" height="2"/><rect x="4" y="2" width="2" height="2"/><rect x="0" y="4" width="2" height="2"/><rect x="4" y="4" width="2" height="2"/><rect x="0" y="6" width="2" height="2"/><rect x="2" y="6" width="2" height="2"/><rect x="4" y="6" width="2" height="2"/><rect x="0" y="8" width="2" height="2"/><rect x="4" y="8" width="2" height="2"/><rect x="10" y="0" width="2" height="2"/><rect x="12" y="0" width="2" height="2"/><rect x="10" y="2" width="2" height="2"/><rect x="12" y="2" width="2" height="2"/><rect x="10" y="4" width="2" height="2"/><rect x="12" y="4" width="2" height="2"/><rect x="8" y="8" width="2" height="2"/><rect x="10" y="8" width="2" height="2"/><rect x="16" y="0" width="2" height="2"/><rect x="18" y="0" width="2" height="2"/><rect x="20" y="0" width="2" height="2"/><rect x="16" y="2" width="2" height="2"/><rect x="18" y="2" width="2" height="2"/><rect x="16" y="4" width="2" height="2"/><rect x="18" y="4" width="2" height="2"/><rect x="16" y="6" width="2" height="2"/><rect x="18" y="6" width="2" height="2"/><rect x="18" y="8" width="2" height="2"/><rect x="20" y="8" width="2" height="2"/><rect x="26" y="0" width="2" height="2"/><rect x="28" y="0" width="2" height="2"/><rect x="26" y="2" width="2" height="2"/><rect x="28" y="2" width="2" height="2"/><rect x="26" y="4" width="2" height="2"/><rect x="28" y="4" width="2" height="2"/><rect x="24" y="6" width="2" height="2"/><rect x="28" y="8" width="2" height="2"/><rect x="38" y="0" width="2" height="2"/><rect x="40" y="0" width="2" height="2"/><rect x="40" y="2" width="2" height="2"/><rect x="38" y="4" width="2" height="2"/><rect x="36" y="8" width="2" height="2"/><rect x="38" y="8" width="2" height="2"/><rect x="46" y="0" width="2" height="2"/><rect x="44" y="2" width="2" height="2"/><rect x="46" y="2" width="2" height="2"/><rect x="48" y="2" width="2" height="2"/><rect x="46" y="4" width="2" height="2"/><rect x="44" y="6" width="2" height="2"/><rect x="46" y="6" width="2" height="2"/><rect x="48" y="6" width="2" height="2"/><rect x="44" y="8" width="2" height="2"/><rect x="46" y="8" width="2" height="2"/><rect x="48" y="8" width="2" height="2"/><rect x="54" y="0" width="2" height="2"/><rect x="52" y="2" width="2" height="2"/><rect x="54" y="2" width="2" height="2"/><rect x="56" y="2" width="2" height="2"/><rect x="52" y="4" width="2" height="2"/><rect x="56" y="4" width="2" height="2"/><rect x="54" y="6" width="2" height="2"/><rect x="56" y="6" width="2" height="2"/><rect x="52" y="8" width="2" height="2"/><rect x="56" y="8" width="2" height="2"/><rect x="62" y="0" width="2" height="2"/><rect x="64" y="2" width="2" height="2"/><rect x="62" y="6" width="2" height="2"/><rect x="64" y="6" width="2" height="2"/><rect x="60" y="8" width="2" height="2"/><rect x="64" y="8" width="2" height="2"/><rect x="70" y="0" width="2" height="2"/><rect x="72" y="0" width="2" height="2"/><rect x="70" y="2" width="2" height="2"/><rect x="68" y="6" width="2" height="2"/><rect x="70" y="6" width="2" height="2"/><rect x="72" y="6" width="2" height="2"/><rect x="72" y="8" width="2" height="2"/></svg>
+        <span class="sc-visor__target" data-cal-status aria-live="polite">TARGET // UNKNOWN · CALIBRATING</span>
+      </div>
+      <div class="sc-visor__power"><span class="sc-visor__power-label">Power</span><span class="sc-visor__power-num" data-cal-power>11,280</span></div>
+    </div>
+    <div class="sc-visor__stage">
+      <div class="sc-visor__side">
+        <div class="sc-visor__node"><span class="k">PUSH</span><span class="v" data-cal-node="push">LV 08</span></div>
+        <div class="sc-visor__node"><span class="k">PULL</span><span class="v" data-cal-node="pull">LV 08</span></div>
+      </div>
+      <div class="sc-visor__lock">
+        <svg class="sc-arrow sc-arrow--l" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1L13 8L4 15Z"/></svg>
+        <svg class="sc-arrow sc-arrow--r" viewBox="0 0 16 16" aria-hidden="true"><path d="M12 1L3 8L12 15Z"/></svg>
+        <svg class="sc-arrow sc-arrow--b" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 13L8 3L15 13Z"/></svg>
+        <div class="sc-visor__sil"><img src="/_blob/94789e25380cc1211c7ebe51d0404ec2" alt="Unidentified target silhouette"><img class="glitch" src="/_blob/94789e25380cc1211c7ebe51d0404ec2" alt="" aria-hidden="true"><span class="sc-visor__q" data-cal-q>?</span></div>
+      </div>
+      <div class="sc-visor__side sc-visor__side--right">
+        <div class="sc-visor__node"><span class="k">LEGS</span><span class="v" data-cal-node="legs">LV 08</span></div>
+        <div class="sc-visor__node"><span class="k">CORE</span><span class="v" data-cal-node="core">LV 08</span></div>
+      </div>
+    </div>
+    <div class="sc-visor__bar"><span>WEAKEST LINK // 4 VECTORS</span><span class="sc-visor__form" data-cal-form aria-live="polite">LV 8 · SSJ 3</span></div>
+  </section>
+
+  <div class="deck sc-enter" id="cal-deck">
+    <div class="intro">
+      <h1 class="pixel-label" style="color:var(--scouter-green)">CALIBRATE // 4 VECTORS</h1>
+      <p class="body-sm">Two-move tiers show two steppers; the lower score sets the vector. Your starting level is your weakest vector.</p>
+    </div>
+    <div id="vector-list" style="display:flex;flex-direction:column;gap:12px"></div>
+  </div>
+
+  <div class="foot">
+    <button type="button" class="sc-chamfer sc-btn sc-btn--ghost" id="cal-edit" hidden>← Edit values</button>
+    <button type="button" class="sc-chamfer sc-btn sc-btn--primary" id="cal-lock">Lock target &amp; assign level</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  var CONFIG = [
+    {
+      key: 'push', title: 'PUSH & DIPS', unit: 'reps', label: 'Max unbroken reps',
+      min: 1, max: 40, mid: 20, cap: 30,
+      tier: 2, valueA: 24, valueB: 12,
+      tiers: [
+        { tier: 1, name: 'Incline', twoMove: null },
+        { tier: 2, name: 'Floor+Dip', twoMove: { a: { name: 'Floor push-ups', cap: 30, min: 1, max: 40 }, b: { name: 'Dips', cap: 15, min: 0, max: 30 } } },
+        { tier: 3, name: 'Archer', twoMove: null },
+        { tier: 4, name: 'Planche', twoMove: null }
+      ]
+    },
+    {
+      key: 'pull', title: 'PULL', unit: 'reps', label: 'Max unbroken reps',
+      min: 1, max: 25, mid: 13, cap: 15,
+      tier: 2, valueA: 12, valueB: 0,
+      tiers: [
+        { tier: 1, name: 'Hang/Neg', twoMove: null },
+        { tier: 2, name: 'Pull-up', twoMove: null },
+        { tier: 3, name: 'L-Pull', twoMove: null },
+        { tier: 4, name: 'Muscle-up', twoMove: null }
+      ]
+    },
+    {
+      key: 'legs', title: 'LEGS & ROPE', unit: 'reps', label: 'Max unbroken reps',
+      min: 5, max: 60, mid: 32, cap: 40,
+      tier: 2, valueA: 32, valueB: 24,
+      tiers: [
+        { tier: 1, name: 'Squat+SU', twoMove: { a: { name: 'Squats', cap: 40, min: 5, max: 60 }, b: { name: 'Single-unders', cap: 100, min: 0, max: 200 } } },
+        { tier: 2, name: 'Vol+DU', twoMove: { a: { name: 'Squats', cap: 40, min: 5, max: 60 }, b: { name: 'Double-unders', cap: 30, min: 0, max: 60 } } },
+        { tier: 3, name: 'Pistol', twoMove: null },
+        { tier: 4, name: 'Triple-U', twoMove: null }
+      ]
+    },
+    {
+      key: 'core', title: 'CORE HOLD', unit: 's', label: 'Max hold',
+      min: 10, max: 90, mid: 50, cap: 60,
+      tier: 2, valueA: 50, valueB: 0,
+      tiers: [
+        { tier: 1, name: 'Plank', twoMove: null },
+        { tier: 2, name: 'Hollow', twoMove: null },
+        { tier: 3, name: 'L-Sit', twoMove: null },
+        { tier: 4, name: 'Lever', twoMove: null }
+      ]
+    }
+  ];
+
+  var FORMS = (window.Scouter && window.Scouter.FORM_NAMES) || [];
+  var locked = false;
+  var lastLevel = 0;
+
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function fmt(n) { return Math.round(n).toLocaleString('en-US'); }
+  function vScore(tier, val, cap) {
+    var ratio = Math.ceil((val / cap) * 4);
+    var sub = Math.min(4, Math.max(1, ratio));
+    return Math.min(16, (tier - 1) * 4 + sub);
+  }
+  function activeTier(vec) { return vec.tiers[vec.tier - 1]; }
+  function vectorLevel(vec) {
+    var t = activeTier(vec);
+    if (t.twoMove) {
+      var la = vScore(vec.tier, vec.valueA, t.twoMove.a.cap);
+      var lb = vScore(vec.tier, vec.valueB, t.twoMove.b.cap);
+      return { level: Math.min(la, lb), a: la, b: lb };
+    }
+    var l = vScore(vec.tier, vec.valueA, vec.cap);
+    return { level: l, a: l, b: null };
+  }
+  function compute() {
+    var sum = 0, min = 16, levels = {};
+    CONFIG.forEach(function (v) {
+      var res = vectorLevel(v);
+      levels[v.key] = res;
+      sum += res.level;
+      min = Math.min(min, res.level);
+    });
+    return { level: min, power: min * 1150 + sum * 65, levels: levels };
+  }
+
+  var root = document.getElementById('cal-root');
+  var visor = root.querySelector('.sc-visor');
+  var list = document.getElementById('vector-list');
+  var editBtn = document.getElementById('cal-edit');
+  var lockBtn = document.getElementById('cal-lock');
+  var statusEl = root.querySelector('[data-cal-status]');
+  var powerEl = root.querySelector('[data-cal-power]');
+  var formEl = root.querySelector('[data-cal-form]');
+  var qEl = root.querySelector('[data-cal-q]');
+
+  function renderVectors() {
+    list.innerHTML = '';
+    CONFIG.forEach(function (v) {
+      var t = activeTier(v);
+      var res = vectorLevel(v);
+      var card = document.createElement('article');
+      card.className = 'sc-chamfer sc-card sc-vector';
+      card.setAttribute('data-vector', v.key);
+      card.setAttribute('aria-labelledby', 'v-' + v.key);
+
+      var head = '<header class="sc-vector__head"><h3 class="sc-vector__title" id="v-' + v.key + '">' + v.title + '</h3><span class="sc-vector__lv">LV ' + pad(res.level) + '</span></header>';
+      var radios = '<div class="sc-tiers" role="radiogroup" aria-label="' + v.title + ' variation tier">';
+      v.tiers.forEach(function (tr) {
+        var on = tr.tier === v.tier;
+        radios += '<button type="button" class="sc-chamfer sc-tier" role="radio" data-vkey="' + v.key + '" data-tier="' + tr.tier + '" aria-checked="' + on + '" tabindex="' + (on ? '0' : '-1') + '"' + (locked ? ' disabled' : '') + '><b>T' + tr.tier + '</b><span>' + tr.name + '</span></button>';
+      });
+      radios += '</div>';
+
+      var inputHtml = '';
+      if (t.twoMove) {
+        var ma = t.twoMove.a, mb = t.twoMove.b;
+        var va = Math.max(ma.min, Math.min(ma.max, v.valueA));
+        var vb = Math.max(mb.min, Math.min(mb.max, v.valueB));
+        v.valueA = va; v.valueB = vb;
+        inputHtml =
+          '<div class="steppers">' +
+            '<div class="stepper">' +
+              '<div class="stepper__head"><span class="stepper__lbl">' + ma.name + '</span><span class="stepper__cap">cap ' + ma.cap + '</span></div>' +
+              '<div class="stepper__ctrl">' +
+                '<button type="button" class="sc-chamfer sc-chamfer--sm stepper__btn" data-step="-1" data-slot="a" data-vkey="' + v.key + '" aria-label="Decrease ' + ma.name + '"' + (locked || va <= ma.min ? ' disabled' : '') + '>−</button>' +
+                '<span class="stepper__val" aria-live="polite">' + va + '</span>' +
+                '<button type="button" class="sc-chamfer sc-chamfer--sm stepper__btn" data-step="1" data-slot="a" data-vkey="' + v.key + '" aria-label="Increase ' + ma.name + '"' + (locked || va >= ma.max ? ' disabled' : '') + '>+</button>' +
+              '</div>' +
+              '<span class="stepper__score">LV ' + pad(res.a) + '</span>' +
+            '</div>' +
+            '<div class="stepper">' +
+              '<div class="stepper__head"><span class="stepper__lbl">' + mb.name + '</span><span class="stepper__cap">cap ' + mb.cap + '</span></div>' +
+              '<div class="stepper__ctrl">' +
+                '<button type="button" class="sc-chamfer sc-chamfer--sm stepper__btn" data-step="-1" data-slot="b" data-vkey="' + v.key + '" aria-label="Decrease ' + mb.name + '"' + (locked || vb <= mb.min ? ' disabled' : '') + '>−</button>' +
+                '<span class="stepper__val" aria-live="polite">' + vb + '</span>' +
+                '<button type="button" class="sc-chamfer sc-chamfer--sm stepper__btn" data-step="1" data-slot="b" data-vkey="' + v.key + '" aria-label="Increase ' + mb.name + '"' + (locked || vb >= mb.max ? ' disabled' : '') + '>+</button>' +
+              '</div>' +
+              '<span class="stepper__score">LV ' + pad(res.b) + '</span>' +
+            '</div>' +
+          '</div>' +
+          '<p class="two-note">Vector takes lower score: min(LV ' + pad(res.a) + ', LV ' + pad(res.b) + ') = LV ' + pad(res.level) + '</p>';
+      } else {
+        var pct = ((v.valueA - v.min) / (v.max - v.min)) * 100;
+        inputHtml =
+          '<label class="sc-slider">' +
+            '<span class="sc-slider__head"><span class="sc-slider__label">' + v.label + '</span><output class="sc-slider__value"><span data-v>' + v.valueA + '</span><small>' + v.unit + '</small></output></span>' +
+            '<span class="sc-slider__rail"><span class="sc-chamfer sc-slider__track" style="--val:' + pct + '%"></span><span class="sc-slider__ticks"></span><input type="range" data-vkey="' + v.key + '" min="' + v.min + '" max="' + v.max + '" value="' + v.valueA + '" aria-label="' + v.title + ': ' + v.label + '"' + (locked ? ' disabled' : '') + '></span>' +
+            '<span class="sc-slider__scale"><span>' + v.min + '</span><span>' + v.mid + '</span><span>' + v.max + '</span></span>' +
+          '</label>';
+      }
+
+      card.innerHTML = head + radios + inputHtml;
+      list.appendChild(card);
+    });
+  }
+
+  function updateVisor(playSound) {
+    var s = compute();
+    powerEl.textContent = fmt(s.power);
+    var fname = FORMS[s.level - 1] ? FORMS[s.level - 1].short : ('LV ' + s.level);
+    formEl.textContent = 'LV ' + s.level + ' · ' + fname;
+    CONFIG.forEach(function (v) {
+      var n = root.querySelector('[data-cal-node="' + v.key + '"]');
+      if (n) n.textContent = 'LV ' + pad(s.levels[v.key].level);
+    });
+    if (playSound && s.level !== lastLevel && lastLevel && window.Scouter) {
+      window.Scouter.blip(440 + s.level * 40, 40);
+    }
+    lastLevel = s.level;
+    root.setAttribute('data-level', String(s.level));
+    return s;
+  }
+
+  function setLocked(state) {
+    locked = state;
+    var s = updateVisor(false);
+    if (locked) {
+      visor.classList.add('is-locked');
+      statusEl.textContent = 'LOCKED // BASELINE RECORDED';
+      qEl.textContent = 'L' + s.level;
+      editBtn.hidden = false;
+      lockBtn.textContent = 'Enter time chamber →';
+      if (window.Scouter) window.Scouter.blip(1175, 160);
+    } else {
+      visor.classList.remove('is-locked');
+      statusEl.textContent = 'TARGET // UNKNOWN · CALIBRATING';
+      qEl.textContent = '?';
+      editBtn.hidden = true;
+      lockBtn.textContent = 'Lock target & assign level';
+      if (window.Scouter) window.Scouter.blip(440, 60);
+    }
+    renderVectors();
+  }
+
+  list.addEventListener('click', function (e) {
+    if (locked) return;
+    var radio = e.target.closest('[role=radio]');
+    if (radio) {
+      var vkey = radio.getAttribute('data-vkey');
+      var vec = CONFIG.find(function (x) { return x.key === vkey; });
+      if (vec) {
+        vec.tier = +radio.getAttribute('data-tier');
+        var t = activeTier(vec);
+        if (t.twoMove) {
+          vec.valueA = Math.max(t.twoMove.a.min, Math.min(t.twoMove.a.max, vec.valueA));
+          vec.valueB = Math.max(t.twoMove.b.min, Math.min(t.twoMove.b.max, vec.valueB));
+        }
+        renderVectors();
+        updateVisor(true);
+      }
+      return;
+    }
+    var step = e.target.closest('[data-step]');
+    if (step) {
+      var sv = CONFIG.find(function (x) { return x.key === step.getAttribute('data-vkey'); });
+      if (!sv) return;
+      var slot = step.getAttribute('data-slot');
+      var delta = +step.getAttribute('data-step');
+      var meta = activeTier(sv).twoMove[slot];
+      var prop = slot === 'a' ? 'valueA' : 'valueB';
+      sv[prop] = Math.max(meta.min, Math.min(meta.max, sv[prop] + delta));
+      renderVectors();
+      updateVisor(true);
+    }
+  });
+
+  list.addEventListener('input', function (e) {
+    if (locked || !e.target.matches('input[type=range]')) return;
+    var vec = CONFIG.find(function (x) { return x.key === e.target.getAttribute('data-vkey'); });
+    if (!vec) return;
+    vec.valueA = +e.target.value;
+    var card = e.target.closest('[data-vector]');
+    var out = card.querySelector('[data-v]');
+    var tr = card.querySelector('.sc-slider__track');
+    var res = vectorLevel(vec);
+    if (out) out.textContent = String(vec.valueA);
+    if (tr) tr.style.setProperty('--val', ((vec.valueA - vec.min) / (vec.max - vec.min) * 100) + '%');
+    var lvEl = card.querySelector('.sc-vector__lv');
+    if (lvEl) lvEl.textContent = 'LV ' + pad(res.level);
+    updateVisor(true);
+  });
+
+  list.addEventListener('keydown', function (e) {
+    if (locked) return;
+    var radio = e.target.closest('[role=radio]');
+    if (!radio) return;
+    var d = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
+    if (!d) return;
+    e.preventDefault();
+    var vkey = radio.getAttribute('data-vkey');
+    var vec = CONFIG.find(function (x) { return x.key === vkey; });
+    if (!vec) return;
+    vec.tier = ((vec.tier - 1 + d + 4) % 4) + 1;
+    renderVectors();
+    updateVisor(true);
+    var next = list.querySelector('[role=radio][data-vkey="' + vkey + '"][data-tier="' + vec.tier + '"]');
+    if (next) next.focus();
+  });
+
+  lockBtn.addEventListener('click', function () {
+    if (!locked) {
+      setLocked(true);
+    } else {
+      statusEl.textContent = 'ENTERING TIME CHAMBER…';
+      if (window.Scouter) window.Scouter.blip(1319, 140);
+    }
+  });
+
+  editBtn.addEventListener('click', function () {
+    setLocked(false);
+  });
+
+  renderVectors();
+  updateVisor(false);
+})();
+</script>
+</body></html>

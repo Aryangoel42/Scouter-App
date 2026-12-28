@@ -1,0 +1,319 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://scouter.local/schema/levels.schema.json",
+  "title": "Scouter Levels Content",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "weekly", "strikeBundles", "levels"],
+  "properties": {
+    "version": {
+      "type": "integer",
+      "const": 1
+    },
+    "weekly": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "restDayDefault",
+        "warmupBonusXP",
+        "mobilityXP",
+        "ladderPbBonusXP",
+        "warmup",
+        "thursdayLadder"
+      ],
+      "properties": {
+        "restDayDefault": {
+          "type": "string",
+          "enum": ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"]
+        },
+        "warmupBonusXP": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "mobilityXP": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ladderPbBonusXP": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "warmup": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": { "$ref": "#/$defs/exercise" }
+        },
+        "thursdayLadder": {
+          "type": "array",
+          "minItems": 6,
+          "maxItems": 6,
+          "items": { "$ref": "#/$defs/exercise" }
+        }
+      }
+    },
+    "strikeBundles": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["1", "2", "3", "4"],
+      "properties": {
+        "1": { "$ref": "#/$defs/strikeBundleList" },
+        "2": { "$ref": "#/$defs/strikeBundleList" },
+        "3": { "$ref": "#/$defs/strikeBundleList" },
+        "4": { "$ref": "#/$defs/strikeBundleList" }
+      }
+    },
+    "levels": {
+      "type": "array",
+      "minItems": 16,
+      "maxItems": 16,
+      "items": { "$ref": "#/$defs/level" }
+    }
+  },
+  "$defs": {
+    "strikeButton": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "move", "name", "reps", "dmgPerRep", "damage"],
+      "properties": {
+        "label": {
+          "type": "string",
+          "enum": ["PUSH", "DIP", "PULL", "ROPE"]
+        },
+        "move": {
+          "type": "string",
+          "enum": ["push", "dip", "pull", "rope"]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reps": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "dmgPerRep": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "damage": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "strikeBundleList": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": { "$ref": "#/$defs/strikeButton" }
+    },
+    "exercise": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "source", "column", "sets", "perSide", "primary"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "column": {
+          "type": "string",
+          "enum": ["push1", "push2", "pull", "legs", "core", "rope", "warmup", "ladder"]
+        },
+        "sets": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "reps": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "seconds": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "perSide": {
+          "type": "boolean"
+        },
+        "primary": {
+          "type": "boolean"
+        },
+        "unitLabel": {
+          "type": "string",
+          "minLength": 1
+        },
+        "lastSetReps": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "tier1Substitute": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name", "reps"],
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "reps": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        }
+      },
+      "oneOf": [
+        { "required": ["reps"] },
+        { "required": ["seconds"] }
+      ]
+    },
+    "level": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "level",
+        "tier",
+        "form",
+        "boss",
+        "backdrop",
+        "xpCap",
+        "graduationBenchmark",
+        "main",
+        "tuesday",
+        "sunday"
+      ],
+      "properties": {
+        "level": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16
+        },
+        "tier": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+        },
+        "form": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["short", "full"],
+          "properties": {
+            "short": { "type": "string", "minLength": 1 },
+            "full": { "type": "string", "minLength": 1 }
+          }
+        },
+        "boss": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name", "maxHP", "regenPerMin"],
+          "properties": {
+            "name": { "type": "string", "minLength": 1 },
+            "maxHP": { "type": "integer", "minimum": 1 },
+            "regenPerMin": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "backdrop": {
+          "type": "string",
+          "minLength": 1
+        },
+        "xpCap": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "graduationBenchmark": {
+          "type": "string",
+          "minLength": 1
+        },
+        "main": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/exercise" }
+        },
+        "tuesday": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["rope", "halfVolume"],
+          "properties": {
+            "rope": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 2,
+              "items": { "$ref": "#/$defs/exercise" }
+            },
+            "halfVolume": {
+              "type": "array",
+              "minItems": 4,
+              "maxItems": 4,
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+              }
+            }
+          }
+        },
+        "sunday": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "runKm",
+            "style",
+            "sourceLabel",
+            "timeCapMin",
+            "sprints",
+            "sprintsMode",
+            "default"
+          ],
+          "properties": {
+            "runKm": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "style": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sourceLabel": {
+              "type": "string",
+              "minLength": 1
+            },
+            "timeCapMin": {
+              "type": ["integer", "null"],
+              "minimum": 1
+            },
+            "sprints": {
+              "oneOf": [
+                { "type": "null" },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["name", "sets"],
+                  "properties": {
+                    "name": { "type": "string", "minLength": 1 },
+                    "sets": { "type": "integer", "minimum": 1 }
+                  }
+                }
+              ]
+            },
+            "sprintsMode": {
+              "type": ["string", "null"],
+              "enum": ["addOn", "alternate", null]
+            },
+            "default": {
+              "type": "string",
+              "enum": ["run", "sprints"]
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,79 @@
+<!-- @dsCard group="Screens" height=844 width=390 subtitle="390 × 844 · Stage 0.13 (U8) — first-run health disclaimer, privacy summary, opt-in analytics" -->
+<!doctype html>
+<html><head><meta charset="utf-8"><title>ConsentScreen</title>
+<style>
+  body{padding:0;display:flex;justify-content:center;background:var(--obsidian)}
+  .phone{width:390px;height:844px;position:relative;overflow:hidden;display:flex;flex-direction:column;background:var(--obsidian);color:var(--ink)}
+  .phone::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:5;background-image:repeating-linear-gradient(to bottom,var(--scanline) 0 var(--scanline-weight),transparent var(--scanline-weight) var(--scanline-pitch))}
+  .main{position:relative;z-index:1;flex:1;min-height:0;display:flex;flex-direction:column;padding:12px 16px 24px;gap:16px}
+  .brand{display:flex;flex-direction:column;align-items:center;gap:12px;margin:28px 0 8px}
+  .brand-lockup{display:flex;align-items:center;gap:10px}
+  .brand-tag{font-family:var(--font-pixel);font-size:10px;line-height:14px;color:var(--scouter-green);letter-spacing:.08em}
+  .heading{margin:0;font-family:var(--font-pixel);font-size:12px;line-height:18px;color:var(--saiyan-gold);letter-spacing:.06em;text-align:center}
+  .card-pad{padding:16px;display:flex;flex-direction:column;gap:12px}
+  .copy{margin:0;font-family:var(--font-body);font-size:14px;line-height:22px;color:var(--ink)}
+  .privacy{margin:0;padding-top:10px;border-top:1px solid var(--scouter-green-dim);font-family:var(--font-body);font-size:12px;line-height:18px;color:var(--ink-muted)}
+  .opt-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:10px 14px}
+  .opt-text{display:flex;flex-direction:column;gap:2px}
+  .opt-title{font-family:var(--font-pixel);font-size:10px;line-height:14px;color:var(--ink)}
+  .opt-sub{font-family:var(--font-body);font-size:12px;line-height:16px;color:var(--ink-muted)}
+  .toggle{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:68px;min-height:44px;padding:0 10px;background:none;border:0;--fill:var(--obsidian);--edge:var(--scouter-green-dim);color:var(--ink-muted);font-family:var(--font-pixel);font-size:10px;line-height:12px;cursor:pointer}
+  .toggle[aria-checked="true"]{color:var(--obsidian);--fill:var(--scouter-green);--edge:var(--scouter-green)}
+  .toggle:focus-visible{outline:2px solid var(--saiyan-gold);outline-offset:2px}
+  .spacer{flex:1}
+  .foot{display:flex;flex-direction:column;gap:10px}
+  .foot-note{margin:0;text-align:center;font-family:var(--font-body);font-size:11px;line-height:16px;color:var(--ink-muted)}
+</style></head>
+<body>
+<div class="phone">
+  <div class="sc-status sc-layer"><span>06:40</span><span class="sc-status__right"><span class="sc-status__bars" role="img" aria-label="Signal 3 of 3"><i></i><i></i><i></i></span><span class="sc-status__batt">BAT 82%</span></span></div>
+  <main class="main sc-enter">
+    <div class="brand">
+      <div class="brand-lockup" aria-label="Scouter">
+        <span class="sc-mark" style="--mark:36px" data-sc-mark></span>
+        <span class="pixel-title" style="font-size:18px;letter-spacing:.12em">SCOUTER</span>
+      </div>
+      <span class="brand-tag">PRE-FLIGHT // CLEARANCE</span>
+    </div>
+
+    <h1 class="heading">HEALTH &amp; PRIVACY NOTICE</h1>
+
+    <section class="sc-chamfer sc-card card-pad" aria-label="Health disclaimer and privacy summary">
+      <p class="copy">Scouter tracks bodyweight workouts for informational and motivational use. It is not medical advice. Stop immediately if you feel pain, dizziness, or shortness of breath, and consult a qualified physician before starting or increasing an exercise routine.</p>
+      <p class="privacy">Your workouts save locally on your device and optionally sync to your account. Analytics are off by default; we do not sell your data or show ads.</p>
+    </section>
+
+    <section class="sc-chamfer sc-card opt-row" aria-label="Analytics consent">
+      <div class="opt-text">
+        <span class="opt-title" id="analytics-lbl">USAGE ANALYTICS</span>
+        <span class="opt-sub">Optional numeric events only. No PII.</span>
+      </div>
+      <button type="button" class="sc-chamfer sc-chamfer--sm toggle" id="analytics-toggle" role="switch" aria-checked="false" aria-labelledby="analytics-lbl">OFF</button>
+    </section>
+
+    <div class="spacer"></div>
+
+    <footer class="foot">
+      <p class="foot-note">Full disclaimer and privacy policy stay available in Settings.</p>
+      <button type="button" class="sc-chamfer sc-btn sc-btn--primary sc-btn--block" id="consent-continue">I understand — calibrate</button>
+    </footer>
+  </main>
+</div>
+<script>
+  (function () {
+    var tog = document.getElementById('analytics-toggle');
+    var btn = document.getElementById('consent-continue');
+    tog.addEventListener('click', function () {
+      var on = tog.getAttribute('aria-checked') !== 'true';
+      tog.setAttribute('aria-checked', String(on));
+      tog.textContent = on ? 'ON' : 'OFF';
+      if (window.Scouter) window.Scouter.blip(on ? 988 : 440, 60);
+    });
+    btn.addEventListener('click', function () {
+      if (window.Scouter) window.Scouter.blip(1175, 120);
+      btn.textContent = 'Cleared — launching calibration';
+      btn.disabled = true;
+    });
+  })();
+</script>
+</body></html>

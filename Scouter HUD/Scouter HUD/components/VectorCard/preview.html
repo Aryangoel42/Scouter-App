@@ -1,0 +1,21 @@
+<!-- @dsCard group="Inputs" height=420 width=390 subtitle="One calibration axis · tier radio + max-reps slider" -->
+<!doctype html>
+<html><head><meta charset="utf-8"><title>VectorCard</title>
+<style>.g{display:grid;gap:12px;max-width:358px}</style></head>
+<body class="sc-crt"><div class="g"><article class="sc-chamfer sc-card sc-vector" data-cal-vector="push" data-cap="30" aria-labelledby="v-push">
+  <header class="sc-vector__head"><h3 class="sc-vector__title" id="v-push">PUSH & DIPS</h3><span class="sc-vector__lv" data-cal-lv>LV 08</span></header>
+  <div class="sc-tiers" role="radiogroup" aria-label="Push & Dips variation tier"><button type="button" class="sc-chamfer sc-tier" role="radio" data-tier="1" aria-checked="false" tabindex="-1"><b>T1</b><span>Incline</span></button><button type="button" class="sc-chamfer sc-tier" role="radio" data-tier="2" aria-checked="true" tabindex="0"><b>T2</b><span>Floor+Dip</span></button><button type="button" class="sc-chamfer sc-tier" role="radio" data-tier="3" aria-checked="false" tabindex="-1"><b>T3</b><span>Archer</span></button><button type="button" class="sc-chamfer sc-tier" role="radio" data-tier="4" aria-checked="false" tabindex="-1"><b>T4</b><span>Planche</span></button></div>
+  <label class="sc-slider">
+    <span class="sc-slider__head"><span class="sc-slider__label">Max unbroken reps</span><output class="sc-slider__value"><span data-v>24</span><small>reps</small></output></span>
+    <span class="sc-slider__rail"><span class="sc-chamfer sc-slider__track"></span><span class="sc-slider__ticks"></span><input type="range" min="1" max="40" value="24" aria-label="Push & Dips: max unbroken reps"></span>
+    <span class="sc-slider__scale"><span>1</span><span>20</span><span>40</span></span>
+  </label>
+</article><article class="sc-chamfer sc-card sc-vector" data-cal-vector="core" data-cap="60" aria-labelledby="v-core">
+  <header class="sc-vector__head"><h3 class="sc-vector__title" id="v-core">CORE HOLD</h3><span class="sc-vector__lv" data-cal-lv>LV 12</span></header>
+  <div class="sc-tiers" role="radiogroup" aria-label="Core Hold variation tier"><button type="button" class="sc-chamfer sc-tier" role="radio" data-tier="1" aria-checked="false" tabindex="-1"><b>T1</b><span>Plank</span></button><button type="button" class="sc-chamfer sc-tier" role="radio" data-tier="2" aria-checked="false" tabindex="-1"><b>T2</b><span>Hollow</span></button><button type="button" class="sc-chamfer sc-tier" role="radio" data-tier="3" aria-checked="true" tabindex="0"><b>T3</b><span>L-Sit</span></button><button type="button" class="sc-chamfer sc-tier" role="radio" data-tier="4" aria-checked="false" tabindex="-1"><b>T4</b><span>Lever</span></button></div>
+  <label class="sc-slider">
+    <span class="sc-slider__head"><span class="sc-slider__label">Max hold</span><output class="sc-slider__value"><span data-v>50</span><small>s</small></output></span>
+    <span class="sc-slider__rail"><span class="sc-chamfer sc-slider__track"></span><span class="sc-slider__ticks"></span><input type="range" min="10" max="90" value="50" aria-label="Core Hold: max hold"></span>
+    <span class="sc-slider__scale"><span>10</span><span>50</span><span>90</span></span>
+  </label>
+</article></div></body></html>

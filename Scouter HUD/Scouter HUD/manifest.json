@@ -1,0 +1,1816 @@
+{
+  "manifestVersion": 3,
+  "name": "Scouter HUD",
+  "namespace": "Scouter",
+  "files": [
+    "assets/Backdrops/README.md",
+    "assets/Backgrounds/README.md",
+    "assets/Flow renders/README.md",
+    "assets/Goku all States/README.md",
+    "assets/Hero sprites/README.md",
+    "assets/Logos/README.md",
+    "assets/Scouter/README.md",
+    "assets/Villain sprites/README.md",
+    "assets/villans/README.md",
+    "components/ArenaScreen/README.md",
+    "components/Backdrop/README.md",
+    "components/Badge/README.md",
+    "components/Banner/README.md",
+    "components/BossHP/README.md",
+    "components/BossRadar/README.md",
+    "components/BrandBoard/README.md",
+    "components/Button/README.md",
+    "components/CalibrationScreen/README.md",
+    "components/HeroStage/README.md",
+    "components/HomeFatigueScreen/README.md",
+    "components/HomeScreen/README.md",
+    "components/HomeThreatScreen/README.md",
+    "components/HudCard/README.md",
+    "components/LevelRoadmap/README.md",
+    "components/NavBar/README.md",
+    "components/PowerReading/README.md",
+    "components/Reticle/README.md",
+    "components/ScouterScreen/README.md",
+    "components/ScouterVisor/README.md",
+    "components/ScreenFlow/README.md",
+    "components/SetChecklist/README.md",
+    "components/Slider/README.md",
+    "components/States/README.md",
+    "components/StatusBar/README.md",
+    "components/StrikeButton/README.md",
+    "components/Telemetry/README.md",
+    "components/ThreatAlert/README.md",
+    "components/VectorCard/README.md",
+    "components/VictoryScreen/README.md",
+    "components/XPBar/README.md",
+    "components/bundle.css",
+    "components/bundle.js",
+    "components/index.d.ts",
+    "tokens.css"
+  ],
+  "libraries": [],
+  "components": [
+    {
+      "name": "ArenaScreen",
+      "group": "Screens",
+      "summary": "Journey 2 — The Limit Break, steps 3–7."
+    },
+    {
+      "name": "Backdrop",
+      "group": "Imagery",
+      "summary": "A scene from the Backdrops asset group laid behind content, with a scrim so text and cards stay readable."
+    },
+    {
+      "name": "Badge",
+      "group": "Status",
+      "summary": "A 24px chamfered tag in pixel-micro caps (10px) for status, tiers, unlocks and alerts."
+    },
+    {
+      "name": "Banner",
+      "group": "Feedback",
+      "summary": "A one-line event notice that sits in the page flow (not a toast that times out): an icon, a pixel-micro title and one body-sm sentence with the number that mat…"
+    },
+    {
+      "name": "BossHP",
+      "group": "Arena",
+      "summary": "The boss's name, a 24px segmented crimson health bar and the regeneration ticker."
+    },
+    {
+      "name": "BossRadar",
+      "group": "Progress",
+      "summary": "A small scope (green rings, a slow sweep, your gold square at the centre, the boss as a crimson blip) beside the next boss's name, the XP still needed to trigg…"
+    },
+    {
+      "name": "BrandBoard",
+      "group": "Brand",
+      "summary": "A one-page identity overview in nine panels: mark and wordmark, mark construction, app icon and app-bar lockup, the promise line, the colour system, the three…"
+    },
+    {
+      "name": "Button",
+      "group": "Actions",
+      "summary": "A chamfered 48px-tall command button labelled in pixel-label caps."
+    },
+    {
+      "name": "CalibrationScreen",
+      "group": "Screens",
+      "summary": "Journey 0 — The Scouter Calibration (first-time onboarding)."
+    },
+    {
+      "name": "HeroStage",
+      "group": "Progress",
+      "summary": "The player's current form — the Hero sprite for their powerLevel — standing on the screen's Backdrop, with a level badge (LV 8 · SSJ 3) at top-left."
+    },
+    {
+      "name": "HomeFatigueScreen",
+      "group": "Screens",
+      "summary": "Journey 4 — The Penalty."
+    },
+    {
+      "name": "HomeScreen",
+      "group": "Screens",
+      "summary": "Journey 1 — The Daily Grind."
+    },
+    {
+      "name": "HomeThreatScreen",
+      "group": "Screens",
+      "summary": "Journey 2, step 1."
+    },
+    {
+      "name": "HudCard",
+      "group": "Surfaces",
+      "summary": "A translucent slate-glass panel with 45° chamfered top-left and bottom-right corners and a 1.5px edge — the container for every block of data."
+    },
+    {
+      "name": "LevelRoadmap",
+      "group": "Progress",
+      "summary": "The 16-level matrix as a list of native rows: LV08, the form name, its state and a chevron."
+    },
+    {
+      "name": "NavBar",
+      "group": "Navigation",
+      "summary": "The bottom tab bar with three destinations: Home (the Time Chamber and today's checklist), Arena (boss fights) and Scouter (stats, roadmap, boss radar)."
+    },
+    {
+      "name": "PowerReading",
+      "group": "Progress",
+      "summary": "The scouter's read-out of the user's power: the Scouter reference image (from the user's own asset group) in a small chamfered eyepiece frame with a green scan…"
+    },
+    {
+      "name": "Reticle",
+      "group": "Data",
+      "summary": "The Scouter target reticle: a dashed outer ring with ticks, an inner ring, a gapped crosshair, corner brackets and a 3px core, drawn as one inline SVG in scout…"
+    },
+    {
+      "name": "ScouterScreen",
+      "group": "Screens",
+      "summary": "Journey 3 — The Scouter Check."
+    },
+    {
+      "name": "ScouterVisor",
+      "group": "Data",
+      "summary": "The first-person view through the scouter: a reddish-pink tinted lens (visor-tint centre → visor-deep edge → obsidian) with CRT scanlines and a green bottom ed…"
+    },
+    {
+      "name": "ScreenFlow",
+      "group": "Screens",
+      "summary": "All five user journeys in device frames, for reviews, hand-off and store pages."
+    },
+    {
+      "name": "SetChecklist",
+      "group": "Logging",
+      "summary": "The day's workout as one row of tap targets per exercise: one chamfered 40px box per set, seven to a row."
+    },
+    {
+      "name": "Slider",
+      "group": "Inputs",
+      "summary": "A range input on a chamfered slate-raised track whose filled part and thumb are saiyan-gold, with a telemetry readout above."
+    },
+    {
+      "name": "States",
+      "group": "Feedback",
+      "summary": "Loading, empty and error treatments."
+    },
+    {
+      "name": "StatusBar",
+      "group": "Navigation",
+      "summary": "A 44px top bar for mockups and full-screen views: clock left; signal bars, link and battery right, all in telemetry-sm ink."
+    },
+    {
+      "name": "StrikeButton",
+      "group": "Arena",
+      "summary": "The arena's single, oversized action: an 88px-tall full-width chamfered gold button that logs one explosive set and deals its damage."
+    },
+    {
+      "name": "Telemetry",
+      "group": "Data",
+      "summary": "A single sensor readout: a telemetry 12px uppercase label in ink-muted, a telemetry value with its unit, and an optional 5–20 segment meter."
+    },
+    {
+      "name": "ThreatAlert",
+      "group": "Feedback",
+      "summary": "The modal that fires when the day's XPBar reaches 100%: the next boss as a crimson-edged black silhouette, the title \"A NEW THREAT APPROACHES\", one sentence na…"
+    },
+    {
+      "name": "VectorCard",
+      "group": "Inputs",
+      "summary": "One axis of the calibration matrix: a HudCard with the vector name and its live level (LV 08, gold), a 4-up tier radio group (T1–T4 with the variation name) an…"
+    },
+    {
+      "name": "VictoryScreen",
+      "group": "Screens",
+      "summary": "Journey 2, steps 7–8."
+    },
+    {
+      "name": "XPBar",
+      "group": "Progress",
+      "summary": "A chamfered segmented bar for XP: the day's progress toward the daily cap, or banked XP."
+    }
+  ],
+  "assetGroups": [
+    {
+      "name": "Logos",
+      "tile": "s",
+      "order": [
+        "scouter-mark.svg",
+        "scouter-mark-mono.svg",
+        "scouter-app-icon.svg"
+      ],
+      "files": [
+        {
+          "path": "assets/Logos/scouter-mark.svg",
+          "id": "cc3ecb6d6077f9acf876937259e5ca66"
+        },
+        {
+          "path": "assets/Logos/scouter-mark-mono.svg",
+          "id": "5f522df2138ace160aef528cd617ebeb"
+        },
+        {
+          "path": "assets/Logos/scouter-app-icon.svg",
+          "id": "9d9533c20a068b443bcc3cf271055d41"
+        }
+      ]
+    },
+    {
+      "name": "Scouter",
+      "order": [
+        "scouter-reference@3x.webp",
+        "scouter-reference.png",
+        "calibration-silhouette.webp"
+      ],
+      "files": [
+        {
+          "path": "assets/Scouter/scouter-reference@3x.webp",
+          "id": "a969bfd8eb959054d957d713180d9bcd"
+        },
+        {
+          "path": "assets/Scouter/scouter-reference.png",
+          "id": "d7b11d7c7ff60227c4dcecc35d0627bf"
+        },
+        {
+          "path": "assets/Scouter/calibration-silhouette.webp",
+          "id": "94789e25380cc1211c7ebe51d0404ec2"
+        }
+      ]
+    },
+    {
+      "name": "Hero sprites",
+      "order": [
+        "hero-base.webp",
+        "hero-base-charge.webp",
+        "hero-kaioken.webp",
+        "hero-false-ssj.webp",
+        "hero-super-kaioken.webp",
+        "hero-ssj1.webp",
+        "hero-ssj2.webp",
+        "hero-ssj3.webp",
+        "hero-ssj4.webp",
+        "hero-ssg.webp",
+        "hero-ssb.webp",
+        "hero-ssb-outline.webp",
+        "hero-ssb-kaioken.webp",
+        "hero-ui-sign.webp",
+        "hero-ui-mastered.webp",
+        "hero-ui-avatar.webp",
+        "hero-ssj-armor.webp",
+        "hero-ssj-halo.webp",
+        "hero-rest.webp",
+        "hero-attack-beam.webp",
+        "hero-fatigued.webp"
+      ],
+      "files": [
+        {
+          "path": "assets/Hero sprites/hero-base.webp",
+          "id": "f0c386e3cf26f5ca13358b931157c50c"
+        },
+        {
+          "path": "assets/Hero sprites/hero-base-charge.webp",
+          "id": "f9f693bc07d82dc3d0e9bb7f621bd02d"
+        },
+        {
+          "path": "assets/Hero sprites/hero-kaioken.webp",
+          "id": "5e788ecf4cc7b1e79abbfcd5bdda23f4"
+        },
+        {
+          "path": "assets/Hero sprites/hero-false-ssj.webp",
+          "id": "8e17499bd2b0be378949fc038542cb5f"
+        },
+        {
+          "path": "assets/Hero sprites/hero-super-kaioken.webp",
+          "id": "ce11284abbed9083c13e0e6ab23cfc6b"
+        },
+        {
+          "path": "assets/Hero sprites/hero-ssj1.webp",
+          "id": "164859f34e79ece0732647ea60c7ab87"
+        },
+        {
+          "path": "assets/Hero sprites/hero-ssj2.webp",
+          "id": "dda8fa81f3e19a92413b8e67b2d989f7"
+        },
+        {
+          "path": "assets/Hero sprites/hero-ssj3.webp",
+          "id": "1d3b7011eb465a6ef3dfaf77ef59dce4"
+        },
+        {
+          "path": "assets/Hero sprites/hero-ssj4.webp",
+          "id": "11bf2104f36c19d1f5ad773a235072c6"
+        },
+        {
+          "path": "assets/Hero sprites/hero-ssg.webp",
+          "id": "25245c1d8c89ea5c4feb4f5c045b2faa"
+        },
+        {
+          "path": "assets/Hero sprites/hero-ssb.webp",
+          "id": "6f8f5d525d83aaea4e3aace3c3751c0b"
+        },
+        {
+          "path": "assets/Hero sprites/hero-ssb-outline.webp",
+          "id": "22fa06a625d50a3e5e0de59c5d09b804"
+        },
+        {
+          "path": "assets/Hero sprites/hero-ssb-kaioken.webp",
+          "id": "e5a54f4fd748b6cc678bd9e70078f749"
+        },
+        {
+          "path": "assets/Hero sprites/hero-ui-sign.webp",
+          "id": "15dcd1904e2a7f415991728737245c27"
+        },
+        {
+          "path": "assets/Hero sprites/hero-ui-mastered.webp",
+          "id": "62232fbfc32adc1c75a576ff6040fa17"
+        },
+        {
+          "path": "assets/Hero sprites/hero-ui-avatar.webp",
+          "id": "e2c9fbd5f5a2af91d228a4d4e1da1708"
+        },
+        {
+          "path": "assets/Hero sprites/hero-ssj-armor.webp",
+          "id": "298cefd0a18398703ef61df929e7dec1"
+        },
+        {
+          "path": "assets/Hero sprites/hero-ssj-halo.webp",
+          "id": "694fec1c73cbf06b0a1840a992a8cd9f"
+        },
+        {
+          "path": "assets/Hero sprites/hero-rest.webp",
+          "id": "c5f18c60a4e450513a60191023b04765"
+        },
+        {
+          "path": "assets/Hero sprites/hero-attack-beam.webp",
+          "id": "363b32a1f9df924260b49e6b6c3c7684"
+        },
+        {
+          "path": "assets/Hero sprites/hero-fatigued.webp",
+          "id": "3015b074f06c8f42db1c61f2daa14996"
+        }
+      ]
+    },
+    {
+      "name": "Villain sprites",
+      "order": [
+        "villain-nappa.webp",
+        "villain-vegeta-armor.webp",
+        "villain-namekian-armored.webp",
+        "villain-frieza-final.webp",
+        "villain-cell.webp",
+        "villain-buu.webp",
+        "villain-frieza-golden.webp",
+        "villain-vegeta-dark.webp",
+        "villain-hit.webp",
+        "villain-Pikkon.webp",
+        "villain-silver-warlord-a.webp",
+        "villain-silver-warlord-b.webp",
+        "villain-kefla.webp",
+        "villain-jiren-a.webp",
+        "villain-jiren-b.webp",
+        "villain-zamasu-fused.webp",
+        "villain-beerus.webp",
+        "villain-moro.webp"
+      ],
+      "files": [
+        {
+          "path": "assets/Villain sprites/villain-nappa.webp",
+          "id": "9a9c8713021c18eae1566b3f0d3a40f5"
+        },
+        {
+          "path": "assets/Villain sprites/villain-vegeta-armor.webp",
+          "id": "efc9b35a9577564638ce3aac4cb5102d"
+        },
+        {
+          "path": "assets/Villain sprites/villain-namekian-armored.webp",
+          "id": "e58042686ed710222d5fda64fa27b970"
+        },
+        {
+          "path": "assets/Villain sprites/villain-frieza-final.webp",
+          "id": "9c5af991e7b78319071443070698e5a8"
+        },
+        {
+          "path": "assets/Villain sprites/villain-cell.webp",
+          "id": "4d6db1d9f57d535e1d41a745514c2e7c"
+        },
+        {
+          "path": "assets/Villain sprites/villain-buu.webp",
+          "id": "6f172f04b28a13474031e91ffc81c5d6"
+        },
+        {
+          "path": "assets/Villain sprites/villain-frieza-golden.webp",
+          "id": "12386533bf8954d6c63cde22029adcd5"
+        },
+        {
+          "path": "assets/Villain sprites/villain-vegeta-dark.webp",
+          "id": "d8a91ba652c37d4bb8e0935e7cca59a9"
+        },
+        {
+          "path": "assets/Villain sprites/villain-hit.webp",
+          "id": "4d9c2db1a8e208bd48b9ca64d0e3edcd"
+        },
+        {
+          "path": "assets/Villain sprites/villain-Pikkon.webp",
+          "id": "5e8ef7398c9f792c91687c25578f339d"
+        },
+        {
+          "path": "assets/Villain sprites/villain-silver-warlord-a.webp",
+          "id": "f0eab166417463a716311b75c973cf4a"
+        },
+        {
+          "path": "assets/Villain sprites/villain-silver-warlord-b.webp",
+          "id": "505d198889942209aa962871b48210df"
+        },
+        {
+          "path": "assets/Villain sprites/villain-kefla.webp",
+          "id": "fd1e169e9e7cd070f181e91975d624c2"
+        },
+        {
+          "path": "assets/Villain sprites/villain-jiren-a.webp",
+          "id": "b19a330ce728cba5e09f2c290bde1cf5"
+        },
+        {
+          "path": "assets/Villain sprites/villain-jiren-b.webp",
+          "id": "5049e44c70722ad73770401f8925aa05"
+        },
+        {
+          "path": "assets/Villain sprites/villain-zamasu-fused.webp",
+          "id": "1d6e367e97ea755ac503555a2bf221f7"
+        },
+        {
+          "path": "assets/Villain sprites/villain-beerus.webp",
+          "id": "8a8f362cdb0af7756a06cc83700d8e82"
+        },
+        {
+          "path": "assets/Villain sprites/villain-moro.webp",
+          "id": "6c0fd334aeee089dae4a53b495715d50"
+        }
+      ]
+    },
+    {
+      "name": "Backdrops",
+      "order": [
+        "backdrop-time-chamber-hud.webp",
+        "backdrop-time-chamber.webp",
+        "backdrop-lab-tank.webp",
+        "backdrop-reactor-room.webp",
+        "backdrop-tournament-dome.webp",
+        "backdrop-canyon-day.webp",
+        "backdrop-canyon-storm.webp",
+        "backdrop-red-canyon-dusk.webp",
+        "backdrop-sea-cliffs.webp",
+        "backdrop-floating-ruins.webp",
+        "backdrop-sacred-plaza.webp",
+        "backdrop-golden-sky.webp",
+        "backdrop-frozen-city.webp",
+        "backdrop-lava-plateau.webp",
+        "backdrop-shattered-lava.webp",
+        "backdrop-storm-rift.webp",
+        "backdrop-ruined-city.webp",
+        "backdrop-alien-city-earthrise.webp",
+        "backdrop-orbit.webp",
+        "backdrop-tournament-shattered.webp",
+        "backdrop-earth-crater.webp"
+      ],
+      "files": [
+        {
+          "path": "assets/Backdrops/backdrop-time-chamber-hud.webp",
+          "id": "f7c421d730e287ecd44c61fa047eea5e"
+        },
+        {
+          "path": "assets/Backdrops/backdrop-time-chamber.webp",
+          "id": "4cb21b159050eba9b242f8dd57b31d39"
+        },
+        {
+          "path": "assets/Backdrops/backdrop-lab-tank.webp",
+          "id": "86c3db727c3d1167968d93700e77b0bc"
+        },
+        {
+          "path": "assets/Backdrops/backdrop-reactor-room.webp",
+          "id": "c622bd76e7b8fbfbb6c1c57ea159e214"
+        },
+        {
+          "path": "assets/Backdrops/backdrop-tournament-dome.webp",
+          "id": "46899d47ff67bff8f4416ebd50612d92"
+        },
+        {
+          "path": "assets/Backdrops/backdrop-canyon-day.webp",
+          "id": "9361b4178ee42616467d759824e16fd6"
+        },
+        {
+          "path": "assets/Backdrops/backdrop-canyon-storm.webp",
+          "id": "cba54d71a9c61d6e37a2723ef40af459"
+        },
+        {
+          "path": "assets/Backdrops/backdrop-red-canyon-dusk.webp",
+          "id": "6fa4a2d04cdf1d494f4857688eb705ab"
+        },
+        {
+          "path": "assets/Backdrops/backdrop-sea-cliffs.webp",
+          "id": "0247f8bce0f8e355f670a4a3a9a6ccf5"
+        },
+        {
+          "path": "assets/Backdrops/backdrop-floating-ruins.webp",
+          "id": "fc7c80efdbdff3810d6b13ed42dc4cee"
+        },
+        {
+          "path": "assets/Backdrops/backdrop-sacred-plaza.webp",
+          "id": "f59ea1262c640f87944413c98ebe8344"
+        },
+        {
+          "path": "assets/Backdrops/backdrop-golden-sky.webp",
+          "id": "a3e39577c445ac700155646b5f006b4f"
+        },
+        {
+          "path": "assets/Backdrops/backdrop-frozen-city.webp",
+          "id": "1f6d40305f309a1dc31b1ccb6c666e59"
+        },
+        {
+          "path": "assets/Backdrops/backdrop-lava-plateau.webp",
+          "id": "aae6211726b72497624407e8b3b2c21f"
+        },
+        {
+          "path": "assets/Backdrops/backdrop-shattered-lava.webp",
+          "id": "d1a7fffa2b4f6f15b3f333962fff3959"
+        },
+        {
+          "path": "assets/Backdrops/backdrop-storm-rift.webp",
+          "id": "d18c47825ae601406c65d0e5c16aafe4"
+        },
+        {
+          "path": "assets/Backdrops/backdrop-ruined-city.webp",
+          "id": "ddf7bc30205cd4f90c8c5a745b4c4bfd"
+        },
+        {
+          "path": "assets/Backdrops/backdrop-alien-city-earthrise.webp",
+          "id": "548ab20d7c75339420ece5c9ab781ecd"
+        },
+        {
+          "path": "assets/Backdrops/backdrop-orbit.webp",
+          "id": "93e1ba044c6f2fe28881e42cd074d839"
+        },
+        {
+          "path": "assets/Backdrops/backdrop-tournament-shattered.webp",
+          "id": "bb514def98d77cdcd18dfb3b296e6d52"
+        },
+        {
+          "path": "assets/Backdrops/backdrop-earth-crater.webp",
+          "id": "de52b1d6458e083b51dfafdd8c8cc420"
+        }
+      ]
+    },
+    {
+      "name": "Flow renders",
+      "order": [
+        "j0-calibration.webp",
+        "j1-home.webp",
+        "j2-threat.webp",
+        "j2-arena.webp",
+        "j2-victory.webp",
+        "j3-scouter.webp",
+        "j4-fatigue.webp"
+      ],
+      "files": [
+        {
+          "path": "assets/Flow renders/j0-calibration.webp",
+          "id": "28ff8a500a95d849abf64086736616ac"
+        },
+        {
+          "path": "assets/Flow renders/j1-home.webp",
+          "id": "edb10775f24751ab8660886c8ed85732"
+        },
+        {
+          "path": "assets/Flow renders/j2-threat.webp",
+          "id": "3db0460884c6f289f9be556d759698a5"
+        },
+        {
+          "path": "assets/Flow renders/j2-arena.webp",
+          "id": "39b160126c45ece0ffda5d659b719739"
+        },
+        {
+          "path": "assets/Flow renders/j2-victory.webp",
+          "id": "09d4f601d063324f63af6a9a61010706"
+        },
+        {
+          "path": "assets/Flow renders/j3-scouter.webp",
+          "id": "a343199f6c0cec1603ba3e3f87ffe5a9"
+        },
+        {
+          "path": "assets/Flow renders/j4-fatigue.webp",
+          "id": "33b95c7cc0154c06f2089d17b51fc02b"
+        }
+      ]
+    },
+    {
+      "name": "Backgrounds",
+      "order": [
+        "time-chamber-hud.png",
+        "time-chamber.png",
+        "lab-tank.png",
+        "reactor-room.png",
+        "tournament-dome.png",
+        "canyon-day.png",
+        "canyon-storm.png",
+        "red-canyon-dusk.png",
+        "sea-cliffs.png",
+        "floating-ruins.png",
+        "sacred-plaza.png",
+        "golden-sky.png",
+        "lava-plateau.png",
+        "shattered-lava.png",
+        "storm-rift.png",
+        "ruined-city.png",
+        "frozen-city.png",
+        "alien-city-earthrise.png",
+        "orbit.png"
+      ],
+      "files": [
+        {
+          "path": "assets/Backgrounds/time-chamber-hud.png",
+          "id": "934fe42d8403f2a6f7c1c32510e11009"
+        },
+        {
+          "path": "assets/Backgrounds/time-chamber.png",
+          "id": "4d572b16dc72b8777611be54e420d955"
+        },
+        {
+          "path": "assets/Backgrounds/lab-tank.png",
+          "id": "9a1a46503215c2b36d91ebe64532354e"
+        },
+        {
+          "path": "assets/Backgrounds/reactor-room.png",
+          "id": "d136609451e0b764fc86c1ea1a1d8a75"
+        },
+        {
+          "path": "assets/Backgrounds/tournament-dome.png",
+          "id": "4c4fe5997bd8d3a74d24704ff63c5430"
+        },
+        {
+          "path": "assets/Backgrounds/canyon-day.png",
+          "id": "d46a350a6a514912b82014849384860d"
+        },
+        {
+          "path": "assets/Backgrounds/canyon-storm.png",
+          "id": "50bdc289185bf5984c62efa322ab06b1"
+        },
+        {
+          "path": "assets/Backgrounds/red-canyon-dusk.png",
+          "id": "0e637d28c7c16e5eeaf5f387bc7b60f7"
+        },
+        {
+          "path": "assets/Backgrounds/sea-cliffs.png",
+          "id": "35373eeb48e7929be2ddd814459dc676"
+        },
+        {
+          "path": "assets/Backgrounds/floating-ruins.png",
+          "id": "ded9fa18cc3d662c7f89554439d45511"
+        },
+        {
+          "path": "assets/Backgrounds/sacred-plaza.png",
+          "id": "85d4459653b18d3d1bb927f2777eb9b9"
+        },
+        {
+          "path": "assets/Backgrounds/golden-sky.png",
+          "id": "eb0b0443b98eb11aff1548b64a8cae42"
+        },
+        {
+          "path": "assets/Backgrounds/lava-plateau.png",
+          "id": "cb62b73c184e6152e94aa7f4284b8be9"
+        },
+        {
+          "path": "assets/Backgrounds/shattered-lava.png",
+          "id": "85e7b2754363a23ba66815b41eeee33e"
+        },
+        {
+          "path": "assets/Backgrounds/storm-rift.png",
+          "id": "e989b25e60ce62d76a35ac939da682ba"
+        },
+        {
+          "path": "assets/Backgrounds/ruined-city.png",
+          "id": "c678dae17f2ce50c29e19de335fef103"
+        },
+        {
+          "path": "assets/Backgrounds/frozen-city.png",
+          "id": "2ab0afb35e8036d2d396d06b1de86bc3"
+        },
+        {
+          "path": "assets/Backgrounds/alien-city-earthrise.png",
+          "id": "fc13a47ca9355c7f36f41d98f944820a"
+        },
+        {
+          "path": "assets/Backgrounds/orbit.png",
+          "id": "b83b6e259cf004fa66811738155c0319"
+        }
+      ]
+    },
+    {
+      "name": "Goku all States",
+      "order": [
+        "base.png",
+        "base-charge.png",
+        "kaioken.png",
+        "ssj1.png",
+        "ssj2.png",
+        "ssj3.png",
+        "ssj4.png",
+        "ssg.png",
+        "ssb.png",
+        "ssb-outline.png",
+        "ssb-kaioken.png",
+        "ui-sign.png",
+        "ui-mastered.png",
+        "ui-avatar.png",
+        "ssj-armor.png",
+        "ssj-halo.png",
+        "rest.png",
+        "attack-beam.png",
+        "fatigued.png",
+        "locked.png"
+      ],
+      "files": [
+        {
+          "path": "assets/Goku all States/base.png",
+          "id": "1b60f545b07b663084562f73908db1ed"
+        },
+        {
+          "path": "assets/Goku all States/base-charge.png",
+          "id": "d9a1f1f354b16202a0201756d69fef02"
+        },
+        {
+          "path": "assets/Goku all States/kaioken.png",
+          "id": "14cda8da32a2e6dbb6dc6b6f57f452af"
+        },
+        {
+          "path": "assets/Goku all States/ssj1.png",
+          "id": "931aa2563fb7bf785521b9014f57ff8a"
+        },
+        {
+          "path": "assets/Goku all States/ssj2.png",
+          "id": "c7b930be9899e0fdd6391e5dfd1411c1"
+        },
+        {
+          "path": "assets/Goku all States/ssj3.png",
+          "id": "e93db8c24926b3f146822f81c35faa23"
+        },
+        {
+          "path": "assets/Goku all States/ssj4.png",
+          "id": "7117e74b1f8bd2915479ebfca3a25bc2"
+        },
+        {
+          "path": "assets/Goku all States/ssg.png",
+          "id": "a25e485070fd3d91c1cca0a4c6216a2a"
+        },
+        {
+          "path": "assets/Goku all States/ssb.png",
+          "id": "5421d57253c5b1d6c2ebe6556c8a8144"
+        },
+        {
+          "path": "assets/Goku all States/ssb-outline.png",
+          "id": "8e3e9207854a34df3688caf8152592ea"
+        },
+        {
+          "path": "assets/Goku all States/ssb-kaioken.png",
+          "id": "f3451bd21f0655f7d674327d0e5d2944"
+        },
+        {
+          "path": "assets/Goku all States/ui-sign.png",
+          "id": "27a7e6cff6a34ffdf8b194521248762a"
+        },
+        {
+          "path": "assets/Goku all States/ui-mastered.png",
+          "id": "6382d0f855ec11d8808a15796982cf44"
+        },
+        {
+          "path": "assets/Goku all States/ui-avatar.png",
+          "id": "68c846c791951f889bf49b09fff4564c"
+        },
+        {
+          "path": "assets/Goku all States/ssj-armor.png",
+          "id": "1001b98021bc24a8837052ac16c259e0"
+        },
+        {
+          "path": "assets/Goku all States/ssj-halo.png",
+          "id": "c11856187a6fc8e78978627fa070fdde"
+        },
+        {
+          "path": "assets/Goku all States/rest.png",
+          "id": "875b0a491a276432a3bbdeee1383e26f"
+        },
+        {
+          "path": "assets/Goku all States/attack-beam.png",
+          "id": "1864e459dba8966542a530e06ac78190"
+        },
+        {
+          "path": "assets/Goku all States/fatigued.png",
+          "id": "bf1e7c6dc2d7ac3d8a0dc58c59f77eea"
+        },
+        {
+          "path": "assets/Goku all States/locked.png",
+          "id": "861273a73a52e28238aa3ee981475849"
+        }
+      ]
+    },
+    {
+      "name": "villans",
+      "order": [
+        "nappa.png",
+        "vegeta-armor.png",
+        "namekian-armored.png",
+        "frieza-final.png",
+        "cell.png",
+        "buu.png",
+        "frieza-golden.png",
+        "vegeta-dark.png",
+        "hit.png",
+        "Pikkon.png",
+        "silver-warlord-a.png",
+        "silver-warlord-b.png",
+        "jiren-a.png",
+        "jiren-b.png",
+        "zamasu-fused.png",
+        "beerus.png"
+      ],
+      "files": [
+        {
+          "path": "assets/villans/nappa.png",
+          "id": "1108b8ede52a95af062f96a2f3b90851"
+        },
+        {
+          "path": "assets/villans/vegeta-armor.png",
+          "id": "127b04308efc224abf695a045b2d7e66"
+        },
+        {
+          "path": "assets/villans/namekian-armored.png",
+          "id": "292652765a3b20d8cba993ac199f4269"
+        },
+        {
+          "path": "assets/villans/frieza-final.png",
+          "id": "96066e617a8a22f15fa3af6470433958"
+        },
+        {
+          "path": "assets/villans/cell.png",
+          "id": "ea84a73d59d5d3e566089aee1c5239fb"
+        },
+        {
+          "path": "assets/villans/buu.png",
+          "id": "0831e647cfa89f73656ccfd5cd1fda12"
+        },
+        {
+          "path": "assets/villans/frieza-golden.png",
+          "id": "3dbb93cdc0c21a4c786feb2aa39afa9d"
+        },
+        {
+          "path": "assets/villans/vegeta-dark.png",
+          "id": "69879fa5e33a381b4dd95934ec3b81a1"
+        },
+        {
+          "path": "assets/villans/hit.png",
+          "id": "d09e86adec4a186d6c77b40efcca1864"
+        },
+        {
+          "path": "assets/villans/Pikkon.png",
+          "id": "08332a7eb352b8b8cf474c9cad2ab2c1"
+        },
+        {
+          "path": "assets/villans/silver-warlord-a.png",
+          "id": "ac0228c06e97a0094c2021ffdea39f26"
+        },
+        {
+          "path": "assets/villans/silver-warlord-b.png",
+          "id": "7596f0d28a44a88fa7c8572de269d508"
+        },
+        {
+          "path": "assets/villans/jiren-a.png",
+          "id": "145aa29dc2c3c96e4d18e9cd651fbe82"
+        },
+        {
+          "path": "assets/villans/jiren-b.png",
+          "id": "e252c87e9c668888626806290f8366da"
+        },
+        {
+          "path": "assets/villans/zamasu-fused.png",
+          "id": "b0da68659f7b3f7ed25b30509f349cca"
+        },
+        {
+          "path": "assets/villans/beerus.png",
+          "id": "11c7987bd1077cb8acceeab58ccdcfde"
+        }
+      ]
+    }
+  ],
+  "storage": {
+    "files": {
+      "assets/Backdrops/backdrop-alien-city-earthrise.webp": {
+        "store": "blob",
+        "id": "548ab20d7c75339420ece5c9ab781ecd",
+        "sha256": "55b69318dd0f5592f04adea6f57e9ae1356e78c6bd330379be9d160a326a0875",
+        "bytes": 119540,
+        "type": "image/webp"
+      },
+      "assets/Backdrops/backdrop-canyon-day.webp": {
+        "store": "blob",
+        "id": "9361b4178ee42616467d759824e16fd6",
+        "sha256": "935316d1aef88d0baf6eeb126708a94ecfd268632f6875d431be1d71910cca05",
+        "bytes": 76112,
+        "type": "image/webp"
+      },
+      "assets/Backdrops/backdrop-canyon-storm.webp": {
+        "store": "blob",
+        "id": "cba54d71a9c61d6e37a2723ef40af459",
+        "sha256": "d533cc117168fa5b34752cc3eaf2f254446039e9e7ea727f8c0658bc2d6e09b2",
+        "bytes": 168740,
+        "type": "image/webp"
+      },
+      "assets/Backdrops/backdrop-earth-crater.webp": {
+        "store": "blob",
+        "id": "de52b1d6458e083b51dfafdd8c8cc420",
+        "sha256": "8d3282ad425f64dd23980f79caf492283030b8124eecd8f870b11fd6253f7bab",
+        "bytes": 176598,
+        "type": "image/webp"
+      },
+      "assets/Backdrops/backdrop-floating-ruins.webp": {
+        "store": "blob",
+        "id": "fc7c80efdbdff3810d6b13ed42dc4cee",
+        "sha256": "2be4abc684335e72add2ccb744f4253bc66891da0e343ced8ffff2209dafc1bf",
+        "bytes": 123332,
+        "type": "image/webp"
+      },
+      "assets/Backdrops/backdrop-frozen-city.webp": {
+        "store": "blob",
+        "id": "1f6d40305f309a1dc31b1ccb6c666e59",
+        "sha256": "b8645073e5b24b697b57f318881a1c1d703dcb7b18755cf1edfac932c8074b57",
+        "bytes": 141864,
+        "type": "image/webp"
+      },
+      "assets/Backdrops/backdrop-golden-sky.webp": {
+        "store": "blob",
+        "id": "a3e39577c445ac700155646b5f006b4f",
+        "sha256": "a81367a4e258fcdcec9178329515df90060bc2493ff86c9e46b7150f945144a0",
+        "bytes": 130320,
+        "type": "image/webp"
+      },
+      "assets/Backdrops/backdrop-lab-tank.webp": {
+        "store": "blob",
+        "id": "86c3db727c3d1167968d93700e77b0bc",
+        "sha256": "6ce3897a000d357079b525f59c9d287446f87b56b21d6265f4d3cacefb9cd56a",
+        "bytes": 107644,
+        "type": "image/webp"
+      },
+      "assets/Backdrops/backdrop-lava-plateau.webp": {
+        "store": "blob",
+        "id": "aae6211726b72497624407e8b3b2c21f",
+        "sha256": "a9f7d00c37022f051b0866b76dbe75a2d9c8e8195f62d9a2b728a48433a8ab6c",
+        "bytes": 126960,
+        "type": "image/webp"
+      },
+      "assets/Backdrops/backdrop-orbit.webp": {
+        "store": "blob",
+        "id": "93e1ba044c6f2fe28881e42cd074d839",
+        "sha256": "a1f7ba5dee0319f3a5f9de07961968c7b10a1980c5f45bb4d349406063b27691",
+        "bytes": 108532,
+        "type": "image/webp"
+      },
+      "assets/Backdrops/backdrop-reactor-room.webp": {
+        "store": "blob",
+        "id": "c622bd76e7b8fbfbb6c1c57ea159e214",
+        "sha256": "cc908554561fcecbc4df6e58c1feec069cca8b5382ab6d5e256629ec2f9bd632",
+        "bytes": 153498,
+        "type": "image/webp"
+      },
+      "assets/Backdrops/backdrop-red-canyon-dusk.webp": {
+        "store": "blob",
+        "id": "6fa4a2d04cdf1d494f4857688eb705ab",
+        "sha256": "6509c6fa226db1c423fb45bee70e3d9e15d835573e4bde9aac61b81705d97516",
+        "bytes": 96512,
+        "type": "image/webp"
+      },
+      "assets/Backdrops/backdrop-ruined-city.webp": {
+        "store": "blob",
+        "id": "ddf7bc30205cd4f90c8c5a745b4c4bfd",
+        "sha256": "ef2e641241a6bff7b9891e07e3fcc55db881210266607e02136e0b9f73047a3d",
+        "bytes": 117426,
+        "type": "image/webp"
+      },
+      "assets/Backdrops/backdrop-sacred-plaza.webp": {
+        "store": "blob",
+        "id": "f59ea1262c640f87944413c98ebe8344",
+        "sha256": "434d02093383a3134da6a278d2ac9654d2f6b234dd2c68f1e68267365f5567cd",
+        "bytes": 89414,
+        "type": "image/webp"
+      },
+      "assets/Backdrops/backdrop-sea-cliffs.webp": {
+        "store": "blob",
+        "id": "0247f8bce0f8e355f670a4a3a9a6ccf5",
+        "sha256": "dfe1710a6e1f1b349daddbf9c27a4a36a5be8d517afea11b256a27778fb0e197",
+        "bytes": 147960,
+        "type": "image/webp"
+      },
+      "assets/Backdrops/backdrop-shattered-lava.webp": {
+        "store": "blob",
+        "id": "d1a7fffa2b4f6f15b3f333962fff3959",
+        "sha256": "a317f48c773f9f6444f4b87174041de657b72c29c4a5f8fb810a65df63dc5d38",
+        "bytes": 157588,
+        "type": "image/webp"
+      },
+      "assets/Backdrops/backdrop-storm-rift.webp": {
+        "store": "blob",
+        "id": "d18c47825ae601406c65d0e5c16aafe4",
+        "sha256": "f951cb890b72ba79576074175389135abd0cb8c1174311bf9124cde73d6d47ae",
+        "bytes": 140536,
+        "type": "image/webp"
+      },
+      "assets/Backdrops/backdrop-time-chamber-hud.webp": {
+        "store": "blob",
+        "id": "f7c421d730e287ecd44c61fa047eea5e",
+        "sha256": "f3752f737abe640207d538fc99c08f486c1366525c3583678fbccc205a371791",
+        "bytes": 32434,
+        "type": "image/webp"
+      },
+      "assets/Backdrops/backdrop-time-chamber.webp": {
+        "store": "blob",
+        "id": "4cb21b159050eba9b242f8dd57b31d39",
+        "sha256": "f5fa79ddec1594b12834769e57e642cb15d770c7aceeb7d330728ffd4435d109",
+        "bytes": 80980,
+        "type": "image/webp"
+      },
+      "assets/Backdrops/backdrop-tournament-dome.webp": {
+        "store": "blob",
+        "id": "46899d47ff67bff8f4416ebd50612d92",
+        "sha256": "ae38554c3e88f075925f06d6273ea0d9376ecd075e8627ff1450e9a24484850a",
+        "bytes": 118902,
+        "type": "image/webp"
+      },
+      "assets/Backdrops/backdrop-tournament-shattered.webp": {
+        "store": "blob",
+        "id": "bb514def98d77cdcd18dfb3b296e6d52",
+        "sha256": "581f87bed7424bf081a35af358ff7f1eb7f1fdce3989460546d50fa4d3695476",
+        "bytes": 197044,
+        "type": "image/webp"
+      },
+      "assets/Backgrounds/alien-city-earthrise.png": {
+        "store": "blob",
+        "id": "fc13a47ca9355c7f36f41d98f944820a",
+        "sha256": "b65fc0f18fd69a621706b368d5050d26c8531f6d51f153f744af04d15d9190c1",
+        "bytes": 7321072,
+        "type": "image/png"
+      },
+      "assets/Backgrounds/canyon-day.png": {
+        "store": "blob",
+        "id": "d46a350a6a514912b82014849384860d",
+        "sha256": "89ea6e40c357ddf94ee05c8421a581187addee7e8051f33b8c65d2a1ceb47a41",
+        "bytes": 5729051,
+        "type": "image/png"
+      },
+      "assets/Backgrounds/canyon-storm.png": {
+        "store": "blob",
+        "id": "50bdc289185bf5984c62efa322ab06b1",
+        "sha256": "7e30e93c8a1651268bdd4589d09e7ae1624e40d854b7f03bebbf71ad2349881d",
+        "bytes": 7357720,
+        "type": "image/png"
+      },
+      "assets/Backgrounds/floating-ruins.png": {
+        "store": "blob",
+        "id": "ded9fa18cc3d662c7f89554439d45511",
+        "sha256": "e46ea2792612ca8fec2856318fc9fde97a651d15c6a032a0c74ab970134ec367",
+        "bytes": 7395199,
+        "type": "image/png"
+      },
+      "assets/Backgrounds/frozen-city.png": {
+        "store": "blob",
+        "id": "2ab0afb35e8036d2d396d06b1de86bc3",
+        "sha256": "dda760bd7eab0cea559dc1793a057fa85040718c5305707ba65b117cf65bd0b9",
+        "bytes": 7356205,
+        "type": "image/png"
+      },
+      "assets/Backgrounds/golden-sky.png": {
+        "store": "blob",
+        "id": "eb0b0443b98eb11aff1548b64a8cae42",
+        "sha256": "a1ad51d89dec5eba4f081f30a287320c5bd72bbb2c581bce602ddc214fd4ed81",
+        "bytes": 6639272,
+        "type": "image/png"
+      },
+      "assets/Backgrounds/lab-tank.png": {
+        "store": "blob",
+        "id": "9a1a46503215c2b36d91ebe64532354e",
+        "sha256": "4a773594e7b12a9973ffc84ae56a52ce6ef17e295efa7e9ab138718d533b8c3c",
+        "bytes": 6919167,
+        "type": "image/png"
+      },
+      "assets/Backgrounds/lava-plateau.png": {
+        "store": "blob",
+        "id": "cb62b73c184e6152e94aa7f4284b8be9",
+        "sha256": "91a9c77dc1a2825ffb5a960bdadd87972c13cc7f0a398fc99badfb0a1ee43d1f",
+        "bytes": 6744287,
+        "type": "image/png"
+      },
+      "assets/Backgrounds/orbit.png": {
+        "store": "blob",
+        "id": "b83b6e259cf004fa66811738155c0319",
+        "sha256": "085800da82c81f4948fc6e9bd19192b40f6751561b53ad34d90e87d91294630d",
+        "bytes": 6894512,
+        "type": "image/png"
+      },
+      "assets/Backgrounds/reactor-room.png": {
+        "store": "blob",
+        "id": "d136609451e0b764fc86c1ea1a1d8a75",
+        "sha256": "72b2ad842cbd800356af0c9c7ba32ccadebd892920f42a08372ff3ca92a8e581",
+        "bytes": 7846844,
+        "type": "image/png"
+      },
+      "assets/Backgrounds/red-canyon-dusk.png": {
+        "store": "blob",
+        "id": "0e637d28c7c16e5eeaf5f387bc7b60f7",
+        "sha256": "720cf3dacfd4bb4ed5caf490f79e2902474d4a7467440b0f7baedaeda9b0aa0d",
+        "bytes": 6309913,
+        "type": "image/png"
+      },
+      "assets/Backgrounds/ruined-city.png": {
+        "store": "blob",
+        "id": "c678dae17f2ce50c29e19de335fef103",
+        "sha256": "1264b4f15a702e5dea78977d7a17ca10d62c5e0e50105e7426380420724f1abc",
+        "bytes": 7066069,
+        "type": "image/png"
+      },
+      "assets/Backgrounds/sacred-plaza.png": {
+        "store": "blob",
+        "id": "85d4459653b18d3d1bb927f2777eb9b9",
+        "sha256": "2458bf838357e86a2ea22c1491f5fbf7b33f98fca65df495b7f60b42516930e2",
+        "bytes": 6304274,
+        "type": "image/png"
+      },
+      "assets/Backgrounds/sea-cliffs.png": {
+        "store": "blob",
+        "id": "35373eeb48e7929be2ddd814459dc676",
+        "sha256": "d5ed2bc64e177318b6391074a6ed55b3fea3524bd739efb9b87cd42897aba501",
+        "bytes": 7284447,
+        "type": "image/png"
+      },
+      "assets/Backgrounds/shattered-lava.png": {
+        "store": "blob",
+        "id": "85e7b2754363a23ba66815b41eeee33e",
+        "sha256": "57dd569927d193ece978f93bf36c194b0923c45cf1ebe75983a94fcdb7391859",
+        "bytes": 7700259,
+        "type": "image/png"
+      },
+      "assets/Backgrounds/storm-rift.png": {
+        "store": "blob",
+        "id": "e989b25e60ce62d76a35ac939da682ba",
+        "sha256": "519e0f6f53d3b05b26f9f7098053662fcabfa4afa61e12f36f0c5dac75646a1d",
+        "bytes": 7204540,
+        "type": "image/png"
+      },
+      "assets/Backgrounds/time-chamber-hud.png": {
+        "store": "blob",
+        "id": "934fe42d8403f2a6f7c1c32510e11009",
+        "sha256": "5bdd5486e08c1d9609441ff2028255d374178cd29efa1afdafb0000f1a04088d",
+        "bytes": 5288645,
+        "type": "image/png"
+      },
+      "assets/Backgrounds/time-chamber.png": {
+        "store": "blob",
+        "id": "4d572b16dc72b8777611be54e420d955",
+        "sha256": "d5aece9a802340497d75e42f424ec381f83925e9014efd6612b21b5359a03356",
+        "bytes": 6242439,
+        "type": "image/png"
+      },
+      "assets/Backgrounds/tournament-dome.png": {
+        "store": "blob",
+        "id": "4c4fe5997bd8d3a74d24704ff63c5430",
+        "sha256": "7baf3171ad2259aaa20e724ed5c18313fbb212310ce504767106e34bd8253d80",
+        "bytes": 6607193,
+        "type": "image/png"
+      },
+      "assets/Flow renders/j0-calibration.webp": {
+        "store": "blob",
+        "id": "28ff8a500a95d849abf64086736616ac",
+        "sha256": "8b58aa4cba55c17420f9a78348c07e6fdcad700d0140d7e74a1fa738e363cd4e",
+        "bytes": 100402,
+        "type": "image/webp"
+      },
+      "assets/Flow renders/j1-home.webp": {
+        "store": "blob",
+        "id": "edb10775f24751ab8660886c8ed85732",
+        "sha256": "c870e315c68274167a0e6df51ab9c3c392db3a28577370078e533b41c05cd792",
+        "bytes": 119640,
+        "type": "image/webp"
+      },
+      "assets/Flow renders/j2-arena.webp": {
+        "store": "blob",
+        "id": "39b160126c45ece0ffda5d659b719739",
+        "sha256": "cb3e42a5619a9948cee8b4c2fed3a3b9ff130fb0509737dfaafd89b1b15028bd",
+        "bytes": 180228,
+        "type": "image/webp"
+      },
+      "assets/Flow renders/j2-threat.webp": {
+        "store": "blob",
+        "id": "3db0460884c6f289f9be556d759698a5",
+        "sha256": "00cd0776bef9ac1f87858b5bc9a9064a800cc75ccdea94a7a1ea6f7493726a2d",
+        "bytes": 56740,
+        "type": "image/webp"
+      },
+      "assets/Flow renders/j2-victory.webp": {
+        "store": "blob",
+        "id": "09d4f601d063324f63af6a9a61010706",
+        "sha256": "7c1d80aa8541544b6c0f919236de130416217e228bf4ea476471bd6dce5c91ae",
+        "bytes": 129944,
+        "type": "image/webp"
+      },
+      "assets/Flow renders/j3-scouter.webp": {
+        "store": "blob",
+        "id": "a343199f6c0cec1603ba3e3f87ffe5a9",
+        "sha256": "4f435f50e444aa43f706c415f72aa01a63396a59db95f233cb44b21506920671",
+        "bytes": 100776,
+        "type": "image/webp"
+      },
+      "assets/Flow renders/j4-fatigue.webp": {
+        "store": "blob",
+        "id": "33b95c7cc0154c06f2089d17b51fc02b",
+        "sha256": "a47d053b310f52d8afee5ffc4f1c9bdbccda63ef55ed390878d41d49beebe39f",
+        "bytes": 116242,
+        "type": "image/webp"
+      },
+      "assets/Goku all States/attack-beam.png": {
+        "store": "blob",
+        "id": "1864e459dba8966542a530e06ac78190",
+        "sha256": "3535d7215d2558ba557cb0e7ca16b165c622e98978444cb2fe1250d03c16ec89",
+        "bytes": 4512879,
+        "type": "image/png"
+      },
+      "assets/Goku all States/base-charge.png": {
+        "store": "blob",
+        "id": "d9a1f1f354b16202a0201756d69fef02",
+        "sha256": "a10360bcd261747779eddfd3ff8a9482f9d94006940c4987503b3e36cdf0ff4c",
+        "bytes": 4409111,
+        "type": "image/png"
+      },
+      "assets/Goku all States/base.png": {
+        "store": "blob",
+        "id": "1b60f545b07b663084562f73908db1ed",
+        "sha256": "cd0aefdd1a5c5f25d5ab90558a9fe07f2da49db88030d3f72449b1bfe4c6c934",
+        "bytes": 4344613,
+        "type": "image/png"
+      },
+      "assets/Goku all States/fatigued.png": {
+        "store": "blob",
+        "id": "bf1e7c6dc2d7ac3d8a0dc58c59f77eea",
+        "sha256": "46470f7bff51bde6992fdd582b0d35065dad851007fd9d0c9b34829bf5c58135",
+        "bytes": 4990024,
+        "type": "image/png"
+      },
+      "assets/Goku all States/kaioken.png": {
+        "store": "blob",
+        "id": "14cda8da32a2e6dbb6dc6b6f57f452af",
+        "sha256": "b776ea45114cf365201500107604eb6129c2b1dc6e70564a00709683395df085",
+        "bytes": 5007740,
+        "type": "image/png"
+      },
+      "assets/Goku all States/locked.png": {
+        "store": "blob",
+        "id": "861273a73a52e28238aa3ee981475849",
+        "sha256": "849ea7d85a7e92d1133eab5aeb3688e78b6085db682813558b84110839af0da3",
+        "bytes": 4939544,
+        "type": "image/png"
+      },
+      "assets/Goku all States/rest.png": {
+        "store": "blob",
+        "id": "875b0a491a276432a3bbdeee1383e26f",
+        "sha256": "bf15533e79ada718ac6a77f547a68aea8fafe81e484ef1841aaf192d59fb53b7",
+        "bytes": 4205745,
+        "type": "image/png"
+      },
+      "assets/Goku all States/ssb-kaioken.png": {
+        "store": "blob",
+        "id": "f3451bd21f0655f7d674327d0e5d2944",
+        "sha256": "e6865b09a683904d844a48a853f6084fdb8af131c8a1003da28ccbf9e36e152e",
+        "bytes": 5093612,
+        "type": "image/png"
+      },
+      "assets/Goku all States/ssb-outline.png": {
+        "store": "blob",
+        "id": "8e3e9207854a34df3688caf8152592ea",
+        "sha256": "d75018f954b269c8b6f1c9b4aef61ec498939431cf37b8aa030609fa5d3a6378",
+        "bytes": 4167781,
+        "type": "image/png"
+      },
+      "assets/Goku all States/ssb.png": {
+        "store": "blob",
+        "id": "5421d57253c5b1d6c2ebe6556c8a8144",
+        "sha256": "35c9561b205210d9f23f9a2489152f437a752a1c33a76b0555eaca1ef11806fc",
+        "bytes": 5448461,
+        "type": "image/png"
+      },
+      "assets/Goku all States/ssg.png": {
+        "store": "blob",
+        "id": "a25e485070fd3d91c1cca0a4c6216a2a",
+        "sha256": "456fa616e40dee58483b8781608ec6bdbca5664d10f6e10f971dfd2f5975c1d8",
+        "bytes": 5179940,
+        "type": "image/png"
+      },
+      "assets/Goku all States/ssj-armor.png": {
+        "store": "blob",
+        "id": "1001b98021bc24a8837052ac16c259e0",
+        "sha256": "1c5ccda3e358a0188bdd4c7a4610567835b985d2548668ace3efc1308cc3c73d",
+        "bytes": 5517110,
+        "type": "image/png"
+      },
+      "assets/Goku all States/ssj-halo.png": {
+        "store": "blob",
+        "id": "c11856187a6fc8e78978627fa070fdde",
+        "sha256": "8c689d644d681286dc02563530eb8087de3aa7f45595ea62b5b73512da526fff",
+        "bytes": 4263312,
+        "type": "image/png"
+      },
+      "assets/Goku all States/ssj1.png": {
+        "store": "blob",
+        "id": "931aa2563fb7bf785521b9014f57ff8a",
+        "sha256": "77afb514074d318f5b10c5bb45f6e4a92b449db976a29e79adff7d544763bde8",
+        "bytes": 4137357,
+        "type": "image/png"
+      },
+      "assets/Goku all States/ssj2.png": {
+        "store": "blob",
+        "id": "c7b930be9899e0fdd6391e5dfd1411c1",
+        "sha256": "54d2ac1de18ad2c2993a1658598cdb4f42fbee0e96e934dec6cf357de13a5a80",
+        "bytes": 4675935,
+        "type": "image/png"
+      },
+      "assets/Goku all States/ssj3.png": {
+        "store": "blob",
+        "id": "e93db8c24926b3f146822f81c35faa23",
+        "sha256": "6f56e4ecadc21072a39d3b44e4772186b0de19d989f53791f41624b93ec60b0d",
+        "bytes": 5769360,
+        "type": "image/png"
+      },
+      "assets/Goku all States/ssj4.png": {
+        "store": "blob",
+        "id": "7117e74b1f8bd2915479ebfca3a25bc2",
+        "sha256": "300381e1db67a0b7a2f62c265c20e743df29d0101606ff0dd741d1e56bac1b01",
+        "bytes": 5295022,
+        "type": "image/png"
+      },
+      "assets/Goku all States/ui-avatar.png": {
+        "store": "blob",
+        "id": "68c846c791951f889bf49b09fff4564c",
+        "sha256": "0a8e0e71554ebf26a30b2520c5ff5fdaf80ee2ab3252cde137958ce74b18e483",
+        "bytes": 4894915,
+        "type": "image/png"
+      },
+      "assets/Goku all States/ui-mastered.png": {
+        "store": "blob",
+        "id": "6382d0f855ec11d8808a15796982cf44",
+        "sha256": "e919db6d47751a0b143bf0cfdcc379d3d54e65ca578b494bf2742953f02f7e57",
+        "bytes": 5225843,
+        "type": "image/png"
+      },
+      "assets/Goku all States/ui-sign.png": {
+        "store": "blob",
+        "id": "27a7e6cff6a34ffdf8b194521248762a",
+        "sha256": "475a490067a54530f80a66f4e6a335d7966ea8ec951c98e9093106903a51508b",
+        "bytes": 3979685,
+        "type": "image/png"
+      },
+      "assets/Hero sprites/hero-attack-beam.webp": {
+        "store": "blob",
+        "id": "363b32a1f9df924260b49e6b6c3c7684",
+        "sha256": "046e8fc165c483f707bb5734eeae314f7db080acc04b25bf7776cbd27ea23100",
+        "bytes": 139824,
+        "type": "image/webp"
+      },
+      "assets/Hero sprites/hero-base-charge.webp": {
+        "store": "blob",
+        "id": "f9f693bc07d82dc3d0e9bb7f621bd02d",
+        "sha256": "247f38cebbc87228cfc245747a93b456858f494e364c72fcf253d56ae55b8e86",
+        "bytes": 110412,
+        "type": "image/webp"
+      },
+      "assets/Hero sprites/hero-base.webp": {
+        "store": "blob",
+        "id": "f0c386e3cf26f5ca13358b931157c50c",
+        "sha256": "4a48650ccee7e58507d32a457d94e2b75c319cd95d8ab8d91a455066252fdf2f",
+        "bytes": 82010,
+        "type": "image/webp"
+      },
+      "assets/Hero sprites/hero-false-ssj.webp": {
+        "store": "blob",
+        "id": "8e17499bd2b0be378949fc038542cb5f",
+        "sha256": "d7cc8288a435faef15532f2567ece154095ea88006ca02c224086c97d6dbec1b",
+        "bytes": 110492,
+        "type": "image/webp"
+      },
+      "assets/Hero sprites/hero-fatigued.webp": {
+        "store": "blob",
+        "id": "3015b074f06c8f42db1c61f2daa14996",
+        "sha256": "67184b16f4a5ec2f5cfe15fb9c51d114f5cb03105ec08d3f7cde7e6bf670f6f8",
+        "bytes": 104830,
+        "type": "image/webp"
+      },
+      "assets/Hero sprites/hero-kaioken.webp": {
+        "store": "blob",
+        "id": "5e788ecf4cc7b1e79abbfcd5bdda23f4",
+        "sha256": "26eb6812af0243f07013fb73cbbd79b712b6519adf99276cea7c32f60efef01f",
+        "bytes": 73120,
+        "type": "image/webp"
+      },
+      "assets/Hero sprites/hero-rest.webp": {
+        "store": "blob",
+        "id": "c5f18c60a4e450513a60191023b04765",
+        "sha256": "834e935718e4a48870ad764a13219a5029fe4406b982fa7f8e7450fddccb7e77",
+        "bytes": 94652,
+        "type": "image/webp"
+      },
+      "assets/Hero sprites/hero-ssb-kaioken.webp": {
+        "store": "blob",
+        "id": "e5a54f4fd748b6cc678bd9e70078f749",
+        "sha256": "641c0fdc9f19ab914b80509cf4eba1ad774aa636e87b8e9ba64ca6f7261c8658",
+        "bytes": 111560,
+        "type": "image/webp"
+      },
+      "assets/Hero sprites/hero-ssb-outline.webp": {
+        "store": "blob",
+        "id": "22fa06a625d50a3e5e0de59c5d09b804",
+        "sha256": "a34d3950edb3aecde609bd47170e08584958a0818be14db5d42ef4c5c2a8580c",
+        "bytes": 87718,
+        "type": "image/webp"
+      },
+      "assets/Hero sprites/hero-ssb.webp": {
+        "store": "blob",
+        "id": "6f8f5d525d83aaea4e3aace3c3751c0b",
+        "sha256": "3251fef8fa7e35927761a16e5022fad7a4946f3099a7c3efaae4a50f16cc5f02",
+        "bytes": 124386,
+        "type": "image/webp"
+      },
+      "assets/Hero sprites/hero-ssg.webp": {
+        "store": "blob",
+        "id": "25245c1d8c89ea5c4feb4f5c045b2faa",
+        "sha256": "e8f86aefc956465bd438c7e4072fb79ae0f71c0de4ce3a77c71d585ffe4315b1",
+        "bytes": 94366,
+        "type": "image/webp"
+      },
+      "assets/Hero sprites/hero-ssj-armor.webp": {
+        "store": "blob",
+        "id": "298cefd0a18398703ef61df929e7dec1",
+        "sha256": "338edec3fbcea5fded13ed2fe295fd8cd5afc83b097ee92c255f88a30837c68d",
+        "bytes": 131510,
+        "type": "image/webp"
+      },
+      "assets/Hero sprites/hero-ssj-halo.webp": {
+        "store": "blob",
+        "id": "694fec1c73cbf06b0a1840a992a8cd9f",
+        "sha256": "adbbd9161dd28e958647600fad05684f4753561afd5ef5ff1ff9fc76b6380860",
+        "bytes": 92456,
+        "type": "image/webp"
+      },
+      "assets/Hero sprites/hero-ssj1.webp": {
+        "store": "blob",
+        "id": "164859f34e79ece0732647ea60c7ab87",
+        "sha256": "e432d818aa498b044bcf678bc1838b43e2954cecc2fed49e08c32bcffa356d58",
+        "bytes": 95972,
+        "type": "image/webp"
+      },
+      "assets/Hero sprites/hero-ssj2.webp": {
+        "store": "blob",
+        "id": "dda8fa81f3e19a92413b8e67b2d989f7",
+        "sha256": "ee270f3e468aa30d2ef18ef2f1ac5f4eae3d9da28c2170c0c3e12f756dc694bf",
+        "bytes": 111564,
+        "type": "image/webp"
+      },
+      "assets/Hero sprites/hero-ssj3.webp": {
+        "store": "blob",
+        "id": "1d3b7011eb465a6ef3dfaf77ef59dce4",
+        "sha256": "7f7e8555533cd2e118c5b943fb9546936d577b2d50d059d37657030e649454a2",
+        "bytes": 133628,
+        "type": "image/webp"
+      },
+      "assets/Hero sprites/hero-ssj4.webp": {
+        "store": "blob",
+        "id": "11bf2104f36c19d1f5ad773a235072c6",
+        "sha256": "810d12ed0628c88e9b34c33d95844756d3ab6a63c4eed3d7300dcbaa7d47ee73",
+        "bytes": 94926,
+        "type": "image/webp"
+      },
+      "assets/Hero sprites/hero-super-kaioken.webp": {
+        "store": "blob",
+        "id": "ce11284abbed9083c13e0e6ab23cfc6b",
+        "sha256": "ce2e374015627e2c6f3eadd6fa690b24c5772e2d49eb54763c321e2e9f73d119",
+        "bytes": 92272,
+        "type": "image/webp"
+      },
+      "assets/Hero sprites/hero-ui-avatar.webp": {
+        "store": "blob",
+        "id": "e2c9fbd5f5a2af91d228a4d4e1da1708",
+        "sha256": "3e6433598fafd466285b0a6e4f6fb587a7d47b7320a70e5e38bd818352dfbffb",
+        "bytes": 137116,
+        "type": "image/webp"
+      },
+      "assets/Hero sprites/hero-ui-mastered.webp": {
+        "store": "blob",
+        "id": "62232fbfc32adc1c75a576ff6040fa17",
+        "sha256": "e4d0b8dacfb8b4062783f7e79115eff7bfc0f2202b4c82030647d95b2b52c9e9",
+        "bytes": 94362,
+        "type": "image/webp"
+      },
+      "assets/Hero sprites/hero-ui-sign.webp": {
+        "store": "blob",
+        "id": "15dcd1904e2a7f415991728737245c27",
+        "sha256": "fe619f904ecefb3acdce455ca2da18394e72fdee11ca33ed976c566674ad467c",
+        "bytes": 110966,
+        "type": "image/webp"
+      },
+      "assets/Logos/scouter-app-icon.svg": {
+        "store": "blob",
+        "id": "9d9533c20a068b443bcc3cf271055d41",
+        "sha256": "fe25a10ab904ca8dea8ea940c5219b07a9671ab312560c36ddaca834594c2a26",
+        "bytes": 678,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/scouter-mark-mono.svg": {
+        "store": "blob",
+        "id": "5f522df2138ace160aef528cd617ebeb",
+        "sha256": "a03c369e296de9277b1157dd7584f505e2f71ca014dd92074ba58636ca42696c",
+        "bytes": 307,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/scouter-mark.svg": {
+        "store": "blob",
+        "id": "cc3ecb6d6077f9acf876937259e5ca66",
+        "sha256": "88ced37d00178a715f90695a91cad7a85115d591df3cc3976257844f0a3a7056",
+        "bytes": 366,
+        "type": "image/svg+xml"
+      },
+      "assets/Scouter/calibration-silhouette.webp": {
+        "store": "blob",
+        "id": "94789e25380cc1211c7ebe51d0404ec2",
+        "sha256": "94acecc25a9ef68b2bbdce1e799ebb15d7964cbfd312cbad405923cd60ae1d29",
+        "bytes": 32570,
+        "type": "image/webp"
+      },
+      "assets/Scouter/scouter-reference.png": {
+        "store": "blob",
+        "id": "d7b11d7c7ff60227c4dcecc35d0627bf",
+        "sha256": "0f3a2f8e64289780da7840d6951ad6868198881aa3bad16b7db9e60e072ba5a8",
+        "bytes": 35769,
+        "type": "image/png"
+      },
+      "assets/Scouter/scouter-reference@3x.webp": {
+        "store": "blob",
+        "id": "a969bfd8eb959054d957d713180d9bcd",
+        "sha256": "8f78eaa72208d267f90b655ad7f7ab9071c915bda65ff61a1edac23988d79600",
+        "bytes": 12910,
+        "type": "image/webp"
+      },
+      "assets/Villain sprites/villain-Pikkon.webp": {
+        "store": "blob",
+        "id": "5e8ef7398c9f792c91687c25578f339d",
+        "sha256": "1bafba29cc23a2cb4746814be31b312b648e444de0103d9f7dc4ca51e4c367a5",
+        "bytes": 75002,
+        "type": "image/webp"
+      },
+      "assets/Villain sprites/villain-beerus.webp": {
+        "store": "blob",
+        "id": "8a8f362cdb0af7756a06cc83700d8e82",
+        "sha256": "c58111cf278e3496b9ee63735a465342952c1896fe0df293f9a24781cfb49518",
+        "bytes": 67944,
+        "type": "image/webp"
+      },
+      "assets/Villain sprites/villain-buu.webp": {
+        "store": "blob",
+        "id": "6f172f04b28a13474031e91ffc81c5d6",
+        "sha256": "773f2ed5d9dd639075f94c5a708451cdd3bba66d0282ff0b2193478a5dc3417b",
+        "bytes": 108752,
+        "type": "image/webp"
+      },
+      "assets/Villain sprites/villain-cell.webp": {
+        "store": "blob",
+        "id": "4d6db1d9f57d535e1d41a745514c2e7c",
+        "sha256": "8f5f9c4340fe3bf9fe47c7b3e150f0f40f86a9caae0805e75468c7ea5f5d4efd",
+        "bytes": 109164,
+        "type": "image/webp"
+      },
+      "assets/Villain sprites/villain-frieza-final.webp": {
+        "store": "blob",
+        "id": "9c5af991e7b78319071443070698e5a8",
+        "sha256": "feb5f752f7c30bf75d2dc48a1c1d44e63070940d8ceb1601b7eacf9153a3e30a",
+        "bytes": 132236,
+        "type": "image/webp"
+      },
+      "assets/Villain sprites/villain-frieza-golden.webp": {
+        "store": "blob",
+        "id": "12386533bf8954d6c63cde22029adcd5",
+        "sha256": "4e02391cd614620d4a515162ca71f98577d3e600197bd26825b2934b2b8d47af",
+        "bytes": 116516,
+        "type": "image/webp"
+      },
+      "assets/Villain sprites/villain-hit.webp": {
+        "store": "blob",
+        "id": "4d9c2db1a8e208bd48b9ca64d0e3edcd",
+        "sha256": "55fd29fa7cc9860aa0f546f3c2e0db6a49c10a335d4b1d65f1d87d1e2ea6cc6e",
+        "bytes": 81180,
+        "type": "image/webp"
+      },
+      "assets/Villain sprites/villain-jiren-a.webp": {
+        "store": "blob",
+        "id": "b19a330ce728cba5e09f2c290bde1cf5",
+        "sha256": "5027122976168fe44413bee01334397dcec41b6c213837d1577dbb9b95b7c423",
+        "bytes": 117326,
+        "type": "image/webp"
+      },
+      "assets/Villain sprites/villain-jiren-b.webp": {
+        "store": "blob",
+        "id": "5049e44c70722ad73770401f8925aa05",
+        "sha256": "76281420a90168c4ece28cbfb26388a92168fb63560ac2f2aad601c196d1a6d1",
+        "bytes": 117504,
+        "type": "image/webp"
+      },
+      "assets/Villain sprites/villain-kefla.webp": {
+        "store": "blob",
+        "id": "fd1e169e9e7cd070f181e91975d624c2",
+        "sha256": "3fbae7f853a32221e91417b57da0d8bddcf382de58acb5e4b7262e6c52f65fdc",
+        "bytes": 145854,
+        "type": "image/webp"
+      },
+      "assets/Villain sprites/villain-moro.webp": {
+        "store": "blob",
+        "id": "6c0fd334aeee089dae4a53b495715d50",
+        "sha256": "fdaa2557f22e27e5f7736597b2b9fa0b055a11dde46fb2db23188e3573261b10",
+        "bytes": 147006,
+        "type": "image/webp"
+      },
+      "assets/Villain sprites/villain-namekian-armored.webp": {
+        "store": "blob",
+        "id": "e58042686ed710222d5fda64fa27b970",
+        "sha256": "ae6a7dc7fd88d3405124e3108c0cc313e51b0720530af6428b26da791670af56",
+        "bytes": 118430,
+        "type": "image/webp"
+      },
+      "assets/Villain sprites/villain-nappa.webp": {
+        "store": "blob",
+        "id": "9a9c8713021c18eae1566b3f0d3a40f5",
+        "sha256": "fffc5f97e1ad862e257af6b6bcf45379cff55ad81b696d6658d6806078a898c3",
+        "bytes": 115038,
+        "type": "image/webp"
+      },
+      "assets/Villain sprites/villain-silver-warlord-a.webp": {
+        "store": "blob",
+        "id": "f0eab166417463a716311b75c973cf4a",
+        "sha256": "f46a4a54f27df9ae5ae9937a198b187568f79b185d26384286f6ebebce38cf52",
+        "bytes": 117220,
+        "type": "image/webp"
+      },
+      "assets/Villain sprites/villain-silver-warlord-b.webp": {
+        "store": "blob",
+        "id": "505d198889942209aa962871b48210df",
+        "sha256": "7d94d974b5dda9aa131288b797a4b5b017b8ce48ec8b9886d1556a97fdbfe61f",
+        "bytes": 118536,
+        "type": "image/webp"
+      },
+      "assets/Villain sprites/villain-vegeta-armor.webp": {
+        "store": "blob",
+        "id": "efc9b35a9577564638ce3aac4cb5102d",
+        "sha256": "0fba193c031d94753ba8f91d93b8bf9e2dd0f21528427b77629dc023af0966f6",
+        "bytes": 90002,
+        "type": "image/webp"
+      },
+      "assets/Villain sprites/villain-vegeta-dark.webp": {
+        "store": "blob",
+        "id": "d8a91ba652c37d4bb8e0935e7cca59a9",
+        "sha256": "83af690495919cdf77eadf7d514d16cec657ad9a06fcc074aab043b2ded2365a",
+        "bytes": 100464,
+        "type": "image/webp"
+      },
+      "assets/Villain sprites/villain-zamasu-fused.webp": {
+        "store": "blob",
+        "id": "1d6e367e97ea755ac503555a2bf221f7",
+        "sha256": "6ea816d8ed5ee0b9d9125f81c38bb10bd5478aeabc99d10537ad693a3258f1e7",
+        "bytes": 143060,
+        "type": "image/webp"
+      },
+      "assets/villans/Pikkon.png": {
+        "store": "blob",
+        "id": "08332a7eb352b8b8cf474c9cad2ab2c1",
+        "sha256": "6546650f512f1d180546f06214c3c534eb44cc4a86e3a206f41ca70343d8acc5",
+        "bytes": 4541073,
+        "type": "image/png"
+      },
+      "assets/villans/beerus.png": {
+        "store": "blob",
+        "id": "11c7987bd1077cb8acceeab58ccdcfde",
+        "sha256": "6663402d2fbe3fce22ecec9f013870199fc2db0e044fc91a1ea891f50571c0aa",
+        "bytes": 3727848,
+        "type": "image/png"
+      },
+      "assets/villans/buu.png": {
+        "store": "blob",
+        "id": "0831e647cfa89f73656ccfd5cd1fda12",
+        "sha256": "fd6140a8180d1cde25b56c6c523ca58c05c70ea968c19bcedc556dff3a452190",
+        "bytes": 4605714,
+        "type": "image/png"
+      },
+      "assets/villans/cell.png": {
+        "store": "blob",
+        "id": "ea84a73d59d5d3e566089aee1c5239fb",
+        "sha256": "a791ffb5f1a532b7996b983a6c4b8e55919502e693c978fb8f8ba4710c259bef",
+        "bytes": 5210230,
+        "type": "image/png"
+      },
+      "assets/villans/frieza-final.png": {
+        "store": "blob",
+        "id": "96066e617a8a22f15fa3af6470433958",
+        "sha256": "b65179cd57fbe999ec15cc70b5c7e374d8d63e0007c195a34463b441766d8801",
+        "bytes": 5377889,
+        "type": "image/png"
+      },
+      "assets/villans/frieza-golden.png": {
+        "store": "blob",
+        "id": "3dbb93cdc0c21a4c786feb2aa39afa9d",
+        "sha256": "f9a45a2fab91b33186affbf022faea938dcde937da3d7578c7a83d27d79984d5",
+        "bytes": 4517409,
+        "type": "image/png"
+      },
+      "assets/villans/hit.png": {
+        "store": "blob",
+        "id": "d09e86adec4a186d6c77b40efcca1864",
+        "sha256": "efe2b54fdc41175aa99990f6d8ca3ac835ab64cffab3d466fb31a0367ffd9b14",
+        "bytes": 3930198,
+        "type": "image/png"
+      },
+      "assets/villans/jiren-a.png": {
+        "store": "blob",
+        "id": "145aa29dc2c3c96e4d18e9cd651fbe82",
+        "sha256": "535265f3b6ee2077a009ecda1d69e0f138c79af9c930652ad701a6c0de1e76c6",
+        "bytes": 4558430,
+        "type": "image/png"
+      },
+      "assets/villans/jiren-b.png": {
+        "store": "blob",
+        "id": "e252c87e9c668888626806290f8366da",
+        "sha256": "fe23aede288b07d974d62373cb4fe64898547413f33d2b48b8779d8a6c3b8475",
+        "bytes": 4717791,
+        "type": "image/png"
+      },
+      "assets/villans/namekian-armored.png": {
+        "store": "blob",
+        "id": "292652765a3b20d8cba993ac199f4269",
+        "sha256": "5cbcb96ab16d5576c0743ba55309c39d78a050106a3dc3e0921b524ceeb83a46",
+        "bytes": 4847035,
+        "type": "image/png"
+      },
+      "assets/villans/nappa.png": {
+        "store": "blob",
+        "id": "1108b8ede52a95af062f96a2f3b90851",
+        "sha256": "e9464ac2c0eeb2889520fa1376974e7c3cfde73572857ca7389873917c33fc3a",
+        "bytes": 5105313,
+        "type": "image/png"
+      },
+      "assets/villans/silver-warlord-a.png": {
+        "store": "blob",
+        "id": "ac0228c06e97a0094c2021ffdea39f26",
+        "sha256": "57f9ed1f667be05324b991d7a10362c88c24a21f5f8e751a0f2c27e386cd262d",
+        "bytes": 5394289,
+        "type": "image/png"
+      },
+      "assets/villans/silver-warlord-b.png": {
+        "store": "blob",
+        "id": "7596f0d28a44a88fa7c8572de269d508",
+        "sha256": "a79853533a1b8039813c272498e2c5d9a329eeff140424ada6ff7ba93b000109",
+        "bytes": 5511384,
+        "type": "image/png"
+      },
+      "assets/villans/vegeta-armor.png": {
+        "store": "blob",
+        "id": "127b04308efc224abf695a045b2d7e66",
+        "sha256": "b6bb67ecaf2a27509aac30e0ff9545005dffb61af953136cc7bc8d9b3dcf39b4",
+        "bytes": 4462204,
+        "type": "image/png"
+      },
+      "assets/villans/vegeta-dark.png": {
+        "store": "blob",
+        "id": "69879fa5e33a381b4dd95934ec3b81a1",
+        "sha256": "1fd5770acdc30ce49beb0bd054a8469cb03d2de8d4e6461b44b9b8c631bee417",
+        "bytes": 4938392,
+        "type": "image/png"
+      },
+      "assets/villans/zamasu-fused.png": {
+        "store": "blob",
+        "id": "b0da68659f7b3f7ed25b30509f349cca",
+        "sha256": "8f2c239d1a9388b87078b855acb6694df32749cd878c5e24537cd01cd86e38e7",
+        "bytes": 4541481,
+        "type": "image/png"
+      }
+    },
+    "blobBytesUsed": 310003661
+  }
+}

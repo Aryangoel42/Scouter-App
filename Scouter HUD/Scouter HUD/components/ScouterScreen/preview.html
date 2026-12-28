@@ -1,0 +1,235 @@
+<!-- @dsCard group="Screens" height=844 width=390 subtitle="390 × 844 · Stage 0.14 (U4, D8) — lifetime stats, mute/gear, 16-level roadmap (LV 8 & LV 16+2 clears)" -->
+<!doctype html>
+<html><head><meta charset="utf-8"><title>ScouterScreen</title>
+<style>
+  body{padding:0;display:flex;justify-content:center;background:var(--obsidian)}
+  .phone{width:390px;height:844px;position:relative;overflow:hidden;display:flex;flex-direction:column}
+  .phone::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:5;background-image:repeating-linear-gradient(to bottom,var(--scanline) 0 var(--scanline-weight),transparent var(--scanline-weight) var(--scanline-pitch))}
+  .main{position:relative;z-index:1;flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;padding:4px 16px 12px}
+  .appbar{display:flex;justify-content:space-between;align-items:center;height:44px;flex:none;gap:8px}
+  .appbar__actions{display:flex;align-items:center;gap:4px}
+  .icon-btn{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;background:transparent;color:var(--scouter-green);border:1.5px solid transparent;cursor:pointer;padding:0}
+  .icon-btn:hover,.icon-btn:focus-visible{border-color:var(--saiyan-gold);color:var(--saiyan-gold);outline:none}
+  .preset-bar{display:flex;gap:8px;flex:none}
+  .preset-btn{flex:1;min-height:44px;padding:0 8px;background:none;border:0;--fill:var(--slate);--edge:var(--scouter-green-dim);color:var(--ink-muted);font-family:var(--font-pixel);font-size:10px;line-height:12px;cursor:pointer}
+  .preset-btn[aria-pressed="true"]{--fill:var(--obsidian);--edge:var(--saiyan-gold);color:var(--saiyan-gold)}
+  .scroll{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:12px;margin:0 -16px;padding:0 16px 8px;scrollbar-width:none}
+  .scroll::-webkit-scrollbar{display:none}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px 16px}
+  .stats .sc-tele__value{font-size:18px;line-height:22px}
+  .stats__divider{grid-column:1 / -1;border-top:1px solid var(--scouter-green-dim);padding-top:8px;font-family:var(--font-pixel);font-size:10px;line-height:12px;color:var(--scouter-green)}
+  .clears-pill{display:inline-block;margin-top:4px;padding:2px 6px;border:1px solid var(--saiyan-gold);color:var(--saiyan-gold);font-family:var(--font-pixel);font-size:10px;line-height:12px}
+  .sc-level--skipped{--edge:var(--ink-muted);opacity:.85}
+  .sc-level--skipped .sc-level__state{color:var(--ink-muted);border-color:var(--ink-muted)}
+  .sc-level__state{text-transform:uppercase;letter-spacing:.05em}
+  .meta{font-family:var(--font-body);font-size:11px;line-height:16px;color:var(--saiyan-gold);margin-top:4px}
+  h2.sec{margin:6px 0 0;font-family:var(--font-pixel);font-size:10px;line-height:14px;color:var(--scouter-green)}
+</style></head>
+<body>
+<div class="phone" data-sc-shake>
+  <div class="sc-backdrop"><img src="/_blob/c622bd76e7b8fbfbb6c1c57ea159e214" alt="" style="--bd-y:30%"></div>
+  <div class="sc-status sc-layer"><span>21:30</span><span class="sc-status__right"><span class="sc-status__bars" role="img" aria-label="Signal 3 of 3"><i></i><i></i><i></i></span><span class="sc-status__batt">BAT 82%</span></span></div>
+  <main class="main">
+    <header class="appbar">
+      <a class="sc-lockup" href="#home" aria-label="Scouter home" style="text-decoration:none">
+        <span class="sc-mark" style="--mark:24px" data-sc-mark></span>
+        <span class="pixel-title">SCOUTER</span>
+      </a>
+      <div class="appbar__actions">
+        <span class="sc-chamfer sc-badge" id="hdr-badge">LV 8 · SSJ 3</span>
+        <button type="button" class="icon-btn" id="btn-mute" aria-label="Mute sound effects" aria-pressed="false"><span class="sc-icon" data-sc-icon="speaker"></span></button>
+        <button type="button" class="icon-btn" id="btn-settings" aria-label="Open Settings"><span class="sc-icon" data-sc-icon="gear"></span></button>
+      </div>
+    </header>
+
+    <div class="preset-bar" role="group" aria-label="Profile preview preset">
+      <button type="button" class="sc-chamfer sc-chamfer--sm preset-btn" data-mode="lv8" aria-pressed="true">LV 8 CALIBRATED</button>
+      <button type="button" class="sc-chamfer sc-chamfer--sm preset-btn" data-mode="lv16" aria-pressed="false">LV 16 · 2 CLEARS</button>
+    </div>
+
+    <div class="scroll sc-enter" id="scouter-scroll">
+      <section class="sc-chamfer sc-card" aria-label="Power reading">
+        <div class="sc-reading is-locked">
+          <div class="sc-chamfer sc-reading__eye"><img src="/_blob/a969bfd8eb959054d957d713180d9bcd" alt="Scouter"><span class="sc-reading__scan" aria-hidden="true"></span></div>
+          <div class="sc-reading__info">
+            <span class="sc-tele__label">Power reading</span>
+            <span class="sc-reading__num" id="power-num" aria-live="polite">11,280</span>
+            <span class="sc-tele__label" style="color:var(--ink)" id="form-label">LV 8 · SSJ 3</span>
+            <span class="sc-reading__status" id="reading-status">LOCKED</span>
+            <span class="clears-pill" id="clears-pill" hidden>CLEARS: 2</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="sc-chamfer sc-card stats" aria-label="Stats and lifetime totals">
+        <div class="sc-tele"><span class="sc-tele__label">Bosses defeated</span><span class="sc-tele__value" id="stat-bosses">0</span></div>
+        <div class="sc-tele"><span class="sc-tele__label">Arena</span><span class="sc-tele__value" style="font-size:14px" id="stat-arena">West City Skies</span></div>
+        <div class="sc-tele"><span class="sc-tele__label">Boss XP</span><span class="sc-tele__value" id="stat-xp">0<small>/2,500</small></span></div>
+        <div class="sc-tele"><span class="sc-tele__label">Lifetime XP</span><span class="sc-tele__value" id="stat-lifetime-xp">0</span></div>
+
+        <div class="stats__divider">LIFETIME TOTALS</div>
+        <div class="sc-tele"><span class="sc-tele__label">Push</span><span class="sc-tele__value" id="lt-push">0</span></div>
+        <div class="sc-tele"><span class="sc-tele__label">Pull</span><span class="sc-tele__value" id="lt-pull">0</span></div>
+        <div class="sc-tele"><span class="sc-tele__label">Squat</span><span class="sc-tele__value" id="lt-squat">0</span></div>
+        <div class="sc-tele"><span class="sc-tele__label">Rope</span><span class="sc-tele__value" id="lt-rope">0</span></div>
+      </section>
+
+      <h2 class="sec">ROADMAP · 16 LEVELS</h2>
+      <div class="sc-roadmap" id="roadmap-root"></div>
+
+      <h2 class="sec" id="radar">BOSS RADAR</h2>
+      <section class="sc-chamfer sc-card" aria-labelledby="radar">
+        <div class="sc-radar">
+          <div class="sc-radar__scope" role="img" id="radar-role" aria-label="Boss radar: Majin Buu (Fat), 2,500 XP away">
+            <svg viewBox="0 0 100 100"><circle class="ring" cx="50" cy="50" r="48"/><circle class="ring" cx="50" cy="50" r="32"/><circle class="ring" cx="50" cy="50" r="16"/><path class="ring" d="M50 2v96M2 50h96"/><path class="sweep" d="M50 50L50 2A48 48 0 0 1 91.6 26Z"/><rect class="you" x="47" y="47" width="6" height="6"/><rect class="blip" x="70" y="22" width="7" height="7"/></svg>
+          </div>
+          <div class="sc-radar__info">
+            <span class="sc-tele__label">Next threat</span>
+            <span class="sc-boss__name" style="font-size:12px;line-height:16px" id="radar-boss">MAJIN BUU (FAT)</span>
+            <span class="sc-tele__value" id="radar-rem">2,500<small>XP to trigger</small></span>
+          </div>
+          <div class="sc-xp" id="radar-xp" style="--xp:0">
+            <div class="sc-xp__head"><span class="sc-xp__label">Boss XP</span><span class="sc-xp__value" id="radar-xp-out">0<small>/2,500 XP</small></span></div>
+            <div class="sc-chamfer sc-xp__track" role="progressbar" aria-label="Boss XP" aria-valuemin="0" aria-valuemax="2500" aria-valuenow="0" id="radar-bar"><span class="sc-xp__fill"></span><span class="sc-xp__gain" aria-hidden="true"></span></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <nav class="sc-nav sc-layer" style="--tabs:3" aria-label="Primary"><a href="#home"><span class="sc-icon" data-sc-icon="home"></span>HOME</a><a href="#arena" data-state="locked" aria-label="Arena, locked"><span class="sc-icon" data-sc-icon="lock"></span>ARENA</a><a href="#scouter" aria-current="page"><span class="sc-icon" data-sc-icon="scouter"></span>SCOUTER</a></nav>
+</div>
+
+<script>
+(function () {
+  var LEVELS = [
+    { level: 1, tier: 1, boss: 'Nappa', hp: 1000, backdrop: 'Rocky Wasteland', benchmark: '15 clean floor push-ups', skills: ['Incline Push-ups 3×10', 'Inverted Rows 3×8', 'Air Squats 3×15'] },
+    { level: 2, tier: 1, boss: 'Vegeta (Scouter)', hp: 1400, backdrop: 'Gizard Wasteland', benchmark: '3 strict pull-up negatives', skills: ['Floor Push-ups 4×10', 'Pull-up Negatives 4×4', 'Air Squats 4×15'] },
+    { level: 3, tier: 1, boss: 'Lord Slug', hp: 1900, backdrop: 'Frozen West City', benchmark: '10 floor tricep extensions', skills: ['Floor Push-ups 5×12', 'Strict Pull-ups 4×3', 'Air Squats 5×15'] },
+    { level: 4, tier: 1, boss: 'Frieza (Full Power)', hp: 2500, backdrop: 'Dying Namek', benchmark: '8 consecutive pull-ups', skills: ['Floor Push-ups 6×15', 'Strict Pull-ups 5×5', 'Air Squats 6×15'] },
+    { level: 5, tier: 2, boss: 'Perfect Cell', hp: 3500, backdrop: 'Hyperbolic Time Chamber', benchmark: '120 push-ups in under 12 min', skills: ['Decline Push-ups 5×15', 'Strict Pull-ups 6×6', 'Air Squats 10×15'] },
+    { level: 6, tier: 2, boss: 'Pikkon', hp: 4500, backdrop: 'Other World Arena', benchmark: '50 total pull-ups completed', skills: ['Decline Push-ups 6×15', 'Strict Pull-ups 8×7', 'Air Squats 12×15'] },
+    { level: 7, tier: 2, boss: 'Majin Vegeta', hp: 5500, backdrop: 'Rocky Canyons', benchmark: '80 pull-ups & 120 push-ups logged', skills: ['Wide Push-ups 5×15', 'Strict Pull-ups 10×8', 'Air Squats 15×15'] },
+    { level: 8, tier: 2, boss: 'Majin Buu (Fat)', hp: 6500, backdrop: 'West City Skies', benchmark: 'Full notebook completed in < 60 min', skills: ['Push-ups 10×25', 'Pull-ups 10×10', 'Squats 10×20'] },
+    { level: 9, tier: 3, boss: 'Baby Vegeta', hp: 7500, backdrop: 'New Planet Plant', benchmark: '3 clean pistol squats per leg', skills: ['Archer Push-ups 5×10 / side', 'Archer Pull-ups 4×4 / side', 'Assisted Pistol Squats 4×6 / side'] },
+    { level: 10, tier: 3, boss: 'Beerus', hp: 8500, backdrop: "Earth's Stratosphere", benchmark: '5 strict L-sit pull-ups', skills: ['Archer Push-ups 5×12 / side', 'L-Sit Pull-ups 5×5', 'Full Pistol Squats 4×6 / side'] },
+    { level: 11, tier: 3, boss: 'Golden Frieza', hp: 9500, backdrop: 'Rocky Seashore', benchmark: '1 chest-to-waist pull-up', skills: ['Pseudo Planche Push-ups 5×8', 'Chest-to-Bar Pull-ups 5×5', 'Pistol Squats 5×8 / side'] },
+    { level: 12, tier: 3, boss: 'Hit', hp: 10000, backdrop: 'Nameless Planet Ring', benchmark: '3 continuous bar muscle-ups', skills: ['Decline Pseudo Planche Push-ups 5×10', 'Kipping Muscle-ups 5×3', 'Shrimp Squats 4×6 / side'] },
+    { level: 13, tier: 4, boss: 'Merged Zamasu', hp: 13000, backdrop: 'Ruined Future City', benchmark: '5 strict bar muscle-ups', skills: ['Wall Handstand Push-ups 5×5', 'Strict Muscle-ups 4×3', 'Tempo Pistol Squats 5×8 / side'] },
+    { level: 14, tier: 4, boss: 'Kefla', hp: 16500, backdrop: 'Tournament Arena (Intact)', benchmark: '10s freestanding handstand hold', skills: ['Deficit Wall Handstand Push-ups 5×5', 'Strict Muscle-ups 5×4', 'Deficit Pistol Squats 5×10 / side'] },
+    { level: 15, tier: 4, boss: 'Jiren', hp: 20000, backdrop: 'Tournament Arena (Shattered)', benchmark: '5s full front lever hold', skills: ['Freestanding Handstand Push-ups 4×3', 'Assisted One-Arm Pull-ups 4×3 / side', 'Dragon Pistol Squats 4×6 / side'] },
+    { level: 16, tier: 4, boss: 'Planet-Eater Moro', hp: 25000, backdrop: 'Destroyed Earth Crater', benchmark: '1 clean one-arm pull-up per arm', skills: ['Planche Push-ups 3×3', 'One-Arm Pull-ups 3×1 / side', 'Full Pistol Squats 5×10 / side'] }
+  ];
+
+  var PRESETS = {
+    lv8: {
+      level: 8, badge: 'LV 8 · SSJ 3', power: 11280, clears: 0, bossesDefeated: 0,
+      arena: 'West City Skies', bossXP: 0, dailyCap: 2500, lifetimeXP: 0,
+      bossName: 'MAJIN BUU (FAT)',
+      totals: { push: 0, pull: 0, squat: 0, rope: 0 }
+    },
+    lv16: {
+      level: 16, badge: 'LV 16 · PUI', power: 116800, clears: 2, bossesDefeated: 17,
+      arena: 'Destroyed Earth Crater', bossXP: 12017, dailyCap: 15000, lifetimeXP: 94240,
+      bossName: 'PLANET-EATER MORO (30,000 HP)',
+      totals: { push: 28450, pull: 11200, squat: 34600, rope: 185000 }
+    }
+  };
+
+  var FORM_NAMES = (window.Scouter && window.Scouter.FORM_NAMES) || [];
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function fmt(n) { return Math.round(n).toLocaleString('en-US'); }
+
+  function render(mode) {
+    var p = PRESETS[mode];
+    document.getElementById('hdr-badge').textContent = p.badge;
+    document.getElementById('power-num').textContent = fmt(p.power);
+    document.getElementById('form-label').textContent = p.badge;
+    var clearsPill = document.getElementById('clears-pill');
+    clearsPill.hidden = p.clears === 0;
+    clearsPill.textContent = 'CLEARS: ' + p.clears;
+
+    document.getElementById('stat-bosses').textContent = fmt(p.bossesDefeated);
+    document.getElementById('stat-arena').textContent = p.arena;
+    document.getElementById('stat-xp').innerHTML = fmt(p.bossXP) + '<small>/' + fmt(p.dailyCap) + '</small>';
+    document.getElementById('stat-lifetime-xp').textContent = fmt(p.lifetimeXP);
+    document.getElementById('lt-push').textContent = fmt(p.totals.push);
+    document.getElementById('lt-pull').textContent = fmt(p.totals.pull);
+    document.getElementById('lt-squat').textContent = fmt(p.totals.squat);
+    document.getElementById('lt-rope').textContent = fmt(p.totals.rope);
+
+    var rem = Math.max(0, p.dailyCap - p.bossXP);
+    document.getElementById('radar-boss').textContent = p.bossName;
+    document.getElementById('radar-rem').innerHTML = fmt(rem) + '<small>XP to trigger</small>';
+    document.getElementById('radar-role').setAttribute('aria-label', 'Boss radar: ' + p.bossName + ', ' + fmt(rem) + ' XP away');
+    document.getElementById('radar-xp-out').innerHTML = fmt(p.bossXP) + '<small>/' + fmt(p.dailyCap) + ' XP</small>';
+    document.getElementById('radar-xp').style.setProperty('--xp', String(p.bossXP / p.dailyCap));
+    var rb = document.getElementById('radar-bar');
+    rb.setAttribute('aria-valuemax', String(p.dailyCap));
+    rb.setAttribute('aria-valuenow', String(p.bossXP));
+
+    var html = '';
+    LEVELS.forEach(function (lv) {
+      var formFull = FORM_NAMES[lv.level - 1] ? FORM_NAMES[lv.level - 1].full : ('LV ' + lv.level);
+      var state = 'locked', label = 'LOCKED', hp = lv.hp, extra = '';
+      if (mode === 'lv8') {
+        if (lv.level < 8) { state = 'skipped'; label = 'SKIPPED'; }
+        else if (lv.level === 8) { state = 'current'; label = 'CURRENT'; }
+      } else {
+        if (lv.level < 16) { state = 'cleared'; label = 'CLEARED'; }
+        else {
+          state = 'current'; label = 'CURRENT';
+          hp = Math.round(lv.hp * 1.2);
+          extra = '<div class="meta">CLEARS: 2 · Boss HP scaled +20% (' + fmt(hp) + ' HP)</div>';
+        }
+      }
+      var isOpen = lv.level === p.level;
+      html +=
+        '<details class="sc-chamfer sc-level sc-level--' + state + '"' + (isOpen ? ' open' : '') + '>' +
+          '<summary>' +
+            '<span class="sc-level__no">LV' + pad(lv.level) + '</span>' +
+            '<span class="sc-level__name">' + formFull.toUpperCase() + '</span>' +
+            '<span class="sc-level__state">' + label + '</span>' +
+            '<span class="sc-level__chev" aria-hidden="true"></span>' +
+          '</summary>' +
+          '<div class="sc-level__body">' +
+            '<span class="sc-tele__label">Tier ' + lv.tier + ' · ' + lv.backdrop + ' · Boss: ' + lv.boss + ' · ' + fmt(hp) + ' HP</span>' +
+            extra +
+            '<ul>' + lv.skills.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ul>' +
+            '<div class="meta">Graduation: ' + lv.benchmark + '</div>' +
+          '</div>' +
+        '</details>';
+    });
+    document.getElementById('roadmap-root').innerHTML = html;
+  }
+
+  var muteBtn = document.getElementById('btn-mute');
+  var muted = false;
+  muteBtn.addEventListener('click', function () {
+    muted = !muted;
+    muteBtn.setAttribute('aria-pressed', String(muted));
+    muteBtn.setAttribute('aria-label', muted ? 'Unmute sound effects' : 'Mute sound effects');
+    var ic = muteBtn.querySelector('[data-sc-icon]');
+    if (ic && window.Scouter) {
+      ic.setAttribute('data-sc-icon', muted ? 'speaker-off' : 'speaker');
+      ic.innerHTML = window.Scouter.icon(muted ? 'speaker-off' : 'speaker');
+      window.Scouter.mute(muted);
+    }
+  });
+
+  document.getElementById('btn-settings').addEventListener('click', function () {
+    if (window.Scouter) window.Scouter.blip(988, 60);
+    document.getElementById('reading-status').textContent = 'SETTINGS →';
+  });
+
+  document.querySelectorAll('.preset-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('.preset-btn').forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+      render(btn.getAttribute('data-mode'));
+      if (window.Scouter) window.Scouter.blip(784, 50);
+    });
+  });
+
+  render('lv8');
+})();
+</script>
+</body></html>

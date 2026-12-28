@@ -1,0 +1,92 @@
+<!-- @dsCard group="Progress" height=680 width=390 subtitle="Stage 0.14 (D8) · 16 levels from content/levels.json · CLEARED / SKIPPED / CURRENT / LOCKED" -->
+<!doctype html>
+<html><head><meta charset="utf-8"><title>LevelRoadmap</title>
+<style>
+  body{padding:16px;background:var(--obsidian);color:var(--ink)}
+  .bar{display:flex;gap:8px;margin-bottom:12px}
+  .mode-btn{flex:1;min-height:44px;padding:0 8px;background:none;border:0;--fill:var(--slate);--edge:var(--scouter-green-dim);color:var(--ink-muted);font-family:var(--font-pixel);font-size:10px;line-height:12px;cursor:pointer}
+  .mode-btn[aria-pressed="true"]{--fill:var(--obsidian);--edge:var(--saiyan-gold);color:var(--saiyan-gold)}
+  .sc-level--skipped{--edge:var(--ink-muted);opacity:.85}
+  .sc-level--skipped .sc-level__state{color:var(--ink-muted);border-color:var(--ink-muted)}
+  .sc-level__state{text-transform:uppercase;letter-spacing:.05em}
+  .meta{font-family:var(--font-body);font-size:11px;line-height:16px;color:var(--saiyan-gold);margin-top:4px}
+</style></head>
+<body class="sc-crt">
+  <div class="bar" role="group" aria-label="Roadmap preview preset">
+    <button type="button" class="sc-chamfer sc-chamfer--sm mode-btn" data-mode="lv8" aria-pressed="true">LV 8 Calibrated</button>
+    <button type="button" class="sc-chamfer sc-chamfer--sm mode-btn" data-mode="lv16" aria-pressed="false">LV 16 · 2 Clears</button>
+  </div>
+  <div class="sc-roadmap" id="roadmap-root"></div>
+<script>
+(function () {
+  var LEVELS = [
+    { level: 1, tier: 1, boss: 'Nappa', hp: 1000, backdrop: 'Rocky Wasteland', benchmark: '15 clean floor push-ups', skills: ['Incline Push-ups 3×10', 'Inverted Rows 3×8', 'Air Squats 3×15'] },
+    { level: 2, tier: 1, boss: 'Vegeta (Scouter)', hp: 1400, backdrop: 'Gizard Wasteland', benchmark: '3 strict pull-up negatives', skills: ['Floor Push-ups 4×10', 'Pull-up Negatives 4×4', 'Air Squats 4×15'] },
+    { level: 3, tier: 1, boss: 'Lord Slug', hp: 1900, backdrop: 'Frozen West City', benchmark: '10 floor tricep extensions', skills: ['Floor Push-ups 5×12', 'Strict Pull-ups 4×3', 'Air Squats 5×15'] },
+    { level: 4, tier: 1, boss: 'Frieza (Full Power)', hp: 2500, backdrop: 'Dying Namek', benchmark: '8 consecutive pull-ups', skills: ['Floor Push-ups 6×15', 'Strict Pull-ups 5×5', 'Air Squats 6×15'] },
+    { level: 5, tier: 2, boss: 'Perfect Cell', hp: 3500, backdrop: 'Hyperbolic Time Chamber', benchmark: '120 push-ups in under 12 min', skills: ['Decline Push-ups 5×15', 'Strict Pull-ups 6×6', 'Air Squats 10×15'] },
+    { level: 6, tier: 2, boss: 'Pikkon', hp: 4500, backdrop: 'Other World Arena', benchmark: '50 total pull-ups completed', skills: ['Decline Push-ups 6×15', 'Strict Pull-ups 8×7', 'Air Squats 12×15'] },
+    { level: 7, tier: 2, boss: 'Majin Vegeta', hp: 5500, backdrop: 'Rocky Canyons', benchmark: '80 pull-ups & 120 push-ups logged', skills: ['Wide Push-ups 5×15', 'Strict Pull-ups 10×8', 'Air Squats 15×15'] },
+    { level: 8, tier: 2, boss: 'Majin Buu (Fat)', hp: 6500, backdrop: 'West City Skies', benchmark: 'Full notebook completed in < 60 min', skills: ['Push-ups 10×25', 'Pull-ups 10×10', 'Squats 10×20'] },
+    { level: 9, tier: 3, boss: 'Baby Vegeta', hp: 7500, backdrop: 'New Planet Plant', benchmark: '3 clean pistol squats per leg', skills: ['Archer Push-ups 5×10 / side', 'Archer Pull-ups 4×4 / side', 'Assisted Pistol Squats 4×6 / side'] },
+    { level: 10, tier: 3, boss: 'Beerus', hp: 8500, backdrop: "Earth's Stratosphere", benchmark: '5 strict L-sit pull-ups', skills: ['Archer Push-ups 5×12 / side', 'L-Sit Pull-ups 5×5', 'Full Pistol Squats 4×6 / side'] },
+    { level: 11, tier: 3, boss: 'Golden Frieza', hp: 9500, backdrop: 'Rocky Seashore', benchmark: '1 chest-to-waist pull-up', skills: ['Pseudo Planche Push-ups 5×8', 'Chest-to-Bar Pull-ups 5×5', 'Pistol Squats 5×8 / side'] },
+    { level: 12, tier: 3, boss: 'Hit', hp: 10000, backdrop: 'Nameless Planet Ring', benchmark: '3 continuous bar muscle-ups', skills: ['Decline Pseudo Planche Push-ups 5×10', 'Kipping Muscle-ups 5×3', 'Shrimp Squats 4×6 / side'] },
+    { level: 13, tier: 4, boss: 'Merged Zamasu', hp: 13000, backdrop: 'Ruined Future City', benchmark: '5 strict bar muscle-ups', skills: ['Wall Handstand Push-ups 5×5', 'Strict Muscle-ups 4×3', 'Tempo Pistol Squats 5×8 / side'] },
+    { level: 14, tier: 4, boss: 'Kefla', hp: 16500, backdrop: 'Tournament Arena (Intact)', benchmark: '10s freestanding handstand hold', skills: ['Deficit Wall Handstand Push-ups 5×5', 'Strict Muscle-ups 5×4', 'Deficit Pistol Squats 5×10 / side'] },
+    { level: 15, tier: 4, boss: 'Jiren', hp: 20000, backdrop: 'Tournament Arena (Shattered)', benchmark: '5s full front lever hold', skills: ['Freestanding Handstand Push-ups 4×3', 'Assisted One-Arm Pull-ups 4×3 / side', 'Dragon Pistol Squats 4×6 / side'] },
+    { level: 16, tier: 4, boss: 'Planet-Eater Moro', hp: 25000, backdrop: 'Destroyed Earth Crater', benchmark: '1 clean one-arm pull-up per arm', skills: ['Planche Push-ups 3×3', 'One-Arm Pull-ups 3×1 / side', 'Full Pistol Squats 5×10 / side'] }
+  ];
+
+  var FORM_NAMES = (window.Scouter && window.Scouter.FORM_NAMES) || [];
+  var root = document.getElementById('roadmap-root');
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function fmt(n) { return Math.round(n).toLocaleString('en-US'); }
+
+  function render(mode) {
+    var html = '';
+    LEVELS.forEach(function (lv) {
+      var formFull = FORM_NAMES[lv.level - 1] ? FORM_NAMES[lv.level - 1].full : ('LV ' + lv.level);
+      var state = 'locked', label = 'LOCKED', hp = lv.hp, extra = '';
+      if (mode === 'lv8') {
+        if (lv.level < 8) { state = 'skipped'; label = 'SKIPPED'; }
+        else if (lv.level === 8) { state = 'current'; label = 'CURRENT'; }
+      } else {
+        if (lv.level < 16) { state = 'cleared'; label = 'CLEARED'; }
+        else {
+          state = 'current'; label = 'CURRENT';
+          hp = Math.round(lv.hp * 1.2);
+          extra = '<div class="meta">CLEARS: 2 · Boss HP scaled +20% (' + fmt(hp) + ' HP)</div>';
+        }
+      }
+      var isOpen = (mode === 'lv8' && lv.level === 8) || (mode === 'lv16' && lv.level === 16);
+      html +=
+        '<details class="sc-chamfer sc-level sc-level--' + state + '"' + (isOpen ? ' open' : '') + '>' +
+          '<summary>' +
+            '<span class="sc-level__no">LV' + pad(lv.level) + '</span>' +
+            '<span class="sc-level__name">' + formFull.toUpperCase() + '</span>' +
+            '<span class="sc-level__state">' + label + '</span>' +
+            '<span class="sc-level__chev" aria-hidden="true"></span>' +
+          '</summary>' +
+          '<div class="sc-level__body">' +
+            '<span class="sc-tele__label">Tier ' + lv.tier + ' · ' + lv.backdrop + ' · Boss: ' + lv.boss + ' · ' + fmt(hp) + ' HP</span>' +
+            extra +
+            '<ul>' + lv.skills.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ul>' +
+            '<div class="meta">Graduation: ' + lv.benchmark + '</div>' +
+          '</div>' +
+        '</details>';
+    });
+    root.innerHTML = html;
+  }
+
+  document.querySelectorAll('.mode-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('.mode-btn').forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+      render(btn.getAttribute('data-mode'));
+    });
+  });
+
+  render('lv8');
+})();
+</script>
+</body></html>

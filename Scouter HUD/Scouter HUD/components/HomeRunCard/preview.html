@@ -1,0 +1,211 @@
+<!-- @dsCard group="Logging" height=490 width=390 subtitle="Sunday endurance run card (km only, 1 decimal) + LV 14 hill sprints alternate note." -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>HomeRunCard</title>
+<style>
+  body { display:flex; justify-content:center; align-items:flex-start; min-height:100vh; padding:16px; background:var(--obsidian); }
+  .run-wrap { width:358px; display:grid; gap:12px; }
+  .run-toggle { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+  .run-tab {
+    appearance:none; border:1px solid var(--scouter-green-dim); background:var(--slate-raised);
+    color:var(--ink-muted); min-height:44px; padding:0 10px; cursor:pointer;
+    font-family:var(--font-pixel); font-size:10px; line-height:14px; text-transform:uppercase;
+    clip-path:polygon(4px 0,100% 0,100% calc(100% - 4px),calc(100% - 4px) 100%,0 100%,0 4px);
+  }
+  .run-tab[aria-pressed="true"] { border-color:var(--scouter-green); color:var(--scouter-green); background:var(--slate); }
+  .run-tab:focus-visible { outline:2px solid var(--focus-ring); outline-offset:2px; }
+
+  .run-card {
+    --c: var(--bevel-md);
+    --edge: var(--scouter-green);
+    --fill: var(--slate-glass);
+    padding:16px;
+    display:grid;
+    gap:14px;
+  }
+  .run-head { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+  .run-eyebrow { font-family:var(--font-pixel); font-size:10px; line-height:14px; color:var(--scouter-green); text-transform:uppercase; }
+  .run-target { font-family:var(--font-telemetry); font-size:12px; line-height:16px; color:var(--ink-muted); font-variant-numeric:tabular-nums; }
+  .run-target b { color:var(--scouter-green); font-weight:500; }
+
+  .run-fields { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .run-field { display:grid; gap:6px; }
+  .run-field label {
+    font-family:var(--font-telemetry); font-size:12px; line-height:16px;
+    color:var(--ink-muted); text-transform:uppercase; letter-spacing:.05em;
+  }
+  .run-input-wrap {
+    --c: var(--bevel-sm);
+    --edge: var(--scouter-green-dim);
+    --fill: var(--slate-raised);
+    display:flex; align-items:center; gap:6px; padding:0 10px; min-height:48px;
+  }
+  .run-input-wrap:focus-within { --edge: var(--saiyan-gold); }
+  .run-input {
+    width:100%; border:0; background:transparent; color:var(--ink);
+    font-family:var(--font-telemetry); font-size:18px; line-height:24px; font-weight:700;
+    font-variant-numeric:tabular-nums; outline:0; min-width:0;
+  }
+  .run-unit { font-family:var(--font-telemetry); font-size:12px; color:var(--ink-muted); flex:none; }
+
+  .run-summary {
+    display:flex; justify-content:space-between; align-items:center; gap:8px;
+    padding:8px 10px; background:var(--obsidian); border:1px solid var(--scouter-green-dim);
+    font-family:var(--font-telemetry); font-size:12px; line-height:16px; color:var(--ink-muted);
+    font-variant-numeric:tabular-nums;
+  }
+  .run-summary b { color:var(--scouter-green); font-weight:700; }
+  .run-saved {
+    --c: var(--bevel-sm);
+    --edge: var(--scouter-green);
+    --fill: var(--obsidian);
+    padding:10px 12px;
+    display:flex; justify-content:space-between; align-items:center; gap:8px;
+    font-family:var(--font-telemetry); font-size:12px; color:var(--scouter-green);
+  }
+  .run-note {
+    margin:0; padding:10px 12px; border-left:2px solid var(--scouter-green-dim);
+    background:var(--slate); font-family:var(--font-body); font-size:12px; line-height:18px; color:var(--ink-muted);
+  }
+  .run-note b { color:var(--ink); }
+  .run-sprints-grid { display:grid; grid-template-columns:repeat(5, 44px); gap:8px; justify-content:start; }
+  .run-sprints-grid .sc-check { width:44px; height:44px; }
+</style></head>
+<body class="sc-crt">
+<div class="run-wrap">
+  <div class="run-toggle" role="group" aria-label="Sunday workout mode">
+    <button class="run-tab" type="button" data-run-tab="run" aria-pressed="true">LV 8 · Endurance Run</button>
+    <button class="run-tab" type="button" data-run-tab="sprints" aria-pressed="false">LV 14 · Hill Sprints</button>
+  </div>
+
+  <section class="sc-chamfer run-card" id="run-panel" aria-label="Sunday Endurance Run">
+    <div class="run-head">
+      <span class="run-eyebrow">Sunday · Endurance Run</span>
+      <span class="run-target sc-num">Target: <b>8.0 km · Steady</b></span>
+    </div>
+
+    <div class="run-fields">
+      <div class="run-field">
+        <label for="run-km">Distance (km)</label>
+        <div class="sc-chamfer run-input-wrap">
+          <input class="run-input sc-num" id="run-km" type="number" inputmode="decimal" min="0" step="0.1" placeholder="8.0" aria-describedby="run-target-desc">
+          <span class="run-unit">km</span>
+        </div>
+      </div>
+      <div class="run-field">
+        <label for="run-min">Duration (min)</label>
+        <div class="sc-chamfer run-input-wrap">
+          <input class="run-input sc-num" id="run-min" type="number" inputmode="numeric" min="0" step="1" placeholder="48">
+          <span class="run-unit">min</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="run-summary sc-num" id="run-target-desc">
+      <span>Est. XP (10/km cap 8.0)</span>
+      <b id="run-xp-est">+0 XP</b>
+    </div>
+
+    <button class="sc-chamfer sc-btn sc-btn--primary sc-btn--block" type="button" id="run-save" disabled>SAVE RUN</button>
+
+    <div class="sc-chamfer run-saved sc-num" id="run-saved" hidden role="status">
+      <span id="run-saved-text">Logged 8.0 km in 48 min</span>
+      <b id="run-saved-xp">+80 XP</b>
+    </div>
+
+    <p class="run-note"><b>LV 14 Hill Sprints Alternate:</b> Manual entry in km only (no unit toggle). No penalty for missing target (R17). At LV 14, hill sprints toggle is available and logged as <b>10 boxes</b>.</p>
+  </section>
+
+  <section class="sc-chamfer run-card" id="sprints-panel" hidden aria-label="LV 14 Hill Sprints Alternate">
+    <div class="run-head">
+      <span class="run-eyebrow">Sunday · LV 14 Alternate</span>
+      <span class="run-target sc-num"><b>10× Hill Sprints</b></span>
+    </div>
+    <p class="run-note" style="border-left-color:var(--scouter-green)">Alternate mode unlocked at LV 14 (UI Sign). Log each sprint round as one box (+10 XP each).</p>
+    <div class="run-sprints-grid" id="sprints-boxes"></div>
+    <div class="run-summary sc-num"><span>Completed sprints</span><b><span id="sprints-done">0</span>/10</b></div>
+  </section>
+</div>
+
+<script>
+(function () {
+  var TARGET_KM = 8.0;
+  var kmInput = document.getElementById('run-km');
+  var minInput = document.getElementById('run-min');
+  var xpEst = document.getElementById('run-xp-est');
+  var saveBtn = document.getElementById('run-save');
+  var savedBox = document.getElementById('run-saved');
+  var savedText = document.getElementById('run-saved-text');
+  var savedXP = document.getElementById('run-saved-xp');
+
+  var runPanel = document.getElementById('run-panel');
+  var sprintsPanel = document.getElementById('sprints-panel');
+  var sprintsBoxes = document.getElementById('sprints-boxes');
+  var sprintsDone = document.getElementById('sprints-done');
+
+  function calcRunXP(km) {
+    if (!km || km <= 0) return 0;
+    return Math.round(Math.min(km, TARGET_KM) * 10);
+  }
+
+  function update() {
+    var km = parseFloat(kmInput.value);
+    var min = parseFloat(minInput.value);
+    var valid = isFinite(km) && km > 0 && isFinite(min) && min > 0;
+    saveBtn.disabled = !valid;
+    xpEst.textContent = '+' + calcRunXP(isFinite(km) ? km : 0) + ' XP';
+  }
+
+  kmInput.addEventListener('input', update);
+  kmInput.addEventListener('blur', function () {
+    var km = parseFloat(kmInput.value);
+    if (isFinite(km) && km > 0) kmInput.value = km.toFixed(1);
+    update();
+  });
+  minInput.addEventListener('input', update);
+
+  saveBtn.addEventListener('click', function () {
+    var km = parseFloat(kmInput.value);
+    var min = parseFloat(minInput.value);
+    if (!(isFinite(km) && km > 0 && isFinite(min) && min > 0)) return;
+    kmInput.value = km.toFixed(1);
+    var pace = (min / km).toFixed(2);
+    var xp = calcRunXP(km);
+    savedText.textContent = km.toFixed(1) + ' km · ' + Math.round(min) + ' min (' + pace + ' min/km)';
+    savedXP.textContent = '+' + xp + ' XP';
+    savedBox.hidden = false;
+    if (window.Scouter && window.Scouter.blip) window.Scouter.blip([880, 1175], 120);
+  });
+
+  for (var i = 1; i <= 10; i++) {
+    (function (idx) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'sc-chamfer sc-check';
+      b.setAttribute('aria-pressed', 'false');
+      b.setAttribute('aria-label', 'Hill sprint ' + idx + ' of 10');
+      b.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8l3 3 7-7"/></svg>';
+      b.addEventListener('click', function () {
+        var next = b.getAttribute('aria-pressed') !== 'true';
+        b.setAttribute('aria-pressed', next ? 'true' : 'false');
+        var done = sprintsBoxes.querySelectorAll('[aria-pressed="true"]').length;
+        sprintsDone.textContent = String(done);
+        if (window.Scouter && window.Scouter.blip) window.Scouter.blip(next ? 988 : 440, 60);
+      });
+      sprintsBoxes.appendChild(b);
+    })(i);
+  }
+
+  document.querySelectorAll('[data-run-tab]').forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      var mode = tab.getAttribute('data-run-tab');
+      document.querySelectorAll('[data-run-tab]').forEach(function (t) { t.setAttribute('aria-pressed', t === tab ? 'true' : 'false'); });
+      runPanel.hidden = mode !== 'run';
+      sprintsPanel.hidden = mode !== 'sprints';
+    });
+  });
+
+  window.ScouterRunTest = { calcRunXP: calcRunXP };
+  update();
+})();
+</script>
+</body></html>

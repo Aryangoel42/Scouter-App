@@ -1,0 +1,492 @@
+<!-- @dsCard group="Logging" height=560 width=390 subtitle="Partial-set box, EDIT REPS (U7), long-press RepStepper, and Limit Break sheet." -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>SetChecklist</title>
+<style>
+  body { display:flex; justify-content:center; align-items:flex-start; min-height:100vh; padding:16px; background:var(--obsidian); }
+  .scl-wrap { position:relative; width:358px; display:grid; gap:12px; }
+  .scl-card { --c:var(--bevel-md); --edge:var(--scouter-green); --fill:var(--slate-glass); padding:16px; display:grid; gap:16px; }
+  .scl-lb-meta {
+    display:flex; justify-content:space-between; align-items:center;
+    font-family:var(--font-pixel); font-size:10px; line-height:14px;
+    color:var(--ink-muted); letter-spacing:.5px; margin-top:4px;
+  }
+  .scl-lb-meta b { color:var(--saiyan-gold); font-weight:400; }
+
+  .scl-ex { display:grid; gap:10px; }
+  .scl-ex + .scl-ex { padding-top:14px; border-top:1px solid var(--scouter-green-dim); }
+  .scl-ex__head { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+  .scl-ex__title { display:grid; gap:2px; min-width:0; }
+  .scl-ex__name { margin:0; font-family:var(--font-pixel); font-size:10px; line-height:14px; color:var(--ink); text-transform:uppercase; }
+  .scl-ex__dose { font-family:var(--font-telemetry); font-size:12px; line-height:16px; color:var(--ink-muted); font-variant-numeric:tabular-nums; }
+  .scl-ex__dose b { color:var(--scouter-green); font-weight:500; }
+  .scl-edit-btn {
+    appearance:none; border:1px solid var(--scouter-green-dim); background:var(--slate-raised);
+    color:var(--scouter-green); min-height:44px; min-width:44px; padding:0 10px; cursor:pointer;
+    font-family:var(--font-pixel); font-size:10px; line-height:14px; text-transform:uppercase;
+    clip-path:polygon(4px 0,100% 0,100% calc(100% - 4px),calc(100% - 4px) 100%,0 100%,0 4px);
+    flex:none;
+  }
+  .scl-edit-btn:hover { border-color:var(--scouter-green); }
+  .scl-edit-btn:focus-visible { outline:2px solid var(--focus-ring); outline-offset:2px; }
+
+  .scl-tag {
+    display:inline-block; margin-left:6px; padding:1px 4px;
+    border:1px solid var(--scouter-green-dim); color:var(--scouter-green);
+    font-family:var(--font-telemetry); font-size:10px; line-height:12px; vertical-align:middle;
+  }
+  .scl-tag--muted { color:var(--ink-muted); border-color:var(--slate-raised); }
+
+  .scl-checks { display:grid; grid-template-columns:repeat(7, 40px); gap:6px; }
+  .sc-check { position:relative; }
+  .sc-check.is-partial {
+    --edge: var(--saiyan-gold);
+    --fill: var(--partial-fill);
+    outline: 1.5px solid var(--saiyan-gold);
+    outline-offset: -1.5px;
+    background: var(--partial-fill);
+  }
+  .sc-check.is-partial svg { display:none; }
+  .sc-check__num {
+    font-family:var(--font-telemetry); font-size:14px; line-height:16px; font-weight:700;
+    color:var(--saiyan-gold); font-variant-numeric:tabular-nums;
+  }
+  .sc-check.is-lb::after {
+    content:"+2";
+    position:absolute; top:-6px; right:-4px; padding:1px 3px;
+    background:var(--saiyan-gold); color:var(--on-accent);
+    font-family:var(--font-telemetry); font-size:10px; line-height:12px; font-weight:700;
+    pointer-events:none;
+  }
+
+  .scl-hint {
+    margin:0; font-family:var(--font-body); font-size:12px; line-height:18px; color:var(--ink-muted);
+  }
+  .scl-note {
+    display:flex; justify-content:space-between; font-family:var(--font-telemetry); font-size:12px;
+    color:var(--ink-muted); padding:8px 10px; background:var(--obsidian); border:1px solid var(--scouter-green-dim);
+    font-variant-numeric:tabular-nums;
+  }
+  .scl-note b { color:var(--saiyan-gold); }
+
+  /* Bottom Sheet / Overlay */
+  .scl-scrim {
+    position:fixed; inset:0; z-index:40; display:grid; align-items:end; justify-items:center;
+    padding:16px; background:var(--scrim-strong);
+  }
+  .scl-scrim[hidden] { display:none; }
+  .scl-sheet {
+    --c:var(--bevel-md); --edge:var(--saiyan-gold); --fill:var(--slate); --glow:var(--glow-gold);
+    width:100%; max-width:358px; padding:18px 16px 16px; display:grid; gap:14px;
+  }
+  .scl-sheet__title { margin:0; font-family:var(--font-pixel); font-size:12px; line-height:18px; color:var(--saiyan-gold); text-transform:uppercase; }
+  .scl-sheet__sub { margin:0; font-family:var(--font-body); font-size:13px; line-height:18px; color:var(--ink-muted); }
+
+  .scl-stepper { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:8px 10px; background:var(--slate-raised); border:1px solid var(--scouter-green-dim); }
+  .scl-step-btn {
+    appearance:none; border:1px solid var(--scouter-green); background:var(--slate);
+    color:var(--scouter-green); width:44px; height:44px; cursor:pointer;
+    font-family:var(--font-telemetry); font-size:22px; font-weight:700;
+    clip-path:polygon(4px 0,100% 0,100% calc(100% - 4px),calc(100% - 4px) 100%,0 100%,0 4px);
+  }
+  .scl-step-btn:focus-visible { outline:2px solid var(--focus-ring); outline-offset:2px; }
+  .scl-step-btn:disabled { opacity:.4; cursor:not-allowed; }
+  .scl-step-val { text-align:center; display:grid; gap:2px; }
+  .scl-step-val b { font-family:var(--font-telemetry); font-size:28px; line-height:32px; color:var(--saiyan-gold); font-variant-numeric:tabular-nums; }
+  .scl-step-val span { font-family:var(--font-telemetry); font-size:12px; color:var(--ink-muted); font-variant-numeric:tabular-nums; }
+
+  .scl-sheet__actions { display:grid; gap:8px; }
+  .scl-sheet__row { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+</style></head>
+<body class="sc-crt">
+<div class="scl-wrap">
+  <section class="sc-chamfer scl-card" id="scl-root" aria-label="Set checklist with partial sets and limit break">
+    <div>
+      <div class="sc-xp" id="scl-xp" data-value="940" data-max="2500" style="--xp:0.376">
+        <div class="sc-xp__head">
+          <span class="sc-xp__label">Boss XP</span>
+          <span class="sc-xp__value"><span id="scl-xp-out">940</span><small>/2,500 XP</small></span>
+        </div>
+        <div class="sc-chamfer sc-xp__track" role="progressbar" aria-label="Boss XP" aria-valuemin="0" aria-valuemax="2500" aria-valuenow="940">
+          <span class="sc-xp__fill"></span>
+          <span class="sc-xp__gain" id="scl-xp-gain" aria-hidden="true"></span>
+        </div>
+      </div>
+      <div class="scl-lb-meta">
+        <span>LIMIT BREAK <b id="scl-lb-count">1/2</b></span>
+        <span>U7 · EDIT REPS OR LONG-PRESS</span>
+      </div>
+    </div>
+
+    <div id="scl-list"></div>
+
+    <div class="scl-note sc-num" id="scl-status" aria-live="polite">
+      <span>Last action: partial 7/10 logged</span>
+      <b>+7 XP</b>
+    </div>
+
+    <p class="scl-hint">Tap box 7 of Push-ups (primary, no partials) to open the Limit Break sheet. Pull-ups has a partial set (7/10), so its Limit Break option is hidden.</p>
+  </section>
+</div>
+
+<!-- RepStepper Sheet -->
+<div class="scl-scrim" id="rep-scrim" hidden>
+  <div class="sc-chamfer scl-sheet" role="dialog" aria-modal="true" aria-labelledby="rep-title">
+    <h2 class="scl-sheet__title" id="rep-title">EDIT REPS · PARTIAL SET</h2>
+    <p class="scl-sheet__sub" id="rep-sub">Choose reps completed (1 to target). Proportional XP: max(1, round(10 × logged / target)).</p>
+    <div class="scl-stepper">
+      <button class="scl-step-btn" type="button" id="rep-dec" aria-label="Decrease reps">−</button>
+      <div class="scl-step-val">
+        <b id="rep-val">7</b>
+        <span id="rep-xp-preview">+7 XP · of 10 reps</span>
+      </div>
+      <button class="scl-step-btn" type="button" id="rep-inc" aria-label="Increase reps">+</button>
+    </div>
+    <div class="scl-sheet__actions">
+      <button class="sc-chamfer sc-btn sc-btn--primary sc-btn--block" type="button" id="rep-save">LOG PARTIAL SET</button>
+      <button class="sc-chamfer sc-btn sc-btn--text sc-btn--block" type="button" id="rep-cancel">CANCEL</button>
+    </div>
+  </div>
+</div>
+
+<!-- Limit Break Sheet -->
+<div class="scl-scrim" id="lb-scrim" hidden>
+  <div class="sc-chamfer scl-sheet" role="dialog" aria-modal="true" aria-labelledby="lb-title">
+    <h2 class="scl-sheet__title" id="lb-title">FINAL SET · LIMIT BREAK</h2>
+    <p class="scl-sheet__sub" id="lb-sub">Primary movement with zero partials. Push +2 reps for 1.5× XP and advance your 2-for-2 boss gate.</p>
+    <div class="scl-sheet__actions">
+      <button class="sc-chamfer sc-btn sc-btn--primary sc-btn--block" type="button" id="lb-plus2">+2 REPS (LIMIT BREAK)</button>
+      <button class="sc-chamfer sc-btn sc-btn--ghost sc-btn--block" type="button" id="lb-std">STANDARD SET</button>
+      <button class="sc-chamfer sc-btn sc-btn--text sc-btn--block" type="button" id="lb-cancel">CANCEL</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  function calcPartialXP(logged, target) {
+    if (logged <= 0) return 0;
+    return Math.max(1, Math.round((10 * logged) / target));
+  }
+
+  var state = {
+    xp: 940,
+    maxXP: 2500,
+    lbCount: 1,
+    exercises: [
+      {
+        id: 'push',
+        name: 'Push-ups',
+        sets: 7,
+        target: 10,
+        primary: true,
+        boxes: [
+          { state: 'full', reps: 10, xp: 10 },
+          { state: 'full', reps: 10, xp: 10 },
+          { state: 'full', reps: 10, xp: 10 },
+          { state: 'full', reps: 10, xp: 10 },
+          { state: 'full', reps: 10, xp: 10 },
+          { state: 'full', reps: 10, xp: 10 },
+          { state: 'empty', reps: 0, xp: 0 }
+        ]
+      },
+      {
+        id: 'pull',
+        name: 'Pull-ups',
+        sets: 4,
+        target: 10,
+        primary: true,
+        boxes: [
+          { state: 'full', reps: 10, xp: 10 },
+          { state: 'partial', reps: 7, xp: calcPartialXP(7, 10) },
+          { state: 'empty', reps: 0, xp: 0 },
+          { state: 'empty', reps: 0, xp: 0 }
+        ]
+      },
+      {
+        id: 'situps',
+        name: 'Sit-ups',
+        sets: 3,
+        target: 15,
+        primary: false,
+        boxes: [
+          { state: 'partial', reps: 1, xp: calcPartialXP(1, 15) },
+          { state: 'empty', reps: 0, xp: 0 },
+          { state: 'empty', reps: 0, xp: 0 }
+        ]
+      }
+    ]
+  };
+
+  var listEl = document.getElementById('scl-list');
+  var xpEl = document.getElementById('scl-xp');
+  var xpOut = document.getElementById('scl-xp-out');
+  var xpGain = document.getElementById('scl-xp-gain');
+  var lbCountEl = document.getElementById('scl-lb-count');
+  var statusEl = document.getElementById('scl-status');
+
+  var repScrim = document.getElementById('rep-scrim');
+  var repTitle = document.getElementById('rep-title');
+  var repVal = document.getElementById('rep-val');
+  var repPreview = document.getElementById('rep-xp-preview');
+  var repDec = document.getElementById('rep-dec');
+  var repInc = document.getElementById('rep-inc');
+  var repSave = document.getElementById('rep-save');
+  var repCancel = document.getElementById('rep-cancel');
+
+  var lbScrim = document.getElementById('lb-scrim');
+  var lbPlus2 = document.getElementById('lb-plus2');
+  var lbStd = document.getElementById('lb-std');
+  var lbCancel = document.getElementById('lb-cancel');
+
+  var activeCtx = null; // { exIdx, boxIdx, opener, tempReps }
+
+  function hasPartial(ex) {
+    return ex.boxes.some(function (b) { return b.state === 'partial'; });
+  }
+
+  function updateXP(delta, label) {
+    state.xp = Math.max(0, Math.min(state.maxXP, state.xp + delta));
+    xpEl.setAttribute('data-value', String(state.xp));
+    xpEl.style.setProperty('--xp', String(state.xp / state.maxXP));
+    xpOut.textContent = state.xp.toLocaleString('en-US');
+    var track = xpEl.querySelector('[role=progressbar]');
+    if (track) track.setAttribute('aria-valuenow', String(state.xp));
+    if (delta > 0 && xpGain) {
+      xpGain.textContent = '+' + delta + ' XP';
+      xpGain.classList.remove('is-on');
+      void xpGain.offsetWidth;
+      xpGain.classList.add('is-on');
+    }
+    lbCountEl.textContent = state.lbCount + '/2';
+    if (label) {
+      statusEl.innerHTML = '<span>' + label + '</span><b>' + (delta >= 0 ? '+' : '') + delta + ' XP</b>';
+    }
+  }
+
+  function openRepStepper(exIdx, boxIdx, opener) {
+    var ex = state.exercises[exIdx];
+    var box = ex.boxes[boxIdx];
+    activeCtx = {
+      exIdx: exIdx,
+      boxIdx: boxIdx,
+      opener: opener,
+      tempReps: box.state === 'partial' ? box.reps : Math.max(1, Math.min(ex.target, ex.target - 3))
+    };
+    repTitle.textContent = ex.name.toUpperCase() + ' · SET ' + (boxIdx + 1);
+    renderStepper();
+    repScrim.hidden = false;
+    repInc.focus();
+  }
+
+  function renderStepper() {
+    if (!activeCtx) return;
+    var ex = state.exercises[activeCtx.exIdx];
+    var xp = calcPartialXP(activeCtx.tempReps, ex.target);
+    repVal.textContent = String(activeCtx.tempReps);
+    repPreview.textContent = '+' + xp + ' XP · of ' + ex.target + ' reps';
+    repDec.disabled = activeCtx.tempReps <= 1;
+    repInc.disabled = activeCtx.tempReps >= ex.target;
+  }
+
+  function closeRepStepper() {
+    repScrim.hidden = true;
+    if (activeCtx && activeCtx.opener) activeCtx.opener.focus();
+    activeCtx = null;
+  }
+
+  function openLimitBreak(exIdx, boxIdx, opener) {
+    activeCtx = { exIdx: exIdx, boxIdx: boxIdx, opener: opener };
+    lbScrim.hidden = false;
+    lbPlus2.focus();
+  }
+
+  function closeLimitBreak() {
+    lbScrim.hidden = true;
+    if (activeCtx && activeCtx.opener) activeCtx.opener.focus();
+    activeCtx = null;
+  }
+
+  function renderList() {
+    listEl.innerHTML = '';
+    state.exercises.forEach(function (ex, exIdx) {
+      var done = ex.boxes.filter(function (b) { return b.state !== 'empty'; }).length;
+      var partialFlag = hasPartial(ex);
+      var exEl = document.createElement('div');
+      exEl.className = 'scl-ex';
+
+      var head = document.createElement('div');
+      head.className = 'scl-ex__head';
+      var titleWrap = document.createElement('div');
+      titleWrap.className = 'scl-ex__title';
+
+      var h3 = document.createElement('h3');
+      h3.className = 'scl-ex__name';
+      h3.textContent = ex.name;
+      if (ex.primary) {
+        var tag = document.createElement('span');
+        tag.className = partialFlag ? 'scl-tag scl-tag--muted' : 'scl-tag';
+        tag.textContent = partialFlag ? 'NO LB' : 'PRIMARY';
+        h3.appendChild(tag);
+      }
+
+      var dose = document.createElement('span');
+      dose.className = 'scl-ex__dose';
+      dose.innerHTML = '<b>' + done + '</b>/' + ex.sets + ' sets × ' + ex.target;
+
+      titleWrap.appendChild(h3);
+      titleWrap.appendChild(dose);
+
+      var editBtn = document.createElement('button');
+      editBtn.type = 'button';
+      editBtn.className = 'scl-edit-btn';
+      editBtn.textContent = 'EDIT REPS';
+      editBtn.setAttribute('aria-label', 'Edit reps for ' + ex.name);
+      editBtn.addEventListener('click', function () {
+        var targetIdx = ex.boxes.findIndex(function (b) { return b.state === 'empty'; });
+        if (targetIdx < 0) targetIdx = ex.boxes.length - 1;
+        openRepStepper(exIdx, targetIdx, editBtn);
+      });
+
+      head.appendChild(titleWrap);
+      head.appendChild(editBtn);
+
+      var checks = document.createElement('div');
+      checks.className = 'scl-checks';
+
+      ex.boxes.forEach(function (box, boxIdx) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'sc-chamfer sc-check';
+        if (box.state === 'partial') {
+          btn.classList.add('is-partial');
+          btn.setAttribute('aria-pressed', 'mixed');
+          btn.setAttribute('aria-label', ex.name + ' set ' + (boxIdx + 1) + ' of ' + ex.sets + ', partial ' + box.reps + ' of ' + ex.target + ' reps (+' + box.xp + ' XP)');
+          btn.innerHTML = '<span class="sc-check__num">' + box.reps + '</span>';
+        } else if (box.state === 'full' || box.state === 'lb') {
+          btn.setAttribute('aria-pressed', 'true');
+          if (box.state === 'lb') btn.classList.add('is-lb');
+          btn.setAttribute('aria-label', ex.name + ' set ' + (boxIdx + 1) + ' of ' + ex.sets + (box.state === 'lb' ? ', limit break +2 reps' : ', done'));
+          btn.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8l3 3 7-7"/></svg>';
+        } else {
+          btn.setAttribute('aria-pressed', 'false');
+          btn.setAttribute('aria-label', ex.name + ' set ' + (boxIdx + 1) + ' of ' + ex.sets + ', empty');
+          btn.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8l3 3 7-7"/></svg>';
+        }
+
+        // Long press opens RepStepper
+        var lpTimer = null;
+        var lpFired = false;
+        btn.addEventListener('pointerdown', function () {
+          lpFired = false;
+          lpTimer = setTimeout(function () {
+            lpFired = true;
+            openRepStepper(exIdx, boxIdx, btn);
+          }, 450);
+        });
+        ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (ev) {
+          btn.addEventListener(ev, function () { if (lpTimer) { clearTimeout(lpTimer); lpTimer = null; } });
+        });
+
+        btn.addEventListener('click', function () {
+          if (lpFired) { lpFired = false; return; }
+          var isFinal = boxIdx === ex.boxes.length - 1;
+          if (box.state === 'empty') {
+            if (isFinal && ex.primary && !hasPartial(ex)) {
+              openLimitBreak(exIdx, boxIdx, btn);
+              return;
+            }
+            box.state = 'full';
+            box.reps = ex.target;
+            box.xp = 10;
+            updateXP(10, ex.name + ' set ' + (boxIdx + 1) + ' complete');
+            if (window.Scouter && window.Scouter.blip) window.Scouter.blip(988, 70);
+          } else {
+            var oldXP = box.xp;
+            box.state = 'empty';
+            box.reps = 0;
+            box.xp = 0;
+            updateXP(-oldXP, ex.name + ' set ' + (boxIdx + 1) + ' cleared');
+            if (window.Scouter && window.Scouter.blip) window.Scouter.blip(440, 50);
+          }
+          renderList();
+        });
+
+        checks.appendChild(btn);
+      });
+
+      exEl.appendChild(head);
+      exEl.appendChild(checks);
+      listEl.appendChild(exEl);
+    });
+  }
+
+  repDec.addEventListener('click', function () {
+    if (!activeCtx) return;
+    activeCtx.tempReps = Math.max(1, activeCtx.tempReps - 1);
+    renderStepper();
+  });
+  repInc.addEventListener('click', function () {
+    if (!activeCtx) return;
+    var ex = state.exercises[activeCtx.exIdx];
+    activeCtx.tempReps = Math.min(ex.target, activeCtx.tempReps + 1);
+    renderStepper();
+  });
+  repSave.addEventListener('click', function () {
+    if (!activeCtx) return;
+    var ex = state.exercises[activeCtx.exIdx];
+    var box = ex.boxes[activeCtx.boxIdx];
+    var oldXP = box.xp;
+    var logged = activeCtx.tempReps;
+    var isFull = logged >= ex.target;
+    var newXP = isFull ? 10 : calcPartialXP(logged, ex.target);
+    box.state = isFull ? 'full' : 'partial';
+    box.reps = logged;
+    box.xp = newXP;
+    updateXP(newXP - oldXP, ex.name + ' partial ' + logged + '/' + ex.target + ' logged');
+    if (window.Scouter && window.Scouter.blip) window.Scouter.blip(784, 70);
+    closeRepStepper();
+    renderList();
+  });
+  repCancel.addEventListener('click', closeRepStepper);
+
+  lbPlus2.addEventListener('click', function () {
+    if (!activeCtx) return;
+    var ex = state.exercises[activeCtx.exIdx];
+    var box = ex.boxes[activeCtx.boxIdx];
+    var exBonus = Math.round(0.5 * ex.sets * 10);
+    var gain = 10 + exBonus;
+    box.state = 'lb';
+    box.reps = ex.target + 2;
+    box.xp = gain;
+    state.lbCount = Math.min(2, state.lbCount + 1);
+    updateXP(gain, ex.name + ' LIMIT BREAK (+2 reps, 1.5× ex)');
+    if (window.Scouter && window.Scouter.blip) window.Scouter.blip([988, 1319], 140);
+    closeLimitBreak();
+    renderList();
+  });
+  lbStd.addEventListener('click', function () {
+    if (!activeCtx) return;
+    var ex = state.exercises[activeCtx.exIdx];
+    var box = ex.boxes[activeCtx.boxIdx];
+    box.state = 'full';
+    box.reps = ex.target;
+    box.xp = 10;
+    updateXP(10, ex.name + ' standard final set');
+    if (window.Scouter && window.Scouter.blip) window.Scouter.blip(988, 70);
+    closeLimitBreak();
+    renderList();
+  });
+  lbCancel.addEventListener('click', closeLimitBreak);
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      if (!repScrim.hidden) closeRepStepper();
+      if (!lbScrim.hidden) closeLimitBreak();
+    }
+  });
+
+  window.ScouterChecklistTest = { calcPartialXP: calcPartialXP };
+  renderList();
+})();
+</script>
+</body></html>

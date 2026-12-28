@@ -1,0 +1,63 @@
+<!-- @dsCard group="Brand" height=700 width=960 subtitle="Identity overview: mark, construction, app, promise, colour, type, objects, imagery, system" -->
+<!doctype html>
+<html><head><meta charset="utf-8"><title>BrandBoard</title>
+<style>
+  body{padding:16px;background:var(--obsidian)}
+  .board{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,212px);gap:12px;width:928px}
+  .p{position:relative;overflow:hidden;background:var(--slate);padding:20px;display:flex;flex-direction:column}
+  .cap{position:absolute;left:20px;bottom:14px;font-family:var(--font-telemetry);font-size:12px;line-height:16px;color:var(--ink-muted)}
+  .center{align-items:center;justify-content:center}
+  .wm{font-family:var(--font-pixel);font-size:20px;line-height:28px;color:var(--scouter-green);text-shadow:var(--text-glow-green);margin-top:16px}
+  .cons{position:relative;width:160px;height:160px;margin:auto}
+  .cons .sc-mark{--mark:160px;opacity:.28;display:block}
+  .cons svg.g2{position:absolute;inset:0;overflow:visible}
+  .cons .gl{stroke:var(--saiyan-gold);stroke-width:1;fill:none;stroke-dasharray:3 3}
+  .cons text{font-family:var(--font-telemetry);font-size:10px;fill:var(--saiyan-gold)}
+  .icon{width:72px;height:72px;display:block;image-rendering:pixelated}
+  .icon-row{display:flex;align-items:flex-end;gap:12px;justify-content:center}
+  .icon-slot{display:flex;flex-direction:column;align-items:center;gap:4px;font-family:var(--font-telemetry);font-size:10px;line-height:12px;color:var(--ink-muted)}
+  .lockup-img{height:24px;width:auto;display:block}
+  .tag{font-family:var(--font-pixel);font-size:20px;line-height:32px;color:var(--ink);margin:auto 0}
+  .sw{display:grid;grid-template-columns:2fr 1.2fr 1fr .6fr;gap:6px;height:118px}
+  .sw div{display:flex;align-items:flex-end;padding:6px;font-family:var(--font-telemetry);font-size:11px;line-height:14px}
+  .t1{font-family:var(--font-pixel);font-size:36px;line-height:40px;color:var(--ink)}
+  .t2{font-family:var(--font-telemetry);font-size:40px;line-height:44px;font-weight:700;color:var(--scouter-green);margin-top:8px}
+  .t3{font-family:var(--font-body);font-size:14px;line-height:20px;color:var(--ink-muted);margin-top:8px}
+  .card{width:220px;height:136px;margin:auto;padding:14px;display:flex;flex-direction:column;justify-content:space-between}
+  .img{padding:0}
+  .img .sc-backdrop img{--bd-opacity:1}
+  .img .spr{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:190px;image-rendering:pixelated;z-index:1}
+</style></head>
+<body>
+<div class="board">
+  <div class="p center"><span class="sc-mark" style="--mark:72px" data-sc-mark></span><span class="wm">SCOUTER</span><span class="cap">Lock-on S · Mark + wordmark</span></div>
+  <div class="p"><div class="cons"><span class="sc-mark" data-sc-mark></span>
+    <svg class="g2" viewBox="0 0 160 160" aria-hidden="true"><path class="gl" d="M0 16L16 0M144 160L160 144"/><path class="gl" d="M5 0v160M35 0v160M125 0v160M155 0v160M0 35h160M0 65h160M0 95h160M0 125h160" opacity=".45"/>
+    <text x="2" y="12">1-cell bevel</text><text x="72" y="60">3-cell stroke</text><text x="4" y="152">15×15 grid</text></svg></div>
+    <span class="cap">Construction · 15×15 pixel grid</span></div>
+  <div class="p center" style="gap:10px"><div class="icon-row">
+    <div class="icon-slot"><img class="icon" style="width:64px;height:64px" src="../../assets/Logos/scouter-app-icon-1024.png" alt="Scouter app icon 1024"><span>1024</span></div>
+    <div class="icon-slot"><img class="icon" style="width:44px;height:44px" src="../../assets/Logos/scouter-app-icon.svg" alt="Scouter app icon 180"><span>180</span></div>
+    <div class="icon-slot"><img class="icon" style="width:28px;height:28px" src="../../assets/Logos/scouter-app-icon.svg" alt="Scouter app icon 60"><span>60</span></div>
+    <div class="icon-slot"><img class="icon" style="width:20px;height:20px" src="../../assets/Logos/symbol/scouter-symbol-favicon.svg" alt="Scouter simplified icon 29"><span>29</span></div>
+  </div><img class="lockup-img" src="../../assets/Logos/scouter-horizontal-on-dark.svg" alt="Scouter horizontal lockup"><span class="cap">App icon (1024/180/60/29) · lockup</span></div>
+
+  <div class="p" style="background:var(--obsidian)"><p class="tag">Log the set.<br>Power up.</p><span class="cap">Promise</span></div>
+  <div class="p"><div class="sw">
+    <div style="background:var(--scouter-green);color:var(--on-accent)">00FF66</div>
+    <div style="background:var(--saiyan-gold);color:var(--on-accent)">F3C304</div>
+    <div style="background:var(--kaioken-crimson);color:var(--on-accent)">FF2A54</div>
+    <div style="background:var(--slate-raised);color:var(--ink-muted)">1C2431</div></div><span class="cap">Phosphor · gold · crimson · night</span></div>
+  <div class="p"><span class="t1">Aa</span><span class="t2">08/12</span><span class="t3">Ease off on the way up.</span><span class="cap">Pixel · telemetry · body</span></div>
+
+  <div class="p" style="background:var(--obsidian)"><div class="sc-chamfer sc-chamfer--gold sc-card card" style="--fill:var(--slate)">
+      <div class="sc-row" style="justify-content:space-between"><span class="sc-mark" style="--mark:24px" data-sc-mark></span><span class="sc-chamfer sc-badge">Day 42</span></div>
+      <div><div class="sc-tele__label">Power level</div><div class="sc-tele__value" style="font-size:20px;line-height:24px">LV 8 · SSJ 3</div></div></div><span class="cap">Member pass</span></div>
+  <div class="p img"><div class="sc-backdrop sc-backdrop--panel"><img src="/_blob/46899d47ff67bff8f4416ebd50612d92" alt="" style="--bd-y:80%"></div><img class="spr" src="/_blob/164859f34e79ece0732647ea60c7ab87" alt="Hero sprite in the tournament arena"><span class="cap" style="z-index:2;background:var(--scrim-strong);padding:2px 6px;left:14px">Imagery · sprite in arena</span></div>
+  <div class="p" style="gap:12px;justify-content:center">
+    <div class="sc-row" style="gap:8px"><span class="sc-chamfer sc-badge">Synced</span><span class="sc-chamfer sc-badge sc-badge--crimson">Zone 5</span><span class="sc-chamfer sc-badge sc-badge--gold">Unlocked</span></div>
+    <div class="sc-pips"><i class="sc-pip sc-pip--done"></i><i class="sc-pip sc-pip--done"></i><i class="sc-pip sc-pip--fail"></i><i class="sc-pip sc-pip--now"></i><i class="sc-pip"></i><i class="sc-pip"></i></div>
+    <button class="sc-chamfer sc-btn sc-btn--primary">Engage</button>
+    <span class="cap">System</span></div>
+</div>
+</body></html>

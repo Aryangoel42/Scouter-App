@@ -1,0 +1,41 @@
+<!-- @dsCard group="Screens" height=844 width=390 subtitle="390 × 844 · Journey 4 — a missed day: red pulse, XP drained, two ways back" -->
+<!doctype html>
+<html><head><meta charset="utf-8"><title>HomeFatigueScreen</title>
+<style>
+  body{padding:0;display:flex;justify-content:center;background:var(--obsidian)}
+  .phone{width:390px;height:844px;position:relative;overflow:hidden;display:flex;flex-direction:column}
+  .phone::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:5;background-image:repeating-linear-gradient(to bottom,var(--scanline) 0 var(--scanline-weight),transparent var(--scanline-weight) var(--scanline-pitch))}
+  .main{position:relative;z-index:1;flex:1;min-height:0;display:flex;flex-direction:column;gap:12px;padding:4px 16px 16px}
+  .appbar{display:flex;justify-content:space-between;align-items:center;height:40px;flex:none}
+  .scroll{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:12px;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none}
+  .scroll::-webkit-scrollbar{display:none}
+  .loc{display:flex;padding:0 2px;justify-content:space-between;align-items:baseline;flex:none}
+  .loc h1{margin:0;color:var(--ink)}
+  .loc span{font-family:var(--font-telemetry);font-size:12px;line-height:16px;color:var(--ink-muted)}
+  .sc-stage{--stage-h:176px;flex:none}
+  .today{display:grid;gap:16px;padding:16px}
+</style></head>
+<body>
+<div class="phone" data-sc-shake>
+  <div class="sc-backdrop sc-backdrop--alert"><img src="/_blob/4cb21b159050eba9b242f8dd57b31d39" alt="" style="--bd-y:30%"></div>
+  <div class="sc-status sc-layer"><span>07:05</span><span class="sc-status__right"><span class="sc-status__bars" role="img" aria-label="Signal 3 of 3"><i></i><i></i><i></i></span><span class="sc-status__batt">BAT 82%</span></span></div>
+  <main class="main" data-sc-day>
+    <header class="appbar"><a class="sc-lockup" href="#home" aria-label="Scouter home" style="text-decoration:none"><span class="sc-mark" style="--mark:24px" data-sc-mark></span><span class="pixel-title">SCOUTER</span></a><span class="sc-chamfer sc-badge">Day 43</span></header>
+    <div class="scroll sc-enter">
+      <div class="loc"><h1 class="pixel-label">TIME CHAMBER</h1><span>Tuesday</span></div>
+      <div class="sc-stage sc-stage--fatigue"><span class="sc-chamfer sc-badge sc-badge--outline-crimson sc-stage__level">Fatigued</span><img class="sc-stage__sprite" src="/_blob/1d3b7011eb465a6ef3dfaf77ef59dce4" alt="Your form: Super Saiyan 3, level 8, fatigued"></div>
+      
+      <div class="sc-chamfer sc-banner sc-banner--crimson" role="alert"><span class="sc-banner__icon sc-icon" data-sc-icon="alert"></span><p class="sc-banner__title">Battle fatigue</p><p class="sc-banner__body">You missed Monday. 5% of boss XP drained (−121). XP is paused.</p></div>
+      <div class="sc-xp sc-xp--drained sc-plate" data-sc-xp data-value="2299" data-max="2420" style="--xp:0.9500"><div class="sc-xp__head"><span class="sc-xp__label">Boss XP</span><span class="sc-xp__value"><span data-xp-out>2,299</span><small>/2,420 XP</small></span></div>
+<div class="sc-chamfer sc-xp__track" role="progressbar" aria-label="Boss XP" aria-valuemin="0" aria-valuemax="2420" aria-valuenow="2299"><span class="sc-xp__fill"></span><span class="sc-xp__gain" aria-hidden="true"></span></div></div>
+      <section class="sc-chamfer sc-chamfer--crimson sc-card" aria-label="Clear fatigue" style="display:grid;gap:12px">
+        <div class="sc-card__head" style="margin:0"><span class="sc-card__eyebrow">Clear fatigue · do one</span></div>
+        <button class="sc-chamfer sc-btn sc-btn--primary sc-btn--block">Log cardio · 20 min</button>
+        <button class="sc-chamfer sc-btn sc-btn--ghost sc-btn--block">Make up Monday</button>
+        <p class="sc-banner__body" style="color:var(--ink-muted)">Either one lifts fatigue and restarts XP. The drained 121 XP is not returned.</p>
+      </section>
+    </div>
+  </main>
+  <nav class="sc-nav sc-layer" style="--tabs:3" aria-label="Primary"><a href="#home" aria-current="page"><span class="sc-icon" data-sc-icon="home"></span>HOME</a><a href="#arena" data-state="locked" aria-label="Arena, locked"><span class="sc-icon" data-sc-icon="lock"></span>ARENA</a><a href="#scouter"><span class="sc-icon" data-sc-icon="scouter"></span>SCOUTER</a></nav>
+</div>
+</body></html>

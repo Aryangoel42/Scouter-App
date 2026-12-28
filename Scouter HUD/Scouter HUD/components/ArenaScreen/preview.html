@@ -1,0 +1,434 @@
+<!-- @dsCard group="Screens" height=904 width=440 subtitle="390 × 844 · Stage 0.9 Arena — 2×2 Quick Strike grid, 600ms lockout, 5s undo pill, 7 states." -->
+<!doctype html>
+<html><head><meta charset="utf-8"><title>ArenaScreen</title>
+<style>
+  body{padding:10px;display:flex;flex-direction:column;align-items:center;gap:10px;background:var(--obsidian)}
+  .state-bar{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;max-width:420px}
+  .state-bar button{appearance:none;border:1px solid var(--scouter-green-dim);background:var(--slate);color:var(--ink-muted);padding:4px 7px;min-height:28px;
+    font-family:var(--font-telemetry);font-size:10px;line-height:12px;text-transform:uppercase;cursor:pointer}
+  .state-bar button[aria-pressed="true"]{background:var(--saiyan-gold);border-color:var(--saiyan-gold);color:var(--on-accent);font-weight:700}
+  .state-bar button:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+  .phone{width:390px;height:844px;position:relative;overflow:hidden;display:flex;flex-direction:column}
+  .phone::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:5;background-image:repeating-linear-gradient(to bottom,var(--scanline) 0 var(--scanline-weight),transparent var(--scanline-weight) var(--scanline-pitch))}
+  .main{position:relative;z-index:1;flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;padding:4px 16px 12px}
+  .bar{display:flex;align-items:center;gap:6px;height:44px;flex:none}
+  .bar h1{margin:0;flex:1;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .icon-btn{appearance:none;border:0;background:none;color:var(--scouter-green);width:44px;height:44px;display:grid;place-items:center;cursor:pointer;touch-action:manipulation;flex:none}
+  .icon-btn--back{margin-left:-12px}
+  .icon-btn[aria-pressed="true"]{color:var(--ink-muted)}
+  .icon-btn:focus-visible{outline:2px solid var(--focus-ring);outline-offset:-2px}
+  .boss-head-right{display:flex;align-items:center;gap:8px}
+  .field{position:relative;flex:1;min-height:0}
+  .boss-spr{position:absolute;right:-10px;bottom:0;height:260px;width:auto;image-rendering:pixelated}
+  .boss-spr--locked{filter:grayscale(1) brightness(.28) contrast(1.6) drop-shadow(0 0 1px var(--kaioken-crimson)) drop-shadow(0 0 10px rgba(255,42,84,.55))}
+  .hero-spr{position:absolute;left:-6px;bottom:0;height:136px;width:auto;image-rendering:pixelated;transform:scaleX(-1)}
+  .lock-card{padding:12px;display:grid;gap:8px;--edge:var(--kaioken-crimson);--fill:var(--slate-glass)}
+  .lock-card[hidden]{display:none}
+  .lock-card__row{display:flex;justify-content:space-between;align-items:center;font-family:var(--font-telemetry);font-size:12px;line-height:16px;color:var(--ink-muted)}
+  .lock-card__row b{color:var(--ink);font-weight:500}
+  .log{min-height:18px;margin:0;font-family:var(--font-body);font-size:12px;line-height:18px;color:var(--ink)}
+  .undo-pill{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;--c:var(--bevel-sm);--edge:var(--scouter-green);--fill:var(--slate)}
+  .undo-pill[hidden]{display:none}
+  .undo-pill__txt{font-family:var(--font-telemetry);font-size:11px;line-height:14px;color:var(--ink);font-variant-numeric:tabular-nums}
+  .undo-pill__btn{appearance:none;border:0;background:var(--saiyan-gold);color:var(--on-accent);min-height:44px;min-width:44px;padding:0 12px;cursor:pointer;
+    font-family:var(--font-pixel);font-size:10px;line-height:14px;text-transform:uppercase}
+  .undo-pill__btn:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+  .action-wrap{position:relative;display:grid;gap:8px}
+  .strike-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;transition:opacity 120ms var(--ease-out)}
+  .strike-grid.is-locked-out{opacity:.4;pointer-events:none}
+  .qstrike{--c:var(--bevel-sm);--edge:var(--btn-primary-fill);--fill:var(--slate-glass);--glow:0 0 0 transparent;
+    appearance:none;border:0;background:none;padding:8px 10px;min-height:68px;cursor:pointer;touch-action:manipulation;
+    display:grid;align-content:center;justify-items:center;gap:3px;color:var(--ink);text-align:center}
+  .qstrike:hover:not(:disabled){--fill:var(--slate-raised)}
+  .qstrike:active:not(:disabled){transform:translateY(2px) scale(.98)}
+  .qstrike:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+  .qstrike:disabled{--edge:var(--scouter-green-dim);--fill:var(--slate-raised);color:var(--ink-muted);cursor:not-allowed}
+  .qstrike__top{font-family:var(--font-pixel);font-size:10px;line-height:14px;color:var(--saiyan-gold)}
+  .qstrike:disabled .qstrike__top{color:var(--ink-muted)}
+  .qstrike__dmg{font-family:var(--font-telemetry);font-size:12px;line-height:16px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+  .qstrike__sub{font-family:var(--font-telemetry);font-size:10px;line-height:12px;color:var(--ink-muted)}
+  .engage-btn{min-height:56px}
+  .engage-btn[hidden]{display:none}
+  .overlay{position:absolute;inset:0;z-index:6;display:grid;place-items:center;padding:16px;background:var(--scrim-strong)}
+  .overlay[hidden]{display:none}
+  .overlay__panel{width:100%;padding:20px 16px 16px;display:grid;gap:12px;text-align:center;--c:var(--bevel-md);--edge:var(--saiyan-gold);--fill:var(--slate);--glow:var(--glow-gold)}
+  .overlay__panel--crimson{--edge:var(--kaioken-crimson);--glow:var(--glow-crimson)}
+  .overlay__title{margin:0;font-family:var(--font-pixel);font-size:14px;line-height:20px;color:var(--ink)}
+  .overlay__panel--crimson .overlay__title{color:var(--kaioken-crimson)}
+  .overlay__body{margin:0;font-family:var(--font-body);font-size:13px;line-height:19px;color:var(--ink-muted)}
+  .overlay__actions{display:grid;gap:8px}
+  .victory{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;gap:12px;padding:60px 16px 16px;background:var(--scrim-strong)}
+  .victory[hidden]{display:none}
+  .victory h2{margin:0;color:var(--saiyan-gold);text-shadow:var(--text-glow-gold)}
+  .victory .sc-stage{--stage-h:280px}
+  .victory p{margin:0;font-family:var(--font-body);font-size:14px;line-height:20px;color:var(--ink)}
+</style></head>
+<body>
+<div class="state-bar" role="group" aria-label="Arena preview states">
+  <button type="button" data-state-btn="locked" aria-pressed="false">locked</button>
+  <button type="button" data-state-btn="ready" aria-pressed="true">ready</button>
+  <button type="button" data-state-btn="engaged" aria-pressed="false">engaged</button>
+  <button type="button" data-state-btn="paused" aria-pressed="false">paused</button>
+  <button type="button" data-state-btn="retreat" aria-pressed="false">retreat</button>
+  <button type="button" data-state-btn="timedOut" aria-pressed="false">timedOut</button>
+  <button type="button" data-state-btn="won" aria-pressed="false">won</button>
+</div>
+
+<div class="phone" id="phone" data-sc-shake>
+  <div class="sc-backdrop sc-backdrop--alert"><img src="/_blob/a3e39577c445ac700155646b5f006b4f" alt="" style="--bd-y:40%"></div>
+  <div class="sc-status sc-layer"><span>19:12</span><span class="sc-status__right"><span class="sc-status__bars" role="img" aria-label="Signal 3 of 3"><i></i><i></i><i></i></span><span class="sc-status__batt">BAT 82%</span></span></div>
+
+  <main class="main" id="arenaMain">
+    <header class="bar">
+      <a class="icon-btn icon-btn--back" id="arenaBackBtn" href="#home" aria-label="Back to home"><span class="sc-icon" data-sc-icon="back"></span></a>
+      <h1 class="pixel-label">WEST CITY SKIES</h1>
+      <button class="icon-btn" type="button" id="arenaMuteBtn" aria-pressed="false" aria-label="Mute sound effects"><span class="sc-icon" data-sc-icon="speaker"></span></button>
+      <span class="sc-chamfer sc-badge sc-badge--outline-crimson">LV 8 boss</span>
+    </header>
+
+    <div class="sc-boss sc-plate" id="bossBar" data-sc-boss data-hp="6500" data-max="6500" data-regen="75">
+      <div class="sc-boss__head">
+        <div class="boss-head-right">
+          <h2 class="sc-boss__name">MAJIN BUU</h2>
+          <span class="sc-chamfer sc-badge sc-badge--gold">ZENKAI +10%</span>
+        </div>
+        <span class="sc-boss__hp"><span data-hp-out>6,500</span><small>/6,500 HP</small></span>
+      </div>
+      <div class="sc-chamfer sc-boss__track" role="meter" aria-label="Majin Buu health" aria-valuemin="0" aria-valuemax="6500" aria-valuenow="6500"><span class="sc-boss__lag"></span><span class="sc-boss__fill"></span></div>
+      <div class="sc-boss__meta"><span>Regen <b>+75 HP</b> / min</span><span>Next regen <b id="regenTimer" data-sc-timer>01:00</b></span></div>
+    </div>
+
+    <div class="field" id="fightStage" data-sc-target>
+      <img class="boss-spr" id="bossSprite" src="/_blob/6f172f04b28a13474031e91ffc81c5d6" alt="Majin Buu (Fat)">
+      <img class="hero-spr" id="heroSprite" src="/_blob/1d3b7011eb465a6ef3dfaf77ef59dce4" alt="You, Super Saiyan 3">
+    </div>
+
+    <!-- Locked state card (U5) -->
+    <section class="sc-chamfer sc-card lock-card" id="lockCard" hidden aria-label="Boss locked status">
+      <span class="sc-card__eyebrow">Boss locked · Complete daily prerequisites</span>
+      <div class="lock-card__row"><span>Next boss</span><b>Majin Buu (Fat) · 6,500 HP</b></div>
+      <div class="lock-card__row"><span>XP remaining</span><b>1,250 / 2,500 XP</b></div>
+      <div class="lock-card__row"><span>Limit Break sets</span><b>1 / 2 complete</b></div>
+    </section>
+
+    <p class="log" id="fightLog" aria-live="polite">Tap Engage, then log each Tier 2 strike bundle.</p>
+
+    <div class="sc-chamfer undo-pill" id="undoPill" hidden role="status" aria-live="polite">
+      <span class="undo-pill__txt" id="undoTxt">SET LOGGED (-250 HP)</span>
+      <button class="undo-pill__btn" type="button" id="undoBtn">UNDO</button>
+    </div>
+
+    <div class="action-wrap" id="actionWrap">
+      <button class="sc-chamfer sc-strike sc-strike--engage engage-btn" type="button" id="engageBtn">
+        <span class="sc-strike__main">ENGAGE</span>
+        <span class="sc-strike__sub">Starts the 60s regen clock</span>
+      </button>
+
+      <!-- 2x2 Quick Strike grid (Tier 2 from content/levels.json) -->
+      <div class="strike-grid" id="strikeGrid" role="group" aria-label="Quick strike bundles">
+        <button class="sc-chamfer qstrike" type="button" data-move="push" data-dmg="250" disabled>
+          <span class="qstrike__top">PUSH +10</span>
+          <span class="qstrike__dmg">-250 HP</span>
+          <span class="qstrike__sub">Push-ups</span>
+        </button>
+        <button class="sc-chamfer qstrike" type="button" data-move="dip" data-dmg="250" disabled>
+          <span class="qstrike__top">DIP +10</span>
+          <span class="qstrike__dmg">-250 HP</span>
+          <span class="qstrike__sub">Dips / sphinx</span>
+        </button>
+        <button class="sc-chamfer qstrike" type="button" data-move="pull" data-dmg="125" disabled>
+          <span class="qstrike__top">PULL +5</span>
+          <span class="qstrike__dmg">-125 HP</span>
+          <span class="qstrike__sub">Pull-ups</span>
+        </button>
+        <button class="sc-chamfer qstrike" type="button" data-move="rope" data-dmg="50" disabled>
+          <span class="qstrike__top">ROPE +25</span>
+          <span class="qstrike__dmg">-50 HP</span>
+          <span class="qstrike__sub">Double unders</span>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Paused overlay -->
+  <div class="overlay" id="ovPaused" role="dialog" aria-modal="true" aria-labelledby="pauseTitle" hidden>
+    <div class="sc-chamfer overlay__panel">
+      <h2 class="overlay__title" id="pauseTitle">COMBAT PAUSED — CLOCK FROZEN</h2>
+      <p class="overlay__body">Boss regen timer is paused. Return to the fight or retreat to reset.</p>
+      <div class="overlay__actions">
+        <button class="sc-chamfer sc-btn sc-btn--primary sc-btn--block" type="button" id="resumeBtn">RESUME FIGHT</button>
+        <button class="sc-chamfer sc-btn sc-btn--text sc-btn--block" type="button" id="pauseRetreatBtn">RETREAT</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Retreat confirmation overlay -->
+  <div class="overlay" id="ovRetreat" role="alertdialog" aria-modal="true" aria-labelledby="retreatTitle" hidden>
+    <div class="sc-chamfer overlay__panel overlay__panel--crimson">
+      <h2 class="overlay__title" id="retreatTitle">RETREAT FROM ARENA?</h2>
+      <p class="overlay__body">BOSS HP WILL RESET. YOU GAIN +5% ZENKAI DMG.</p>
+      <div class="overlay__actions">
+        <button class="sc-chamfer sc-btn sc-btn--primary sc-btn--block" type="button" id="stayBtn">STAY &amp; FIGHT</button>
+        <button class="sc-chamfer sc-btn sc-btn--danger sc-btn--block" type="button" id="leaveBtn">LEAVE ARENA</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Timed out overlay -->
+  <div class="overlay" id="ovTimedOut" role="dialog" aria-modal="true" aria-labelledby="timeoutTitle" hidden>
+    <div class="sc-chamfer overlay__panel overlay__panel--crimson">
+      <h2 class="overlay__title" id="timeoutTitle">BOSS ESCAPED — +5% ZENKAI BUFF APPLIED</h2>
+      <p class="overlay__body">No strike logged for 3 minutes (or closed over 10 minutes mid-fight). Boss HP has reset and boss XP dropped to 80%.</p>
+      <div class="overlay__actions">
+        <button class="sc-chamfer sc-btn sc-btn--primary sc-btn--block" type="button" id="retryBtn">Try again</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Victory layer -->
+  <section class="victory sc-enter" id="victoryLayer" hidden aria-live="assertive" aria-label="Victory">
+    <h2 class="pixel-display">LIMIT BREAK</h2>
+    <div class="sc-stage"><span class="sc-chamfer sc-badge sc-badge--gold sc-stage__level">LV 9 · SSJ 4</span><img class="sc-stage__sprite" src="/_blob/11bf2104f36c19d1f5ad773a235072c6" alt="Your new form: Super Saiyan 4, level 9"></div>
+    <p>Majin Buu defeated. Your form evolves to Super Saiyan 4.</p>
+    <section class="sc-chamfer sc-card" aria-label="New matrix" style="display:grid;gap:8px">
+      <span class="sc-card__eyebrow">New matrix · Tier 3 · Next boss: Baby Vegeta</span>
+      <div class="sc-tele-grid" style="grid-template-columns:1fr 1fr"><div class="sc-tele"><span class="sc-tele__label">Unlocked</span><span class="sc-tele__value" style="font-size:14px">Archer push-ups</span></div><div class="sc-tele"><span class="sc-tele__label">Unlocked</span><span class="sc-tele__value" style="font-size:14px">Pistol squats</span></div></div>
+    </section>
+    <a class="sc-chamfer sc-btn sc-btn--primary sc-btn--block" href="#home" style="margin-top:auto;text-decoration:none">Return to chamber</a>
+  </section>
+
+  <nav class="sc-nav sc-layer" id="arenaNav" style="--tabs:3" aria-label="Primary">
+    <a href="#home"><span class="sc-icon" data-sc-icon="home"></span>HOME</a>
+    <a href="#arena" aria-current="page"><span class="sc-icon" data-sc-icon="arena"></span>ARENA</a>
+    <a href="#scouter"><span class="sc-icon" data-sc-icon="scouter"></span>SCOUTER</a>
+  </nav>
+</div>
+
+<script>
+(function () {
+  var phone = document.getElementById('phone');
+  var bossBar = document.getElementById('bossBar');
+  var bossSprite = document.getElementById('bossSprite');
+  var heroSprite = document.getElementById('heroSprite');
+  var lockCard = document.getElementById('lockCard');
+  var regenTimer = document.getElementById('regenTimer');
+  var fightStage = document.getElementById('fightStage');
+  var fightLog = document.getElementById('fightLog');
+  var engageBtn = document.getElementById('engageBtn');
+  var strikeGrid = document.getElementById('strikeGrid');
+  var strikes = Array.prototype.slice.call(strikeGrid.querySelectorAll('.qstrike'));
+  var actionWrap = document.getElementById('actionWrap');
+  var undoPill = document.getElementById('undoPill');
+  var undoTxt = document.getElementById('undoTxt');
+  var undoBtn = document.getElementById('undoBtn');
+  var muteBtn = document.getElementById('arenaMuteBtn');
+  var backBtn = document.getElementById('arenaBackBtn');
+  var arenaNav = document.getElementById('arenaNav');
+  var ovPaused = document.getElementById('ovPaused');
+  var ovRetreat = document.getElementById('ovRetreat');
+  var ovTimedOut = document.getElementById('ovTimedOut');
+  var victoryLayer = document.getElementById('victoryLayer');
+  var stateBtns = Array.prototype.slice.call(document.querySelectorAll('[data-state-btn]'));
+
+  var MAX_HP = 6500, REGEN = 75, state = 'ready', lockedOut = false, muted = false;
+  var regenIv = null, secsLeft = 60, lockoutTo = null, undoTo = null, lastUndo = null;
+
+  function fmt(n) { return Math.round(n).toLocaleString('en-US'); }
+  function getHP() { return +bossBar.getAttribute('data-hp'); }
+  function setHP(v) {
+    if (window.Scouter && window.Scouter.setHP) return window.Scouter.setHP(bossBar, v);
+    v = Math.max(0, Math.min(MAX_HP, v));
+    bossBar.setAttribute('data-hp', v);
+    bossBar.style.setProperty('--hp', v / MAX_HP);
+    var out = bossBar.querySelector('[data-hp-out]');
+    if (out) out.textContent = fmt(v);
+    return v;
+  }
+  function blip(freq, ms) {
+    if (!muted && window.Scouter && window.Scouter.blip) window.Scouter.blip(freq, ms);
+  }
+  function replay(el, cls) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+  function clearUndo() {
+    clearTimeout(undoTo);
+    undoTo = null;
+    lastUndo = null;
+    undoPill.hidden = true;
+  }
+  function stopClock() { clearInterval(regenIv); regenIv = null; }
+  function startClock() {
+    stopClock();
+    regenTimer.textContent = '00:' + (secsLeft < 10 ? '0' : '') + secsLeft;
+    regenIv = setInterval(function () {
+      if (state !== 'engaged') return;
+      secsLeft--;
+      if (secsLeft <= 0) {
+        secsLeft = 60;
+        if (getHP() > 0) setHP(getHP() + REGEN);
+      }
+      regenTimer.textContent = '00:' + (secsLeft < 10 ? '0' : '') + secsLeft;
+    }, 1000);
+  }
+
+  function setState(next) {
+    state = next;
+    stateBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-state-btn') === next)); });
+    ovPaused.hidden = next !== 'paused';
+    ovRetreat.hidden = next !== 'retreat';
+    ovTimedOut.hidden = next !== 'timedOut';
+    victoryLayer.hidden = next !== 'won';
+    lockCard.hidden = next !== 'locked';
+    actionWrap.hidden = next === 'locked';
+    arenaNav.hidden = next === 'engaged' || next === 'paused' || next === 'retreat';
+    bossSprite.classList.toggle('boss-spr--locked', next === 'locked');
+    heroSprite.hidden = next === 'locked';
+    if (next !== 'engaged') { stopClock(); }
+    if (next === 'locked') {
+      clearUndo();
+      setHP(MAX_HP);
+      regenTimer.textContent = '01:00';
+      fightLog.textContent = 'Complete daily XP and Limit Break sets to unlock Majin Buu.';
+      strikes.forEach(function (b) { b.disabled = true; });
+    } else if (next === 'ready') {
+      clearUndo();
+      secsLeft = 60;
+      setHP(MAX_HP);
+      regenTimer.textContent = '01:00';
+      engageBtn.hidden = false;
+      strikes.forEach(function (b) { b.disabled = true; });
+      fightLog.textContent = 'Tap Engage, then log each Tier 2 strike bundle.';
+    } else if (next === 'engaged') {
+      engageBtn.hidden = true;
+      strikes.forEach(function (b) { b.disabled = false; });
+      startClock();
+      fightLog.textContent = 'Boss engaged. Tap any strike bundle after your set.';
+    } else if (next === 'paused') {
+      document.getElementById('resumeBtn').focus();
+    } else if (next === 'retreat') {
+      document.getElementById('stayBtn').focus();
+    } else if (next === 'timedOut') {
+      clearUndo();
+      setHP(MAX_HP);
+      document.getElementById('retryBtn').focus();
+    } else if (next === 'won') {
+      clearUndo();
+      setHP(0);
+    }
+  }
+
+  function applyStrike(btn) {
+    if (state !== 'engaged' || lockedOut) return;
+    var dmg = +btn.getAttribute('data-dmg');
+    var prevHP = getHP();
+    if (prevHP <= 0) return;
+
+    // 600ms shared lockout across all 4 buttons
+    lockedOut = true;
+    strikeGrid.classList.add('is-locked-out');
+    clearTimeout(lockoutTo);
+    lockoutTo = setTimeout(function () {
+      lockedOut = false;
+      strikeGrid.classList.remove('is-locked-out');
+    }, 600);
+
+    var nextHP = setHP(prevHP - dmg);
+    var d = document.createElement('span');
+    d.className = 'sc-dmg';
+    d.textContent = '-' + fmt(dmg);
+    d.style.left = (42 + Math.random() * 18) + '%';
+    d.style.top = (22 + Math.random() * 18) + '%';
+    fightStage.appendChild(d);
+    setTimeout(function () { d.remove(); }, 900);
+    replay(bossSprite, 'sc-hit');
+    replay(phone, 'is-shaking');
+    blip(196, 90);
+    fightLog.textContent = 'Hit for ' + fmt(dmg) + '. ' + fmt(nextHP) + ' HP left.';
+
+    if (nextHP <= 0) {
+      clearUndo(); // NEVER show undo pill at 0 HP / after a win
+      stopClock();
+      var f = document.createElement('div');
+      f.className = 'sc-flash';
+      phone.appendChild(f);
+      setTimeout(function () { f.remove(); }, 950);
+      blip(1568, 300);
+      setTimeout(function () { setState('won'); }, 450);
+      return;
+    }
+
+    // 5s undo pill
+    clearUndo();
+    lastUndo = { prevHP: prevHP, dmg: dmg };
+    undoTxt.textContent = 'SET LOGGED (-' + fmt(dmg) + ' HP)';
+    undoPill.hidden = false;
+    undoTo = setTimeout(clearUndo, 5000);
+  }
+
+  undoBtn.addEventListener('click', function () {
+    if (!lastUndo || getHP() <= 0) return;
+    var restored = setHP(lastUndo.prevHP);
+    var undoneDmg = lastUndo.dmg;
+    clearUndo();
+    blip([260, 196], 80);
+    fightLog.textContent = 'Undid -' + fmt(undoneDmg) + ' HP. Boss at ' + fmt(restored) + ' HP.';
+  });
+
+  engageBtn.addEventListener('click', function () {
+    blip(523, 120);
+    setState('engaged');
+    strikes[0].focus();
+  });
+
+  strikeGrid.addEventListener('click', function (e) {
+    var b = e.target.closest('.qstrike');
+    if (b && !b.disabled) applyStrike(b);
+  });
+
+  backBtn.addEventListener('click', function (e) {
+    if (state === 'engaged') { e.preventDefault(); setState('paused'); }
+  });
+
+  muteBtn.addEventListener('click', function () {
+    muted = !muted;
+    muteBtn.setAttribute('aria-pressed', String(muted));
+    muteBtn.setAttribute('aria-label', muted ? 'Unmute sound effects' : 'Mute sound effects');
+    var ic = muteBtn.querySelector('[data-sc-icon]');
+    if (ic && window.Scouter) {
+      ic.setAttribute('data-sc-icon', muted ? 'speaker-off' : 'speaker');
+      ic.innerHTML = window.Scouter.icon(muted ? 'speaker-off' : 'speaker');
+    }
+    if (window.Scouter) window.Scouter.mute(muted);
+    if (!muted) blip(880, 60);
+  });
+
+  // Overlay button wiring
+  document.getElementById('resumeBtn').addEventListener('click', function () { setState('engaged'); });
+  document.getElementById('pauseRetreatBtn').addEventListener('click', function () { setState('retreat'); });
+  document.getElementById('stayBtn').addEventListener('click', function () { setState('engaged'); });
+  document.getElementById('leaveBtn').addEventListener('click', function () { setState('ready'); });
+  document.getElementById('retryBtn').addEventListener('click', function () { setState('ready'); });
+
+  // Focus trap + Escape on overlays
+  function wireOverlay(ov, onEscape) {
+    ov.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { e.preventDefault(); onEscape(); return; }
+      if (e.key !== 'Tab') return;
+      var items = Array.prototype.slice.call(ov.querySelectorAll('button:not([disabled]), [href]'));
+      if (!items.length) return;
+      var first = items[0], last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+  }
+  wireOverlay(ovPaused, function () { setState('engaged'); });
+  wireOverlay(ovRetreat, function () { setState('paused'); });
+  wireOverlay(ovTimedOut, function () { setState('ready'); });
+
+  // State switcher bar
+  stateBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () { setState(btn.getAttribute('data-state-btn')); });
+  });
+
+  setState('ready');
+})();
+</script>
+</body></html>

@@ -1,0 +1,13 @@
+{
+  "name": "scouter-content-tools",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "validate": "node validate.mjs",
+    "strikes": "node strikes.mjs"
+  },
+  "devDependencies": {
+    "ajv": "^8.17.1"
+  }
+}

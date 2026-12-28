@@ -1,0 +1,1 @@
+Original 2048px opponent renders on the dark ground; names match the Villain sprites cutouts. `jiren-b` and `silver-warlord-b` are near-duplicates. Each has a Gemini sparkle watermark bottom-right — prefer the cutouts.

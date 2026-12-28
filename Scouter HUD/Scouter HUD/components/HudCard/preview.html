@@ -1,0 +1,23 @@
+<!-- @dsCard group="Surfaces" height=200 subtitle="Unlit by default · gold active (glows) · crimson alert (glows)" -->
+<!doctype html>
+<html><head><meta charset="utf-8"><title>HudCard</title>
+<style>.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}</style></head>
+<body class="sc-crt">
+<div class="grid">
+  <section class="sc-chamfer sc-card">
+    <div class="sc-card__head"><span class="sc-card__eyebrow">Target // 01</span><span class="sc-card__id">X128 Y064</span></div>
+    <h3 class="sc-card__title">SCAN READY</h3>
+    <p class="sc-card__body">Default. Structure and data on slate glass.</p>
+  </section>
+  <section class="sc-chamfer sc-chamfer--gold sc-card sc-card--active">
+    <div class="sc-card__head"><span class="sc-card__eyebrow">Active set</span><span class="sc-card__id">03/05</span></div>
+    <h3 class="sc-card__title">SQUAT</h3>
+    <p class="sc-card__body">Selected or in progress.</p>
+  </section>
+  <section class="sc-chamfer sc-chamfer--crimson sc-card sc-card--alert" role="alert">
+    <div class="sc-card__head"><span class="sc-card__eyebrow">Warning</span><span class="sc-card__id">HR 188</span></div>
+    <h3 class="sc-card__title">ZONE 5</h3>
+    <p class="sc-card__body">Ease off for 30 seconds.</p>
+  </section>
+</div>
+</body></html>

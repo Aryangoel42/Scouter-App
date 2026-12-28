@@ -1,0 +1,934 @@
+<!-- @dsCard group="Screens" height=920 width=430 subtitle="390 × 844 · All Home states (D4, D8, U1, U3, U6, U7), partial sets, limit break & day modes." -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>HomeScreen</title>
+<style>
+  body { padding:12px 0; display:flex; flex-direction:column; align-items:center; gap:10px; background:var(--obsidian); }
+
+  /* Preview-only variant switcher outside the 390×844 phone frame */
+  .variant-bar {
+    width:390px; display:flex; flex-wrap:wrap; gap:4px; justify-content:center;
+  }
+  .v-btn {
+    appearance:none; border:1px solid var(--scouter-green-dim); background:var(--slate-raised);
+    color:var(--ink-muted); padding:5px 7px; cursor:pointer; min-height:28px;
+    font-family:var(--font-telemetry); font-size:10px; line-height:12px; text-transform:uppercase;
+    clip-path:polygon(3px 0,100% 0,100% calc(100% - 3px),calc(100% - 3px) 100%,0 100%,0 3px);
+  }
+  .v-btn[aria-pressed="true"] { border-color:var(--scouter-green); color:var(--scouter-green); background:var(--slate); }
+  .v-btn:focus-visible { outline:2px solid var(--focus-ring); outline-offset:1px; }
+
+  .phone { width:390px; height:844px; position:relative; overflow:hidden; display:flex; flex-direction:column; background:var(--obsidian); }
+  .phone::after { content:""; position:absolute; inset:0; pointer-events:none; z-index:5; background-image:repeating-linear-gradient(to bottom,var(--scanline) 0 var(--scanline-weight),transparent var(--scanline-weight) var(--scanline-pitch)); }
+  .main { position:relative; z-index:1; flex:1; min-height:0; display:flex; flex-direction:column; gap:10px; padding:4px 16px 0; }
+  .appbar { display:flex; justify-content:space-between; align-items:center; height:40px; flex:none; gap:8px; }
+  .appbar__right { display:inline-flex; align-items:center; gap:8px; }
+
+  /* Senzu Bean pips (U1) */
+  .beans { display:inline-flex; align-items:center; gap:3px; padding:3px 6px; background:var(--slate-glass); border:1px solid var(--scouter-green-dim); }
+  .bean { width:8px; height:12px; border:1px solid var(--scouter-green-dim); background:var(--slate-raised); display:inline-block; clip-path:polygon(3px 0,100% 0,100% calc(100% - 3px),calc(100% - 3px) 100%,0 100%,0 3px); }
+  .bean.is-full { background:var(--scouter-green); border-color:var(--scouter-green); box-shadow:0 0 4px rgba(0,255,102,.5); }
+  .streak-badge { height:24px; padding:0 8px; }
+
+  .sync-pill { color:var(--ink-muted); font-family:var(--font-telemetry); font-size:10px; letter-spacing:.05em; }
+
+  .scroll {
+    flex:1; min-height:0; overflow-y:auto; display:flex; flex-direction:column; gap:12px;
+    margin:0 -16px; padding:0 16px 28px; scrollbar-width:none;
+  }
+  .scroll::-webkit-scrollbar { display:none; }
+  .loc { display:flex; padding:0 2px; justify-content:space-between; align-items:baseline; flex:none; }
+  .loc h1 { margin:0; color:var(--ink); }
+  .loc span { font-family:var(--font-telemetry); font-size:12px; line-height:16px; color:var(--ink-muted); }
+  .sc-stage { --stage-h:148px; flex:none; }
+
+  /* Limit break line under XP bar (U3) */
+  .xp-box { display:grid; gap:6px; flex:none; }
+  .lb-row { display:flex; justify-content:space-between; align-items:center; gap:8px; font-family:var(--font-pixel); font-size:10px; line-height:14px; color:var(--ink-muted); }
+  .lb-row b { color:var(--saiyan-gold); font-weight:400; }
+  .xp-full-pill {
+    --c:var(--bevel-sm); --edge:var(--saiyan-gold); --fill:var(--saiyan-gold); --glow:var(--glow-gold);
+    padding:7px 10px; color:var(--on-accent); font-family:var(--font-pixel); font-size:10px; line-height:14px;
+    text-align:center; text-transform:uppercase;
+  }
+
+  /* Green telemetry banner (Day 1 / Fatigue Cleared) */
+  .sc-banner--green {
+    --edge: var(--scouter-green);
+    --fill: var(--obsidian);
+    --glow: var(--glow-green);
+    color: var(--ink);
+  }
+  .sc-banner--green .sc-banner__title, .sc-banner--green .sc-banner__icon { color:var(--scouter-green); }
+
+  /* Recovery Pod card */
+  .pod-card { --c:var(--bevel-md); --edge:var(--scouter-green); --fill:var(--slate-glass); padding:16px; display:grid; gap:12px; }
+  .pod-title { margin:0; font-family:var(--font-pixel); font-size:12px; line-height:18px; color:var(--scouter-green); text-transform:uppercase; }
+  .pod-body { margin:0; font-family:var(--font-body); font-size:13px; line-height:19px; color:var(--ink-muted); }
+
+  /* Workout card & SetChecklist */
+  .today { --c:var(--bevel-md); --edge:var(--scouter-green); --fill:var(--slate-glass); display:grid; gap:14px; padding:14px; flex:none; }
+  .today--active { --edge:var(--saiyan-gold); }
+  .warmup-card { --c:var(--bevel-md); --edge:var(--scouter-green-dim); --fill:var(--slate-glass); display:grid; gap:10px; padding:12px 14px; flex:none; }
+  .warmup-row { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+  .warmup-label { font-family:var(--font-telemetry); font-size:11px; color:var(--ink-muted); }
+  .warmup-boxes { display:flex; gap:6px; flex-wrap:wrap; }
+  .warmup-boxes .sc-check { width:40px; height:40px; }
+
+  .h-ex { display:grid; gap:8px; }
+  .h-ex + .h-ex { padding-top:12px; border-top:1px solid var(--scouter-green-dim); }
+  .h-ex__head { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+  .h-ex__meta { display:grid; gap:2px; min-width:0; }
+  .h-ex__name { margin:0; font-family:var(--font-pixel); font-size:10px; line-height:14px; color:var(--ink); text-transform:uppercase; }
+  .h-ex__dose { font-family:var(--font-telemetry); font-size:12px; line-height:16px; color:var(--ink-muted); font-variant-numeric:tabular-nums; }
+  .h-ex__dose b { color:var(--scouter-green); font-weight:500; }
+  .h-ex__tag { display:inline-block; margin-left:4px; padding:1px 3px; border:1px solid var(--scouter-green-dim); color:var(--scouter-green); font-family:var(--font-telemetry); font-size:9px; line-height:11px; }
+  .h-ex__tag--muted { color:var(--ink-muted); border-color:var(--slate-raised); }
+
+  .h-edit-btn {
+    appearance:none; border:1px solid var(--scouter-green-dim); background:var(--slate-raised);
+    color:var(--scouter-green); min-height:44px; min-width:44px; padding:0 8px; cursor:pointer; flex:none;
+    font-family:var(--font-pixel); font-size:10px; line-height:14px; text-transform:uppercase;
+    clip-path:polygon(4px 0,100% 0,100% calc(100% - 4px),calc(100% - 4px) 100%,0 100%,0 4px);
+  }
+  .h-edit-btn:focus-visible { outline:2px solid var(--focus-ring); outline-offset:2px; }
+
+  .h-checks { display:grid; grid-template-columns:repeat(7, 40px); gap:6px; }
+  .sc-check { position:relative; }
+  .sc-check.is-partial {
+    --edge:var(--saiyan-gold); --fill:var(--partial-fill);
+    outline:1.5px solid var(--saiyan-gold); outline-offset:-1.5px; background:var(--partial-fill);
+  }
+  .sc-check.is-partial svg { display:none; }
+  .sc-check__num { font-family:var(--font-telemetry); font-size:13px; font-weight:700; color:var(--saiyan-gold); font-variant-numeric:tabular-nums; }
+  .sc-check.is-lb::after {
+    content:"+2"; position:absolute; top:-5px; right:-4px; padding:1px 3px;
+    background:var(--saiyan-gold); color:var(--on-accent); font-family:var(--font-telemetry); font-size:10px; line-height:12px; font-weight:700;
+  }
+
+  /* Tuesday Rope toggle */
+  .rope-toggle { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+  .rope-tab {
+    appearance:none; border:1px solid var(--scouter-green-dim); background:var(--slate-raised);
+    color:var(--ink-muted); min-height:44px; padding:0 6px; cursor:pointer;
+    font-family:var(--font-pixel); font-size:10px; line-height:14px; text-transform:uppercase;
+    clip-path:polygon(4px 0,100% 0,100% calc(100% - 4px),calc(100% - 4px) 100%,0 100%,0 4px);
+  }
+  .rope-tab[aria-pressed="true"] { border-color:var(--scouter-green); color:var(--scouter-green); background:var(--slate); }
+
+  /* Thursday stopwatch header */
+  .sw-hdr { --c:var(--bevel-md); --edge:var(--scouter-green); --fill:var(--slate); padding:12px; display:grid; gap:8px; flex:none; }
+  .sw-hdr.is-run { --edge:var(--saiyan-gold); --glow:var(--glow-gold); }
+  .sw-hdr__row { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+  .sw-clock { font-family:var(--font-telemetry); font-size:28px; line-height:32px; font-weight:700; color:var(--scouter-green); font-variant-numeric:tabular-nums; }
+  .sw-hdr.is-run .sw-clock { color:var(--saiyan-gold); }
+  .sw-rung { display:flex; justify-content:space-between; align-items:center; gap:8px; padding-bottom:8px; border-bottom:1px solid var(--scouter-green-dim); }
+  .sw-rung:last-child { padding-bottom:0; border-bottom:0; }
+  .sw-rung__boxes { display:flex; gap:6px; flex:none; }
+  .sw-rung__boxes .sc-check { width:40px; height:40px; }
+
+  /* Sunday run card */
+  .run-fields { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .run-field { display:grid; gap:4px; }
+  .run-field label { font-family:var(--font-telemetry); font-size:11px; color:var(--ink-muted); text-transform:uppercase; }
+  .run-in-wrap { --c:var(--bevel-sm); --edge:var(--scouter-green-dim); --fill:var(--slate-raised); display:flex; align-items:center; padding:0 8px; min-height:44px; gap:4px; }
+  .run-in { width:100%; border:0; background:transparent; color:var(--ink); font-family:var(--font-telemetry); font-size:16px; font-weight:700; font-variant-numeric:tabular-nums; outline:0; min-width:0; }
+  .run-note { margin:0; font-family:var(--font-body); font-size:11px; line-height:16px; color:var(--ink-muted); padding:8px; background:var(--obsidian); border-left:2px solid var(--scouter-green-dim); }
+
+  /* Inline bottom sheets & isometric modal inside .phone */
+  .h-scrim { position:absolute; inset:0; z-index:20; display:grid; align-items:end; justify-items:center; padding:16px; background:var(--scrim-strong); }
+  .h-scrim[hidden] { display:none; }
+  .h-sheet { --c:var(--bevel-md); --edge:var(--saiyan-gold); --fill:var(--slate); --glow:var(--glow-gold); width:100%; padding:16px; display:grid; gap:12px; }
+  .h-sheet__title { margin:0; font-family:var(--font-pixel); font-size:12px; line-height:18px; color:var(--saiyan-gold); text-transform:uppercase; }
+  .h-sheet__sub { margin:0; font-family:var(--font-body); font-size:12px; line-height:18px; color:var(--ink-muted); }
+  .h-stepper { display:flex; align-items:center; justify-content:space-between; padding:8px 10px; background:var(--slate-raised); border:1px solid var(--scouter-green-dim); }
+  .h-step-btn { width:44px; height:44px; border:1px solid var(--scouter-green); background:var(--slate); color:var(--scouter-green); font-family:var(--font-telemetry); font-size:20px; font-weight:700; cursor:pointer; }
+  .h-step-val { text-align:center; display:grid; }
+  .h-step-val b { font-family:var(--font-telemetry); font-size:26px; color:var(--saiyan-gold); font-variant-numeric:tabular-nums; }
+  .h-step-val span { font-family:var(--font-telemetry); font-size:11px; color:var(--ink-muted); }
+
+  .h-iso-time { text-align:center; font-family:var(--font-telemetry); font-size:44px; line-height:48px; font-weight:700; color:var(--scouter-green); font-variant-numeric:tabular-nums; }
+</style></head>
+<body>
+<div class="variant-bar" role="group" aria-label="HomeScreen state variants">
+  <button class="v-btn" type="button" data-variant="main" aria-pressed="true">main</button>
+  <button class="v-btn" type="button" data-variant="day1" aria-pressed="false">day1</button>
+  <button class="v-btn" type="button" data-variant="recovery" aria-pressed="false">recovery</button>
+  <button class="v-btn" type="button" data-variant="syncPending" aria-pressed="false">syncPending</button>
+  <button class="v-btn" type="button" data-variant="fatigueCleared" aria-pressed="false">fatigueCleared</button>
+  <button class="v-btn" type="button" data-variant="xpFull" aria-pressed="false">xpFull</button>
+  <button class="v-btn" type="button" data-variant="threat" aria-pressed="false">threat</button>
+  <button class="v-btn" type="button" data-variant="tuesdayRope" aria-pressed="false">tuesdayRope</button>
+  <button class="v-btn" type="button" data-variant="thursdayLadder" aria-pressed="false">thursdayLadder</button>
+  <button class="v-btn" type="button" data-variant="sundayRun" aria-pressed="false">sundayRun</button>
+</div>
+
+<div class="phone" data-sc-shake>
+  <div class="sc-backdrop"><img src="/_blob/4cb21b159050eba9b242f8dd57b31d39" alt="" style="--bd-y:30%"></div>
+
+  <div class="sc-status sc-layer" id="status-bar">
+    <span>06:42</span>
+    <span class="sc-status__right">
+      <span class="sync-pill" id="sync-badge" hidden>LOCAL CACHE · SYNC PENDING</span>
+      <span class="sc-status__bars" role="img" aria-label="Signal 3 of 3"><i></i><i></i><i></i></span>
+      <span class="sc-status__batt">BAT 82%</span>
+    </span>
+  </div>
+
+  <main class="main">
+    <header class="appbar">
+      <a class="sc-lockup" href="#home" aria-label="Scouter home" style="text-decoration:none">
+        <span class="sc-mark" style="--mark:24px" data-sc-mark></span>
+        <span class="pixel-title">SCOUTER</span>
+      </a>
+      <div class="appbar__right">
+        <span class="sc-chamfer sc-badge streak-badge">12D STREAK</span>
+        <span class="beans" role="img" aria-label="2 of 3 Senzu Beans">
+          <i class="bean is-full"></i><i class="bean is-full"></i><i class="bean"></i>
+        </span>
+      </div>
+    </header>
+
+    <div class="scroll sc-enter" id="home-scroll">
+      <div class="loc"><h1 class="pixel-label">TIME CHAMBER</h1><span id="day-label">Wednesday</span></div>
+      <div class="sc-stage">
+        <span class="sc-chamfer sc-badge sc-stage__level">LV 8 · SSJ 3</span>
+        <img class="sc-stage__sprite" src="/_blob/1d3b7011eb465a6ef3dfaf77ef59dce4" alt="Your form: Super Saiyan 3, level 8">
+      </div>
+
+      <div class="xp-box sc-plate">
+        <div class="sc-xp" id="home-xp" data-value="2420" data-max="2500" style="--xp:0.968">
+          <div class="sc-xp__head">
+            <span class="sc-xp__label">Boss XP</span>
+            <span class="sc-xp__value"><span id="home-xp-out">2,420</span><small>/2,500 XP</small></span>
+          </div>
+          <div class="sc-chamfer sc-xp__track" role="progressbar" aria-label="Boss XP" aria-valuemin="0" aria-valuemax="2500" aria-valuenow="2420">
+            <span class="sc-xp__fill"></span>
+            <span class="sc-xp__gain" id="home-xp-gain" aria-hidden="true"></span>
+          </div>
+        </div>
+        <div class="lb-row"><span>LIMIT BREAK <b id="home-lb-text">1/2</b></span><span id="home-lb-hint">Tier 2 · LV 8</span></div>
+        <div class="sc-chamfer xp-full-pill" id="xp-full-pill" hidden role="status">XP FULL — HIT +2 REPS ON FINAL SETS (1/2) TO UNLOCK BOSS</div>
+      </div>
+
+      <!-- Contextual Banners -->
+      <div class="sc-chamfer sc-banner sc-banner--green" id="banner-day1" hidden role="status">
+        <span class="sc-banner__icon sc-icon" data-sc-icon="bolt"></span>
+        <p class="sc-banner__title">DAY 1 INITIALIZED</p>
+        <p class="sc-banner__body">DAY 1 INITIALIZED — TAP A SET BOX AFTER EACH UNBROKEN SET TO CHARGE KI</p>
+      </div>
+      <div class="sc-chamfer sc-banner sc-banner--green" id="banner-fatigue" hidden role="status">
+        <span class="sc-banner__icon sc-icon" data-sc-icon="check"></span>
+        <p class="sc-banner__title">FATIGUE CLEARED</p>
+        <p class="sc-banner__body">FATIGUE CLEARED — 100% KI RESTORED</p>
+      </div>
+
+      <!-- Dynamic Day Content Container -->
+      <div id="home-content" style="display:grid;gap:12px"></div>
+    </div>
+
+    <!-- Threat Alert Overlay -->
+    <div class="sc-threat" id="threat-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="threat-t">
+      <div class="sc-chamfer sc-threat__panel">
+        <img class="sc-threat__sil" src="/_blob/6f172f04b28a13474031e91ffc81c5d6" alt="">
+        <h2 class="sc-threat__title" id="threat-t">A NEW THREAT<br>APPROACHES</h2>
+        <p class="sc-threat__body">Majin Buu is loose over West City. Defeat him to unlock Level 9.</p>
+        <div class="sc-threat__actions">
+          <a class="sc-chamfer sc-btn sc-btn--primary sc-btn--block" href="#arena" style="text-decoration:none">TO THE ARENA</a>
+          <button class="sc-chamfer sc-btn sc-btn--text sc-btn--block" type="button" id="threat-later">LATER — KEEP TRAINING</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- RepStepper Sheet -->
+    <div class="h-scrim" id="h-rep-scrim" hidden>
+      <div class="sc-chamfer h-sheet" role="dialog" aria-modal="true" aria-labelledby="h-rep-title">
+        <h2 class="h-sheet__title" id="h-rep-title">EDIT REPS · PARTIAL SET</h2>
+        <p class="h-sheet__sub">Range: 1 to target reps. Proportional XP: max(1, round(10 × logged / target)).</p>
+        <div class="h-stepper">
+          <button class="h-step-btn" type="button" id="h-rep-dec" aria-label="Decrease reps">−</button>
+          <div class="h-step-val"><b id="h-rep-val">7</b><span id="h-rep-xp">+7 XP · of 10</span></div>
+          <button class="h-step-btn" type="button" id="h-rep-inc" aria-label="Increase reps">+</button>
+        </div>
+        <button class="sc-chamfer sc-btn sc-btn--primary sc-btn--block" type="button" id="h-rep-save">LOG PARTIAL SET</button>
+        <button class="sc-chamfer sc-btn sc-btn--text sc-btn--block" type="button" id="h-rep-cancel">CANCEL</button>
+      </div>
+    </div>
+
+    <!-- Limit Break Sheet -->
+    <div class="h-scrim" id="h-lb-scrim" hidden>
+      <div class="sc-chamfer h-sheet" role="dialog" aria-modal="true" aria-labelledby="h-lb-title">
+        <h2 class="h-sheet__title" id="h-lb-title">FINAL SET · LIMIT BREAK</h2>
+        <p class="h-sheet__sub">Primary movement with no partial sets. Hit +2 reps for 1.5× XP.</p>
+        <button class="sc-chamfer sc-btn sc-btn--primary sc-btn--block" type="button" id="h-lb-plus2">+2 REPS (LIMIT BREAK)</button>
+        <button class="sc-chamfer sc-btn sc-btn--ghost sc-btn--block" type="button" id="h-lb-std">STANDARD SET</button>
+        <button class="sc-chamfer sc-btn sc-btn--text sc-btn--block" type="button" id="h-lb-cancel">CANCEL</button>
+      </div>
+    </div>
+
+    <!-- Isometric Core Hold Modal -->
+    <div class="h-scrim" id="h-iso-scrim" hidden>
+      <div class="sc-chamfer h-sheet" role="dialog" aria-modal="true" aria-labelledby="h-iso-title">
+        <h2 class="h-sheet__title" id="h-iso-title">PLANK HOLD</h2>
+        <p class="h-sheet__sub" id="h-iso-sub">3s prep countdown → hold to 00:00</p>
+        <div class="h-iso-time sc-num" id="h-iso-time">01:00</div>
+        <button class="sc-chamfer sc-btn sc-btn--primary sc-btn--block" type="button" id="h-iso-start">START 3S PREP</button>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <button class="sc-chamfer sc-btn sc-btn--ghost" type="button" id="h-iso-stop" disabled>STOP EARLY</button>
+          <button class="sc-chamfer sc-btn sc-btn--text" type="button" id="h-iso-cancel">CANCEL</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <nav class="sc-nav sc-layer" style="--tabs:3" aria-label="Primary">
+    <a href="#home" aria-current="page"><span class="sc-icon" data-sc-icon="home"></span>HOME</a>
+    <a href="#arena" id="nav-arena" data-state="locked" aria-label="Arena, locked"><span class="sc-icon" data-sc-icon="lock"></span>ARENA</a>
+    <a href="#scouter"><span class="sc-icon" data-sc-icon="scouter"></span>SCOUTER</a>
+  </nav>
+</div>
+
+<script>
+(function () {
+  var LV8_MAIN = [
+    { id:'lv8-push-ups', name:'Push-ups', sets:10, reps:25, primary:true },
+    { id:'lv8-diamond-sphinx-push-ups', name:'Diamond/Sphinx Push-ups', sets:10, reps:15, primary:false },
+    { id:'lv8-pull-ups', name:'Pull-ups', sets:10, reps:10, primary:true },
+    { id:'lv8-squats', name:'Squats', sets:10, reps:20, primary:true },
+    { id:'lv8-calf-raises', name:'Calf Raises', sets:10, reps:25, primary:false },
+    { id:'lv8-sit-ups', name:'Sit-ups', sets:10, reps:15, primary:false },
+    { id:'lv8-plank', name:'Plank', sets:3, seconds:60, primary:false },
+    { id:'lv8-hollow-hold', name:'Hollow Hold', sets:3, seconds:45, primary:false },
+    { id:'lv8-l-sit', name:'L-Sit', sets:3, seconds:30, primary:false }
+  ];
+
+  var WARMUP = [
+    'High Knees 1/2', 'High Knees 2/2',
+    'Jumping Jacks 1/2', 'Jumping Jacks 2/2',
+    'Butt Kickers 1/2', 'Butt Kickers 2/2'
+  ];
+
+  var LADDER = [
+    { id:'l-rope', name:'Jump Rope (Singles)', sets:3, reps:60 },
+    { id:'l-sit', name:'Sit-ups', sets:3, reps:50 },
+    { id:'l-leg', name:'Leg Raises', sets:3, reps:40 },
+    { id:'l-mc', name:'Mountain Climbers', sets:3, reps:30 },
+    { id:'l-du', name:'Double Unders', sets:3, reps:20, note:'T1: 60 Singles' },
+    { id:'l-burp', name:'Burpees', sets:3, reps:10, stopsClock:true }
+  ];
+
+  function calcPartialXP(logged, target) {
+    if (logged <= 0) return 0;
+    return Math.max(1, Math.round((10 * logged) / target));
+  }
+
+  var state = {
+    variant: 'main',
+    xp: 2420,
+    maxXP: 2500,
+    lbCount: 1,
+    ropeMode: 'du', // du | singles
+    warmupDone: {},
+    boxes: {}, // key -> { state:'empty'|'full'|'partial'|'lb', reps:number, xp:number }
+    mobilityLogged: false,
+    swRunning: false,
+    swStopped: false,
+    swElapsed: 0,
+    swStartMs: 0,
+    swPB: 860,
+    swIv: null,
+    runKm: '',
+    runMin: '',
+    runSaved: false
+  };
+
+  function getBox(key) { return state.boxes[key] || { state:'empty', reps:0, xp:0 }; }
+  function exHasPartial(ex) {
+    for (var i = 1; i <= ex.sets; i++) {
+      if (getBox(ex.id + '-' + i).state === 'partial') return true;
+    }
+    return false;
+  }
+
+  var homeContent = document.getElementById('home-content');
+  var dayLabel = document.getElementById('day-label');
+  var syncBadge = document.getElementById('sync-badge');
+  var bannerDay1 = document.getElementById('banner-day1');
+  var bannerFatigue = document.getElementById('banner-fatigue');
+  var xpEl = document.getElementById('home-xp');
+  var xpOut = document.getElementById('home-xp-out');
+  var xpGain = document.getElementById('home-xp-gain');
+  var lbText = document.getElementById('home-lb-text');
+  var xpFullPill = document.getElementById('xp-full-pill');
+  var threatOverlay = document.getElementById('threat-overlay');
+  var navArena = document.getElementById('nav-arena');
+
+  var repScrim = document.getElementById('h-rep-scrim');
+  var repTitle = document.getElementById('h-rep-title');
+  var repVal = document.getElementById('h-rep-val');
+  var repXp = document.getElementById('h-rep-xp');
+  var repDec = document.getElementById('h-rep-dec');
+  var repInc = document.getElementById('h-rep-inc');
+  var repSave = document.getElementById('h-rep-save');
+  var repCancel = document.getElementById('h-rep-cancel');
+
+  var lbScrim = document.getElementById('h-lb-scrim');
+  var lbPlus2 = document.getElementById('h-lb-plus2');
+  var lbStd = document.getElementById('h-lb-std');
+  var lbCancel = document.getElementById('h-lb-cancel');
+
+  var isoScrim = document.getElementById('h-iso-scrim');
+  var isoTitle = document.getElementById('h-iso-title');
+  var isoSub = document.getElementById('h-iso-sub');
+  var isoTime = document.getElementById('h-iso-time');
+  var isoStart = document.getElementById('h-iso-start');
+  var isoStop = document.getElementById('h-iso-stop');
+  var isoCancel = document.getElementById('h-iso-cancel');
+
+  var activeCtx = null;
+  var isoTimer = null;
+  var isoCtx = null;
+
+  function setXP(val, gain) {
+    state.xp = Math.max(0, Math.min(state.maxXP, val));
+    xpEl.setAttribute('data-value', String(state.xp));
+    xpEl.style.setProperty('--xp', String(state.xp / state.maxXP));
+    xpOut.textContent = state.xp.toLocaleString('en-US');
+    var tr = xpEl.querySelector('[role=progressbar]');
+    if (tr) tr.setAttribute('aria-valuenow', String(state.xp));
+    xpEl.classList.toggle('sc-xp--full', state.xp >= state.maxXP);
+    lbText.textContent = state.lbCount + '/2';
+    if (gain && gain > 0) {
+      xpGain.textContent = '+' + gain + ' XP';
+      xpGain.classList.remove('is-on');
+      void xpGain.offsetWidth;
+      xpGain.classList.add('is-on');
+    }
+  }
+
+  function renderWarmup() {
+    var card = document.createElement('section');
+    card.className = 'sc-chamfer warmup-card';
+    card.setAttribute('aria-label', 'Optional warm-up block');
+    var doneCount = WARMUP.filter(function (_, i) { return !!state.warmupDone[i]; }).length;
+    var row = document.createElement('div');
+    row.className = 'warmup-row';
+    row.innerHTML = '<span class="sc-card__eyebrow">Warm-up · Optional</span><span class="warmup-label sc-num">' + doneCount + '/6 · +25 XP bonus</span>';
+    card.appendChild(row);
+    var grid = document.createElement('div');
+    grid.className = 'warmup-boxes';
+    WARMUP.forEach(function (lbl, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'sc-chamfer sc-check';
+      b.setAttribute('aria-pressed', state.warmupDone[i] ? 'true' : 'false');
+      b.setAttribute('aria-label', 'Warm-up: ' + lbl);
+      b.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8l3 3 7-7"/></svg>';
+      b.addEventListener('click', function () {
+        state.warmupDone[i] = !state.warmupDone[i];
+        var allNow = WARMUP.filter(function (_, idx) { return !!state.warmupDone[idx]; }).length;
+        if (allNow === 6 && doneCount === 5) setXP(state.xp + 25, 25);
+        render();
+      });
+      grid.appendChild(b);
+    });
+    card.appendChild(grid);
+    return card;
+  }
+
+  function renderExerciseRow(ex, idxPrefix) {
+    var isHold = typeof ex.seconds === 'number';
+    var target = isHold ? ex.seconds : ex.reps;
+    var done = 0;
+    for (var k = 1; k <= ex.sets; k++) if (getBox(ex.id + '-' + k).state !== 'empty') done++;
+    var hasP = exHasPartial(ex);
+
+    var wrap = document.createElement('div');
+    wrap.className = 'h-ex';
+
+    var head = document.createElement('div');
+    head.className = 'h-ex__head';
+    var meta = document.createElement('div');
+    meta.className = 'h-ex__meta';
+
+    var nameEl = document.createElement('h3');
+    nameEl.className = 'h-ex__name';
+    nameEl.textContent = ex.name;
+    if (ex.primary) {
+      var tag = document.createElement('span');
+      tag.className = hasP ? 'h-ex__tag h-ex__tag--muted' : 'h-ex__tag';
+      tag.textContent = hasP ? 'NO LB' : 'PRI';
+      nameEl.appendChild(tag);
+    }
+
+    var doseEl = document.createElement('span');
+    doseEl.className = 'h-ex__dose';
+    doseEl.innerHTML = '<b>' + done + '</b>/' + ex.sets + ' × ' + target + (isHold ? 's' : '');
+
+    meta.appendChild(nameEl);
+    meta.appendChild(doseEl);
+
+    var editBtn = document.createElement('button');
+    editBtn.type = 'button';
+    editBtn.className = 'h-edit-btn';
+    editBtn.textContent = isHold ? 'TIMER' : 'EDIT REPS';
+    editBtn.setAttribute('aria-label', (isHold ? 'Start timer for ' : 'Edit reps for ') + ex.name);
+    editBtn.addEventListener('click', function () {
+      var nextIdx = 1;
+      for (var i = 1; i <= ex.sets; i++) {
+        if (getBox(ex.id + '-' + i).state === 'empty') { nextIdx = i; break; }
+      }
+      if (isHold) openIso(ex, nextIdx, editBtn);
+      else openRep(ex, nextIdx, editBtn);
+    });
+
+    head.appendChild(meta);
+    head.appendChild(editBtn);
+
+    var checks = document.createElement('div');
+    checks.className = 'h-checks';
+    for (var s = 1; s <= ex.sets; s++) {
+      (function (setNo) {
+        var key = ex.id + '-' + setNo;
+        var data = getBox(key);
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'sc-chamfer sc-check';
+        if (data.state === 'partial') {
+          b.classList.add('is-partial');
+          b.setAttribute('aria-pressed', 'mixed');
+          b.setAttribute('aria-label', ex.name + ' set ' + setNo + ', partial ' + data.reps + ' of ' + target);
+          b.innerHTML = '<span class="sc-check__num">' + data.reps + '</span>';
+        } else if (data.state === 'full' || data.state === 'lb') {
+          b.setAttribute('aria-pressed', 'true');
+          if (data.state === 'lb') b.classList.add('is-lb');
+          b.setAttribute('aria-label', ex.name + ' set ' + setNo + (data.state === 'lb' ? ', limit break +2 reps' : ', done'));
+          b.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8l3 3 7-7"/></svg>';
+        } else {
+          b.setAttribute('aria-pressed', 'false');
+          b.setAttribute('aria-label', ex.name + ' set ' + setNo + ' of ' + ex.sets);
+          b.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8l3 3 7-7"/></svg>';
+        }
+
+        var lpTimer = null, lpFired = false;
+        b.addEventListener('pointerdown', function () {
+          lpFired = false;
+          lpTimer = setTimeout(function () {
+            lpFired = true;
+            if (isHold) openIso(ex, setNo, b);
+            else openRep(ex, setNo, b);
+          }, 450);
+        });
+        ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (ev) {
+          b.addEventListener(ev, function () { if (lpTimer) { clearTimeout(lpTimer); lpTimer = null; } });
+        });
+
+        b.addEventListener('click', function () {
+          if (lpFired) { lpFired = false; return; }
+          if (data.state === 'empty') {
+            if (isHold) { openIso(ex, setNo, b); return; }
+            if (setNo === ex.sets && ex.primary && !exHasPartial(ex)) {
+              openLB(ex, setNo, b);
+              return;
+            }
+            state.boxes[key] = { state:'full', reps:target, xp:10 };
+            setXP(state.xp + 10, 10);
+          } else {
+            var old = data.xp || 10;
+            delete state.boxes[key];
+            setXP(state.xp - old, 0);
+          }
+          render();
+        });
+        checks.appendChild(b);
+      })(s);
+    }
+
+    wrap.appendChild(head);
+    wrap.appendChild(checks);
+    return wrap;
+  }
+
+  function openRep(ex, setNo, opener) {
+    var target = ex.reps;
+    var cur = getBox(ex.id + '-' + setNo);
+    activeCtx = { ex:ex, setNo:setNo, opener:opener, temp: cur.state === 'partial' ? cur.reps : Math.max(1, Math.min(target, target - 3)) };
+    repTitle.textContent = ex.name.toUpperCase() + ' · SET ' + setNo;
+    updateRepModal();
+    repScrim.hidden = false;
+    repInc.focus();
+  }
+  function updateRepModal() {
+    if (!activeCtx) return;
+    var t = activeCtx.ex.reps;
+    var xp = calcPartialXP(activeCtx.temp, t);
+    repVal.textContent = String(activeCtx.temp);
+    repXp.textContent = '+' + xp + ' XP · of ' + t;
+    repDec.disabled = activeCtx.temp <= 1;
+    repInc.disabled = activeCtx.temp >= t;
+  }
+  function closeRep() { repScrim.hidden = true; if (activeCtx && activeCtx.opener) activeCtx.opener.focus(); activeCtx = null; }
+
+  function openLB(ex, setNo, opener) {
+    activeCtx = { ex:ex, setNo:setNo, opener:opener };
+    lbScrim.hidden = false;
+    lbPlus2.focus();
+  }
+  function closeLB() { lbScrim.hidden = true; if (activeCtx && activeCtx.opener) activeCtx.opener.focus(); activeCtx = null; }
+
+  function fmtMMSS(sec) {
+    var s = Math.max(0, Math.ceil(sec));
+    var m = Math.floor(s / 60), r = s % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
+  }
+  function clearIso() { if (isoTimer) { clearInterval(isoTimer); isoTimer = null; } }
+  function openIso(ex, setNo, opener) {
+    clearIso();
+    isoCtx = { ex:ex, setNo:setNo, opener:opener, phase:'ready', rem:ex.seconds, prep:3 };
+    isoTitle.textContent = ex.name.toUpperCase() + ' · SET ' + setNo;
+    isoSub.textContent = '3s prep countdown → hold to 00:00';
+    isoTime.textContent = fmtMMSS(ex.seconds);
+    isoStart.disabled = false;
+    isoStart.textContent = 'START 3S PREP';
+    isoStop.disabled = true;
+    isoScrim.hidden = false;
+    isoStart.focus();
+  }
+  function closeIso() { clearIso(); isoScrim.hidden = true; if (isoCtx && isoCtx.opener) isoCtx.opener.focus(); isoCtx = null; }
+
+  function renderMainMatrix() {
+    var frag = document.createDocumentFragment();
+    frag.appendChild(renderWarmup());
+    var card = document.createElement('section');
+    card.className = 'sc-chamfer today today--active';
+    card.setAttribute('aria-label', "Today's workout");
+    card.innerHTML = '<div class="sc-card__head" style="margin:0"><span class="sc-card__eyebrow">Today · LV 8 Matrix</span><span class="sc-card__id">9 exercises</span></div>';
+    LV8_MAIN.forEach(function (ex) { card.appendChild(renderExerciseRow(ex)); });
+    frag.appendChild(card);
+    return frag;
+  }
+
+  function renderTuesday() {
+    var frag = document.createDocumentFragment();
+    frag.appendChild(renderWarmup());
+    var card = document.createElement('section');
+    card.className = 'sc-chamfer today today--active';
+    card.setAttribute('aria-label', 'Tuesday Rope and Half Volume');
+    card.innerHTML = '<div class="sc-card__head" style="margin:0"><span class="sc-card__eyebrow">Tuesday · Rope + Half Volume</span><span class="sc-card__id">LV 8 · Tier 2</span></div>';
+
+    var toggle = document.createElement('div');
+    toggle.className = 'rope-toggle';
+    toggle.setAttribute('role', 'group');
+    toggle.setAttribute('aria-label', 'Rope mode toggle');
+    [['du', 'Double Unders (15×20)'], ['singles', 'Singles (10×100)']].forEach(function (pair) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'rope-tab';
+      b.textContent = pair[1];
+      b.setAttribute('aria-pressed', state.ropeMode === pair[0] ? 'true' : 'false');
+      b.addEventListener('click', function () { state.ropeMode = pair[0]; render(); });
+      toggle.appendChild(b);
+    });
+    card.appendChild(toggle);
+
+    var ropeEx = state.ropeMode === 'du'
+      ? { id:'lv8-rope-du', name:'Double Unders (3×20×5)', sets:15, reps:20, primary:false }
+      : { id:'lv8-rope-su', name:'Jump Rope Singles', sets:10, reps:100, primary:false };
+    card.appendChild(renderExerciseRow(ropeEx));
+
+    var halfRows = [
+      { id:'tue-push', name:'Push-ups (Half Vol)', sets:5, reps:25, primary:false },
+      { id:'tue-dia', name:'Diamond/Sphinx (Half Vol)', sets:5, reps:15, primary:false },
+      { id:'tue-pull', name:'Pull-ups (Half Vol)', sets:5, reps:10, primary:false },
+      { id:'tue-sq', name:'Squats (Half Vol)', sets:5, reps:20, primary:false }
+    ];
+    halfRows.forEach(function (ex) { card.appendChild(renderExerciseRow(ex)); });
+    frag.appendChild(card);
+    return frag;
+  }
+
+  function renderThursday() {
+    var frag = document.createDocumentFragment();
+    frag.appendChild(renderWarmup());
+    var hdr = document.createElement('header');
+    hdr.className = 'sc-chamfer sw-hdr' + (state.swRunning ? ' is-run' : '');
+    hdr.innerHTML = '<div class="sw-hdr__row"><span class="sc-card__eyebrow">Thursday Ladder</span><span class="sc-card__id sc-num">PB ' + fmtMMSS(state.swPB) + '</span></div>' +
+      '<div class="sw-hdr__row"><span class="sw-clock sc-num" id="home-sw-clock">' + fmtMMSS(state.swElapsed) + '</span>' +
+      '<button class="sc-chamfer sc-btn sc-btn--primary" type="button" id="home-sw-btn" style="min-height:44px;padding:0 16px">' + (state.swRunning ? 'RUNNING' : state.swStopped ? 'DONE' : 'START') + '</button></div>';
+    if (state.swStopped) {
+      var ban = document.createElement('div');
+      ban.className = 'sc-chamfer sc-banner sc-banner--gold';
+      ban.setAttribute('role', 'status');
+      ban.innerHTML = '<span class="sc-banner__icon sc-icon" data-sc-icon="bolt"></span><p class="sc-banner__title">' + (state.swElapsed < state.swPB ? '+150 XP NEW PB' : 'LADDER COMPLETE') + '</p><p class="sc-banner__body">Stopped at ' + fmtMMSS(state.swElapsed) + '</p>';
+      hdr.appendChild(ban);
+    }
+    frag.appendChild(hdr);
+
+    var card = document.createElement('section');
+    card.className = 'sc-chamfer today';
+    card.setAttribute('aria-label', 'Descending ladder rungs');
+    LADDER.forEach(function (r) {
+      var row = document.createElement('div');
+      row.className = 'sw-rung';
+      row.innerHTML = '<div class="h-ex__meta"><h3 class="h-ex__name">' + r.name + '</h3><span class="h-ex__dose sc-num">' + r.sets + '×' + r.reps + (r.note ? ' · ' + r.note : '') + '</span></div>';
+      var bx = document.createElement('div');
+      bx.className = 'sw-rung__boxes';
+      for (var i = 1; i <= r.sets; i++) {
+        (function (setNo) {
+          var key = r.id + '-' + setNo;
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'sc-chamfer sc-check';
+          btn.setAttribute('aria-pressed', getBox(key).state === 'full' ? 'true' : 'false');
+          btn.setAttribute('aria-label', r.name + ' set ' + setNo + ' of ' + r.sets);
+          btn.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8l3 3 7-7"/></svg>';
+          btn.addEventListener('click', function () {
+            var on = getBox(key).state !== 'full';
+            if (on) state.boxes[key] = { state:'full', reps:r.reps, xp:10 };
+            else delete state.boxes[key];
+            if (on && r.stopsClock && setNo === r.sets && state.swRunning) {
+              if (state.swIv) { clearInterval(state.swIv); state.swIv = null; }
+              state.swElapsed = Math.floor((Date.now() - state.swStartMs) / 1000);
+              state.swRunning = false;
+              state.swStopped = true;
+              if (state.swElapsed < state.swPB) setXP(state.xp + 150, 150);
+            }
+            render();
+          });
+          bx.appendChild(btn);
+        })(i);
+      }
+      row.appendChild(bx);
+      card.appendChild(row);
+    });
+    frag.appendChild(card);
+
+    setTimeout(function () {
+      var b = document.getElementById('home-sw-btn');
+      if (b) {
+        b.disabled = state.swRunning || state.swStopped;
+        b.addEventListener('click', function () {
+          state.swRunning = true;
+          state.swStartMs = Date.now();
+          state.swIv = setInterval(function () {
+            state.swElapsed = Math.floor((Date.now() - state.swStartMs) / 1000);
+            var c = document.getElementById('home-sw-clock');
+            if (c) c.textContent = fmtMMSS(state.swElapsed);
+          }, 250);
+          render();
+        });
+      }
+    }, 0);
+
+    return frag;
+  }
+
+  function renderSunday() {
+    var card = document.createElement('section');
+    card.className = 'sc-chamfer today';
+    card.setAttribute('aria-label', 'Sunday endurance run');
+    card.innerHTML =
+      '<div class="sc-card__head" style="margin:0"><span class="sc-card__eyebrow">Sunday · Endurance Run</span><span class="sc-card__id sc-num">8.0 km · Steady</span></div>' +
+      '<div class="run-fields">' +
+      '<div class="run-field"><label for="hr-km">Distance (km)</label><div class="sc-chamfer run-in-wrap"><input class="run-in" id="hr-km" type="number" step="0.1" min="0" placeholder="8.0" value="' + state.runKm + '"><span class="run-unit" style="font-size:11px;color:var(--ink-muted)">km</span></div></div>' +
+      '<div class="run-field"><label for="hr-min">Duration (min)</label><div class="sc-chamfer run-in-wrap"><input class="run-in" id="hr-min" type="number" step="1" min="0" placeholder="48" value="' + state.runMin + '"><span class="run-unit" style="font-size:11px;color:var(--ink-muted)">min</span></div></div>' +
+      '</div>' +
+      '<button class="sc-chamfer sc-btn sc-btn--primary sc-btn--block" type="button" id="hr-save">SAVE RUN</button>' +
+      (state.runSaved ? '<div class="sc-chamfer sc-banner sc-banner--green" role="status"><p class="sc-banner__title">RUN LOGGED</p><p class="sc-banner__body sc-num">' + parseFloat(state.runKm).toFixed(1) + ' km · ' + state.runMin + ' min saved</p></div>' : '') +
+      '<p class="run-note">Distance in km only (1 decimal). LV 14 unlocks the Hill Sprints alternate toggle (10 boxes).</p>';
+
+    setTimeout(function () {
+      var kmEl = document.getElementById('hr-km');
+      var minEl = document.getElementById('hr-min');
+      var saveBtn = document.getElementById('hr-save');
+      if (!kmEl || !minEl || !saveBtn) return;
+      function sync() {
+        state.runKm = kmEl.value; state.runMin = minEl.value;
+        var k = parseFloat(kmEl.value), m = parseFloat(minEl.value);
+        saveBtn.disabled = !(isFinite(k) && k > 0 && isFinite(m) && m > 0);
+      }
+      kmEl.addEventListener('input', sync);
+      minEl.addEventListener('input', sync);
+      saveBtn.addEventListener('click', function () {
+        var k = parseFloat(kmEl.value);
+        state.runKm = k.toFixed(1);
+        state.runSaved = true;
+        setXP(state.xp + Math.round(Math.min(k, 8.0) * 10), Math.round(Math.min(k, 8.0) * 10));
+        render();
+      });
+      sync();
+    }, 0);
+
+    return card;
+  }
+
+  function render() {
+    var v = state.variant;
+    syncBadge.hidden = v !== 'syncPending';
+    bannerDay1.hidden = v !== 'day1';
+    bannerFatigue.hidden = v !== 'fatigueCleared';
+    xpFullPill.hidden = v !== 'xpFull';
+    threatOverlay.hidden = v !== 'threat';
+
+    if (v === 'threat') {
+      navArena.setAttribute('data-state', 'ready');
+      navArena.setAttribute('aria-label', 'Arena, boss ready');
+      var ic = navArena.querySelector('[data-sc-icon]');
+      if (ic && window.Scouter) { ic.innerHTML = window.Scouter.icon('arena'); }
+    } else {
+      navArena.setAttribute('data-state', 'locked');
+      navArena.setAttribute('aria-label', 'Arena, locked');
+      var ic2 = navArena.querySelector('[data-sc-icon]');
+      if (ic2 && window.Scouter) { ic2.innerHTML = window.Scouter.icon('lock'); }
+    }
+
+    homeContent.innerHTML = '';
+    if (v === 'day1') {
+      dayLabel.textContent = 'Monday · Day 1';
+      homeContent.appendChild(renderMainMatrix());
+    } else if (v === 'recovery') {
+      dayLabel.textContent = 'Saturday';
+      var pod = document.createElement('section');
+      pod.className = 'sc-chamfer pod-card';
+      pod.innerHTML = '<span class="sc-card__eyebrow">Saturday · Rest Day</span>' +
+        '<h2 class="pod-title">RECOVERY POD ACTIVE — STREAK PROTECTED</h2>' +
+        '<p class="pod-body">No main matrix today. Your streak is safe. Log an optional mobility block for bonus Ki.</p>' +
+        '<button class="sc-chamfer sc-btn sc-btn--primary sc-btn--block" type="button" id="pod-mob-btn">' + (state.mobilityLogged ? 'MOBILITY LOGGED (+25 XP)' : 'LOG 10M MOBILITY (+25 XP)') + '</button>';
+      homeContent.appendChild(pod);
+      setTimeout(function () {
+        var mb = document.getElementById('pod-mob-btn');
+        if (mb) {
+          mb.disabled = state.mobilityLogged;
+          mb.addEventListener('click', function () { state.mobilityLogged = true; setXP(state.xp + 25, 25); render(); });
+        }
+      }, 0);
+    } else if (v === 'tuesdayRope') {
+      dayLabel.textContent = 'Tuesday';
+      homeContent.appendChild(renderTuesday());
+    } else if (v === 'thursdayLadder') {
+      dayLabel.textContent = 'Thursday';
+      homeContent.appendChild(renderThursday());
+    } else if (v === 'sundayRun') {
+      dayLabel.textContent = 'Sunday';
+      homeContent.appendChild(renderSunday());
+    } else {
+      dayLabel.textContent = 'Wednesday';
+      homeContent.appendChild(renderMainMatrix());
+    }
+  }
+
+  function applyVariant(v) {
+    state.variant = v;
+    document.querySelectorAll('[data-variant]').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-variant') === v ? 'true' : 'false');
+    });
+    if (v === 'day1') { state.lbCount = 0; setXP(0, 0); }
+    else if (v === 'xpFull') { state.lbCount = 1; setXP(2500, 0); }
+    else if (v === 'threat') { state.lbCount = 2; setXP(2500, 0); }
+    else { state.lbCount = 1; setXP(2420, 0); }
+    render();
+  }
+
+  document.querySelectorAll('[data-variant]').forEach(function (b) {
+    b.addEventListener('click', function () { applyVariant(b.getAttribute('data-variant')); });
+  });
+
+  document.getElementById('threat-later').addEventListener('click', function () {
+    threatOverlay.hidden = true;
+  });
+
+  repDec.addEventListener('click', function () { if (activeCtx) { activeCtx.temp = Math.max(1, activeCtx.temp - 1); updateRepModal(); } });
+  repInc.addEventListener('click', function () { if (activeCtx) { activeCtx.temp = Math.min(activeCtx.ex.reps, activeCtx.temp + 1); updateRepModal(); } });
+  repSave.addEventListener('click', function () {
+    if (!activeCtx) return;
+    var key = activeCtx.ex.id + '-' + activeCtx.setNo;
+    var old = getBox(key).xp || 0;
+    var isFull = activeCtx.temp >= activeCtx.ex.reps;
+    var xp = isFull ? 10 : calcPartialXP(activeCtx.temp, activeCtx.ex.reps);
+    state.boxes[key] = { state: isFull ? 'full' : 'partial', reps: activeCtx.temp, xp: xp };
+    setXP(state.xp + (xp - old), Math.max(0, xp - old));
+    closeRep();
+    render();
+  });
+  repCancel.addEventListener('click', closeRep);
+
+  lbPlus2.addEventListener('click', function () {
+    if (!activeCtx) return;
+    var key = activeCtx.ex.id + '-' + activeCtx.setNo;
+    var exBonus = Math.round(0.5 * activeCtx.ex.sets * 10);
+    var gain = 10 + exBonus;
+    state.boxes[key] = { state:'lb', reps: activeCtx.ex.reps + 2, xp:gain };
+    state.lbCount = Math.min(2, state.lbCount + 1);
+    setXP(state.xp + gain, gain);
+    closeLB();
+    render();
+  });
+  lbStd.addEventListener('click', function () {
+    if (!activeCtx) return;
+    var key = activeCtx.ex.id + '-' + activeCtx.setNo;
+    state.boxes[key] = { state:'full', reps: activeCtx.ex.reps, xp:10 };
+    setXP(state.xp + 10, 10);
+    closeLB();
+    render();
+  });
+  lbCancel.addEventListener('click', closeLB);
+
+  isoStart.addEventListener('click', function () {
+    if (!isoCtx || isoCtx.phase !== 'ready') return;
+    isoCtx.phase = 'prep';
+    isoCtx.prep = 3;
+    isoStart.disabled = true;
+    isoStart.textContent = 'HOLDING...';
+    isoSub.textContent = '3s prep countdown active';
+    isoTime.textContent = '3';
+    isoTimer = setInterval(function () {
+      if (!isoCtx) return;
+      if (isoCtx.phase === 'prep') {
+        isoCtx.prep--;
+        if (isoCtx.prep <= 0) {
+          isoCtx.phase = 'run';
+          isoStop.disabled = false;
+          isoSub.textContent = 'Hold unbroken (stop early = partial)';
+          isoTime.textContent = fmtMMSS(isoCtx.rem);
+        } else {
+          isoTime.textContent = String(isoCtx.prep);
+        }
+      } else if (isoCtx.phase === 'run') {
+        isoCtx.rem--;
+        if (isoCtx.rem <= 0) {
+          var key = isoCtx.ex.id + '-' + isoCtx.setNo;
+          state.boxes[key] = { state:'full', reps:isoCtx.ex.seconds, xp:10 };
+          setXP(state.xp + 10, 10);
+          closeIso();
+          render();
+        } else {
+          isoTime.textContent = fmtMMSS(isoCtx.rem);
+        }
+      }
+    }, 1000);
+  });
+  isoStop.addEventListener('click', function () {
+    if (!isoCtx || isoCtx.phase !== 'run') return;
+    var elapsed = Math.max(1, isoCtx.ex.seconds - isoCtx.rem);
+    var xp = calcPartialXP(elapsed, isoCtx.ex.seconds);
+    var key = isoCtx.ex.id + '-' + isoCtx.setNo;
+    state.boxes[key] = { state:'partial', reps:elapsed, xp:xp };
+    setXP(state.xp + xp, xp);
+    closeIso();
+    render();
+  });
+  isoCancel.addEventListener('click', closeIso);
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      if (!repScrim.hidden) closeRep();
+      if (!lbScrim.hidden) closeLB();
+      if (!isoScrim.hidden) closeIso();
+      if (!threatOverlay.hidden) threatOverlay.hidden = true;
+    }
+  });
+
+  window.ScouterHomeTest = { calcPartialXP: calcPartialXP, LV8_MAIN: LV8_MAIN };
+  applyVariant('main');
+})();
+</script>
+</body></html>

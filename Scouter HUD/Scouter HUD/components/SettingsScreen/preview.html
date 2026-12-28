@@ -1,0 +1,309 @@
+<!-- @dsCard group="Screens" height=844 width=390 subtitle="390 × 844 · Settings (Stage 0.8) — 9 accessible rows, mute sync, Delete account dialog." -->
+<!doctype html>
+<html><head><meta charset="utf-8"><title>SettingsScreen</title>
+<style>
+  body{padding:0;display:flex;justify-content:center;background:var(--obsidian)}
+  .phone{width:390px;height:844px;position:relative;overflow:hidden;display:flex;flex-direction:column}
+  .phone::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:5;background-image:repeating-linear-gradient(to bottom,var(--scanline) 0 var(--scanline-weight),transparent var(--scanline-weight) var(--scanline-pitch))}
+  .main{position:relative;z-index:1;flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;padding:4px 16px 12px}
+  .bar{display:flex;align-items:center;gap:8px;height:44px;flex:none}
+  .bar h1{margin:0;flex:1;color:var(--ink)}
+  .icon-btn{appearance:none;border:0;background:none;color:var(--scouter-green);width:44px;height:44px;display:grid;place-items:center;cursor:pointer;touch-action:manipulation;flex:none}
+  .icon-btn--back{margin-left:-12px}
+  .icon-btn--mute{margin-right:-10px}
+  .icon-btn:focus-visible{outline:2px solid var(--focus-ring);outline-offset:-2px}
+  .icon-btn[aria-pressed="true"]{color:var(--ink-muted)}
+  .scroll{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:8px;padding-bottom:8px;scrollbar-width:none}
+  .scroll::-webkit-scrollbar{display:none}
+  .s-list{display:flex;flex-direction:column;padding:0;overflow:hidden}
+  .s-row{min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 14px;border-bottom:1px solid var(--scouter-green-dim)}
+  .s-row:last-child{border-bottom:0}
+  .s-meta{min-width:0;display:grid;gap:2px}
+  .s-label{font-family:var(--font-body);font-size:13px;line-height:16px;color:var(--ink)}
+  .s-sub{font-family:var(--font-telemetry);font-size:11px;line-height:14px;color:var(--ink-muted)}
+  .s-ctrl{display:flex;align-items:center;gap:6px;flex:none}
+  .s-switch{appearance:none;border:0;background:none;padding:0 10px;min-width:64px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;touch-action:manipulation;
+    font-family:var(--font-pixel);font-size:10px;line-height:14px;color:var(--ink-muted);--c:var(--bevel-sm);--edge:var(--scouter-green-dim);--fill:var(--slate-raised)}
+  .s-switch[aria-checked="true"]{--edge:var(--scouter-green);--fill:var(--scouter-green);color:var(--on-accent)}
+  .s-switch:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+  .s-seg{display:inline-flex;gap:3px}
+  .s-seg button{appearance:none;border:0;background:none;min-width:44px;min-height:44px;padding:0 6px;cursor:pointer;touch-action:manipulation;
+    font-family:var(--font-pixel);font-size:10px;line-height:12px;color:var(--ink-muted);--c:var(--bevel-sm);--edge:var(--scouter-green-dim);--fill:var(--obsidian)}
+  .s-seg button[aria-checked="true"]{--edge:var(--scouter-green);--fill:var(--scouter-green);color:var(--on-accent)}
+  .s-seg button:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+  .s-select,.s-time{appearance:none;background:var(--slate-raised);color:var(--ink);border:1px solid var(--scouter-green-dim);min-height:44px;padding:0 8px;
+    font-family:var(--font-telemetry);font-size:12px;line-height:16px;font-variant-numeric:tabular-nums;cursor:pointer}
+  .s-select:focus-visible,.s-time:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+  .s-time:disabled{opacity:.4;cursor:not-allowed}
+  .s-action{appearance:none;border:0;background:none;min-height:44px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation;
+    font-family:var(--font-pixel);font-size:10px;line-height:14px;text-transform:uppercase;--c:var(--bevel-sm)}
+  .s-action--ghost{--edge:var(--scouter-green);--fill:var(--slate-raised);color:var(--scouter-green)}
+  .s-action--danger{--edge:var(--kaioken-crimson);--fill:var(--kaioken-crimson);--glow:var(--glow-crimson);color:var(--on-accent)}
+  .s-action[disabled]{--edge:var(--scouter-green-dim);--fill:var(--slate-raised);color:var(--ink-muted);cursor:not-allowed;opacity:.75}
+  .s-action:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+  .s-reminder-stack{display:flex;align-items:center;gap:6px}
+  .s-note{font-family:var(--font-telemetry);font-size:11px;line-height:14px;color:var(--ink-muted);padding:0 2px;margin:0}
+  .s-status{min-height:18px;font-family:var(--font-telemetry);font-size:11px;line-height:16px;color:var(--scouter-green);margin:0;padding:0 2px}
+  .dialog{position:absolute;inset:0;z-index:6;display:grid;place-items:center;padding:16px;background:var(--scrim-strong)}
+  .dialog[hidden]{display:none}
+  .dialog__panel{width:100%;padding:20px 16px 16px;display:grid;gap:12px;--c:var(--bevel-md);--edge:var(--kaioken-crimson);--fill:var(--slate);--glow:var(--glow-crimson)}
+  .dialog__title{margin:0;font-family:var(--font-pixel);font-size:14px;line-height:20px;color:var(--kaioken-crimson)}
+  .dialog__body{margin:0;font-family:var(--font-body);font-size:13px;line-height:19px;color:var(--ink-muted)}
+  .dialog__actions{display:grid;gap:8px}
+</style></head>
+<body>
+<div class="phone sc-crt">
+  <div class="sc-status sc-layer"><span>19:12</span><span class="sc-status__right"><span class="sc-status__bars" role="img" aria-label="Signal 3 of 3"><i></i><i></i><i></i></span><span class="sc-status__batt">BAT 82%</span></span></div>
+  <main class="main" id="settingsRoot">
+    <header class="bar">
+      <a class="icon-btn icon-btn--back" href="#scouter" aria-label="Back to scouter"><span class="sc-icon" data-sc-icon="back"></span></a>
+      <h1 class="pixel-label">SETTINGS</h1>
+      <button class="icon-btn icon-btn--mute" type="button" id="muteBtn" aria-pressed="false" aria-label="Mute sound effects"><span class="sc-icon" data-sc-icon="speaker"></span></button>
+    </header>
+
+    <div class="scroll">
+      <section class="sc-chamfer sc-card s-list" aria-label="Preferences">
+        <!-- 1. Sound effects -->
+        <div class="s-row">
+          <div class="s-meta">
+            <span class="s-label">Sound effects</span>
+            <span class="s-sub">Follows silent switch</span>
+          </div>
+          <div class="s-ctrl">
+            <button class="sc-chamfer s-switch" type="button" role="switch" id="swSound" aria-checked="true" aria-label="Sound effects">ON</button>
+          </div>
+        </div>
+
+        <!-- 2. Haptic feedback -->
+        <div class="s-row">
+          <div class="s-meta">
+            <span class="s-label">Haptic feedback</span>
+            <span class="s-sub">Tap &amp; strike pulses</span>
+          </div>
+          <div class="s-ctrl">
+            <button class="sc-chamfer s-switch" type="button" role="switch" id="swHaptic" aria-checked="true" aria-label="Haptic feedback">ON</button>
+          </div>
+        </div>
+
+        <!-- 3. Reduced motion -->
+        <div class="s-row">
+          <div class="s-meta">
+            <span class="s-label">Reduced motion</span>
+            <span class="s-sub">System default: AUTO</span>
+          </div>
+          <div class="s-ctrl s-seg" role="radiogroup" aria-label="Reduced motion">
+            <button class="sc-chamfer" type="button" role="radio" data-motion="AUTO" aria-checked="true">AUTO</button>
+            <button class="sc-chamfer" type="button" role="radio" data-motion="ON" aria-checked="false">ON</button>
+            <button class="sc-chamfer" type="button" role="radio" data-motion="OFF" aria-checked="false">OFF</button>
+          </div>
+        </div>
+
+        <!-- 4. Combat assist -->
+        <div class="s-row">
+          <div class="s-meta">
+            <span class="s-label">Combat assist</span>
+            <span class="s-sub">0.5× boss regen rate</span>
+          </div>
+          <div class="s-ctrl">
+            <button class="sc-chamfer s-switch" type="button" role="switch" id="swAssist" aria-checked="false" aria-label="Combat assist 0.5x regen">OFF</button>
+          </div>
+        </div>
+
+        <!-- 5. Rest day -->
+        <div class="s-row">
+          <div class="s-meta">
+            <span class="s-label">Rest day</span>
+            <span class="s-sub">Applies next week</span>
+          </div>
+          <div class="s-ctrl">
+            <select class="s-select" id="restDay" aria-label="Rest day">
+              <option value="MON">MON</option>
+              <option value="TUE">TUE</option>
+              <option value="WED">WED</option>
+              <option value="THU">THU</option>
+              <option value="FRI">FRI</option>
+              <option value="SAT" selected>SAT</option>
+              <option value="SUN">SUN</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 6. Daily reminder -->
+        <div class="s-row">
+          <div class="s-meta">
+            <span class="s-label">Daily reminder</span>
+            <span class="s-sub">On-device notification</span>
+          </div>
+          <div class="s-ctrl s-reminder-stack">
+            <input class="s-time" type="time" id="reminderTime" value="07:00" aria-label="Daily reminder time" disabled>
+            <button class="sc-chamfer s-switch" type="button" role="switch" id="swReminder" aria-checked="false" aria-label="Daily reminder">OFF</button>
+          </div>
+        </div>
+
+        <!-- 7. Recalibrate scouter -->
+        <div class="s-row">
+          <div class="s-meta">
+            <span class="s-label">Recalibrate scouter</span>
+            <span class="s-sub">30-day cooldown · 18d left</span>
+          </div>
+          <div class="s-ctrl">
+            <button class="sc-chamfer s-action s-action--ghost" type="button" id="recalBtn" disabled aria-label="Recalibrate scouter, 18 days left on cooldown">18D LEFT</button>
+          </div>
+        </div>
+
+        <!-- 8. Cloud backup -->
+        <div class="s-row">
+          <div class="s-meta">
+            <span class="s-label">Cloud backup</span>
+            <span class="s-sub" id="cloudSub">Firebase · Last sync 2m ago</span>
+          </div>
+          <div class="s-ctrl">
+            <button class="sc-chamfer s-action s-action--ghost" type="button" id="cloudBtn" aria-label="Cloud backup status">SYNCED</button>
+          </div>
+        </div>
+
+        <!-- 9. Delete account -->
+        <div class="s-row">
+          <div class="s-meta">
+            <span class="s-label">Delete account</span>
+            <span class="s-sub">Erase cloud &amp; local data</span>
+          </div>
+          <div class="s-ctrl">
+            <button class="sc-chamfer s-action s-action--danger" type="button" id="deleteBtn">DELETE</button>
+          </div>
+        </div>
+      </section>
+
+      <p class="s-status" id="settingsLog" aria-live="polite">All settings saved locally.</p>
+      <p class="s-note">Health disclaimer &amp; privacy policy available inside Scouter legal docs.</p>
+    </div>
+  </main>
+
+  <div class="dialog" id="deleteDialog" role="alertdialog" aria-modal="true" aria-labelledby="delTitle" aria-describedby="delDesc" hidden>
+    <div class="sc-chamfer dialog__panel">
+      <h2 class="dialog__title" id="delTitle">DELETE ACCOUNT?</h2>
+      <p class="dialog__body" id="delDesc">This permanently deletes your cloud profile, set history, and local cache. This action cannot be undone.</p>
+      <div class="dialog__actions">
+        <button class="sc-chamfer sc-btn sc-btn--ghost sc-btn--block" type="button" id="cancelDelete">Cancel</button>
+        <button class="sc-chamfer sc-btn sc-btn--danger sc-btn--block" type="button" id="confirmDelete">Delete forever</button>
+      </div>
+    </div>
+  </div>
+
+  <nav class="sc-nav sc-layer" style="--tabs:3" aria-label="Primary">
+    <a href="#home"><span class="sc-icon" data-sc-icon="home"></span>HOME</a>
+    <a href="#arena"><span class="sc-icon" data-sc-icon="arena"></span>ARENA</a>
+    <a href="#scouter" aria-current="page"><span class="sc-icon" data-sc-icon="scouter"></span>SCOUTER</a>
+  </nav>
+</div>
+
+<script>
+(function () {
+  var log = document.getElementById('settingsLog');
+  var swSound = document.getElementById('swSound');
+  var muteBtn = document.getElementById('muteBtn');
+  var swHaptic = document.getElementById('swHaptic');
+  var swAssist = document.getElementById('swAssist');
+  var swReminder = document.getElementById('swReminder');
+  var reminderTime = document.getElementById('reminderTime');
+  var restDay = document.getElementById('restDay');
+  var cloudBtn = document.getElementById('cloudBtn');
+  var cloudSub = document.getElementById('cloudSub');
+  var deleteBtn = document.getElementById('deleteBtn');
+  var deleteDialog = document.getElementById('deleteDialog');
+  var cancelDelete = document.getElementById('cancelDelete');
+  var confirmDelete = document.getElementById('confirmDelete');
+  var cloudSynced = true;
+
+  function say(msg) { if (log) log.textContent = msg; }
+  function setSwitch(btn, on) {
+    btn.setAttribute('aria-checked', String(on));
+    btn.textContent = on ? 'ON' : 'OFF';
+  }
+  function syncMuteUI(soundOn) {
+    setSwitch(swSound, soundOn);
+    muteBtn.setAttribute('aria-pressed', String(!soundOn));
+    muteBtn.setAttribute('aria-label', soundOn ? 'Mute sound effects' : 'Unmute sound effects');
+    var ic = muteBtn.querySelector('[data-sc-icon]');
+    if (ic && window.Scouter) {
+      ic.setAttribute('data-sc-icon', soundOn ? 'speaker' : 'speaker-off');
+      ic.innerHTML = window.Scouter.icon(soundOn ? 'speaker' : 'speaker-off');
+    }
+    if (window.Scouter) window.Scouter.mute(!soundOn);
+  }
+
+  swSound.addEventListener('click', function () {
+    var next = swSound.getAttribute('aria-checked') !== 'true';
+    syncMuteUI(next);
+    if (next && window.Scouter) window.Scouter.blip(880, 60);
+    say('Sound effects ' + (next ? 'ON' : 'OFF') + ' (follows silent switch).');
+  });
+  muteBtn.addEventListener('click', function () {
+    var next = swSound.getAttribute('aria-checked') !== 'true';
+    syncMuteUI(next);
+    if (next && window.Scouter) window.Scouter.blip(880, 60);
+    say('Sound effects ' + (next ? 'ON' : 'OFF') + '.');
+  });
+
+  [swHaptic, swAssist].forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var next = btn.getAttribute('aria-checked') !== 'true';
+      setSwitch(btn, next);
+      say(btn.getAttribute('aria-label') + ': ' + (next ? 'ON' : 'OFF') + '.');
+    });
+  });
+
+  document.querySelectorAll('.s-seg [role="radio"]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('.s-seg [role="radio"]').forEach(function (b) {
+        b.setAttribute('aria-checked', String(b === btn));
+      });
+      say('Reduced motion set to ' + btn.getAttribute('data-motion') + '.');
+    });
+  });
+
+  restDay.addEventListener('change', function () {
+    say('Rest day set to ' + restDay.value + ' (applies next week).');
+  });
+
+  swReminder.addEventListener('click', function () {
+    var next = swReminder.getAttribute('aria-checked') !== 'true';
+    setSwitch(swReminder, next);
+    reminderTime.disabled = !next;
+    say(next ? 'Daily reminder ON at ' + reminderTime.value + '.' : 'Daily reminder OFF.');
+  });
+  reminderTime.addEventListener('change', function () {
+    say('Daily reminder time set to ' + reminderTime.value + '.');
+  });
+
+  cloudBtn.addEventListener('click', function () {
+    cloudSynced = !cloudSynced;
+    cloudBtn.textContent = cloudSynced ? 'SYNCED' : 'LINK ACCOUNT';
+    cloudSub.textContent = cloudSynced ? 'Firebase · Last sync 2m ago' : 'Guest profile · Local only';
+    say(cloudSynced ? 'Cloud backup synced.' : 'Ready to link Google or Apple account.');
+  });
+
+  function trapFocus(dialog, e) {
+    if (e.key === 'Escape') { closeDialog(); return; }
+    if (e.key !== 'Tab') return;
+    var focusables = Array.prototype.slice.call(dialog.querySelectorAll('button:not([disabled]), [href], input:not([disabled]), select:not([disabled])'));
+    if (!focusables.length) return;
+    var first = focusables[0], last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+  function openDialog() {
+    deleteDialog.hidden = false;
+    cancelDelete.focus();
+  }
+  function closeDialog() {
+    deleteDialog.hidden = true;
+    deleteBtn.focus();
+  }
+  deleteBtn.addEventListener('click', openDialog);
+  cancelDelete.addEventListener('click', function () { closeDialog(); say('Account deletion cancelled.'); });
+  confirmDelete.addEventListener('click', function () { closeDialog(); say('Preview: account & local data deletion requested.'); });
+  deleteDialog.addEventListener('keydown', function (e) { trapFocus(deleteDialog, e); });
+})();
+</script>
+</body></html>
