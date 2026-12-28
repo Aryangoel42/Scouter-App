@@ -1,0 +1,159 @@
+{
+  "name": "Scouter HUD",
+  "version": 1,
+  "colors": {
+    "night-950": "#0b0e14",
+    "night-950-a70": "rgba(11, 14, 20, 0.7)",
+    "night-950-a92": "rgba(11, 14, 20, 0.92)",
+    "night-900": "#141a24",
+    "night-900-a85": "rgba(20, 26, 36, 0.85)",
+    "night-850": "#1c2431",
+    "mist-400": "#8fa3b3",
+    "mint-50": "#e6ffef",
+    "green-500": "#00ff66",
+    "green-500-a50": "rgba(0, 255, 102, 0.5)",
+    "green-500-a04": "rgba(0, 255, 102, 0.04)",
+    "gold-500": "#f3c304",
+    "gold-500-a20": "rgba(243, 195, 4, 0.2)",
+    "crimson-500": "#ff2a54",
+    "crimson-500-a28": "rgba(255, 42, 84, 0.28)",
+    "crimson-500-a22": "rgba(255, 42, 84, 0.22)",
+    "wine-900-a84": "rgba(58, 10, 24, 0.84)",
+    "obsidian": "#0b0e14",
+    "slate": "#141a24",
+    "slate-glass": "rgba(20, 26, 36, 0.85)",
+    "slate-raised": "#1c2431",
+    "scouter-green": "#00ff66",
+    "scouter-green-dim": "rgba(0, 255, 102, 0.5)",
+    "scanline": "rgba(0, 255, 102, 0.04)",
+    "saiyan-gold": "#f3c304",
+    "partial-fill": "rgba(243, 195, 4, 0.2)",
+    "kaioken-crimson": "#ff2a54",
+    "ink": "#e6ffef",
+    "ink-muted": "#8fa3b3",
+    "on-accent": "#0b0e14",
+    "scrim": "rgba(11, 14, 20, 0.7)",
+    "scrim-strong": "rgba(11, 14, 20, 0.92)",
+    "crimson-wash": "rgba(255, 42, 84, 0.28)",
+    "visor-tint": "rgba(255, 42, 84, 0.22)",
+    "visor-deep": "rgba(58, 10, 24, 0.84)",
+    "btn-primary-fill": "#f3c304",
+    "btn-primary-label": "#0b0e14",
+    "btn-ghost-edge": "#00ff66",
+    "btn-danger-fill": "#ff2a54",
+    "card-fill": "rgba(20, 26, 36, 0.85)",
+    "card-edge": "#00ff66",
+    "card-edge-active": "#f3c304",
+    "card-edge-alert": "#ff2a54",
+    "pip-done": "#00ff66",
+    "pip-now": "#f3c304",
+    "pip-fail": "#ff2a54",
+    "pip-empty": "#1c2431",
+    "nav-active": "#f3c304",
+    "nav-idle": "#8fa3b3",
+    "focus-ring": "#e6ffef",
+    "skeleton-base": "#1c2431",
+    "skeleton-sweep": "rgba(0, 255, 102, 0.5)"
+  },
+  "spacing": {
+    "space-1": 4,
+    "space-2": 8,
+    "space-3": 12,
+    "space-4": 16,
+    "space-5": 24,
+    "space-6": 32
+  },
+  "radius": {
+    "radius-none": 0
+  },
+  "bevels": {
+    "bevel-md": 8,
+    "bevel-sm": 4
+  },
+  "strokes": {
+    "stroke-hud": 1.5,
+    "stroke-hair": 1
+  },
+  "scanline": {
+    "scanline-pitch": 4,
+    "scanline-weight": 1
+  },
+  "opacity": {
+    "backdrop-screen": 0.45,
+    "backdrop-panel": 0.9,
+    "backdrop-full": 0.7
+  },
+  "shadow": {
+    "glow-green": "0 0 6px rgba(0, 255, 102, 0.55)",
+    "glow-gold": "0 0 8px rgba(243, 195, 4, 0.6)",
+    "glow-crimson": "0 0 8px rgba(255, 42, 84, 0.6)",
+    "text-glow-green": "0 0 10px rgba(0, 255, 102, 0.45)",
+    "text-glow-gold": "0 0 8px rgba(243, 195, 4, 0.5)"
+  },
+  "typeStyles": {
+    "pixel-display": {
+      "family": "pixel",
+      "fontSize": 20,
+      "lineHeight": 28,
+      "fontWeight": "400"
+    },
+    "pixel-title": {
+      "family": "pixel",
+      "fontSize": 14,
+      "lineHeight": 20,
+      "fontWeight": "400"
+    },
+    "pixel-label": {
+      "family": "pixel",
+      "fontSize": 10,
+      "lineHeight": 16,
+      "fontWeight": "400",
+      "letterSpacing": 0.5
+    },
+    "pixel-micro": {
+      "family": "pixel",
+      "fontSize": 10,
+      "lineHeight": 14,
+      "fontWeight": "400",
+      "letterSpacing": 0.5
+    },
+    "body": {
+      "family": "body",
+      "fontSize": 14,
+      "lineHeight": 20,
+      "fontWeight": "400"
+    },
+    "body-sm": {
+      "family": "body",
+      "fontSize": 12,
+      "lineHeight": 18,
+      "fontWeight": "400"
+    },
+    "telemetry-xl": {
+      "family": "telemetry",
+      "fontSize": 64,
+      "lineHeight": 64,
+      "fontWeight": "700",
+      "letterSpacing": -2
+    },
+    "telemetry-lg": {
+      "family": "telemetry",
+      "fontSize": 28,
+      "lineHeight": 32,
+      "fontWeight": "500"
+    },
+    "telemetry": {
+      "family": "telemetry",
+      "fontSize": 16,
+      "lineHeight": 20,
+      "fontWeight": "500"
+    },
+    "telemetry-sm": {
+      "family": "telemetry",
+      "fontSize": 12,
+      "lineHeight": 16,
+      "fontWeight": "400",
+      "letterSpacing": 0.5
+    }
+  }
+}
