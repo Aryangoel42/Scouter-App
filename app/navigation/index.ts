@@ -1,8 +1,11 @@
 export {
   RootNavigator,
   FirstRunStackNavigator,
+  ArenaStackNavigator,
   MainTabsNavigator,
   ScouterStackNavigator,
+  ScouterTabBar,
+  resolveArenaTabState,
   buildTabBarStyle,
   scouterNavigationTheme,
 } from './RootNavigator';
@@ -21,6 +24,7 @@ export {
   setHasCompletedOnboarding,
 } from './firstRunStorage';
 export type {
+  ArenaStackParamList,
   FirstRunStackParamList,
   MainTabParamList,
   ScouterStackParamList,
