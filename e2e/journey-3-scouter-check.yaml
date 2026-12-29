@@ -1,0 +1,48 @@
+appId: com.scouter.app
+name: "Journey 3 · The Scouter Check and Settings"
+tags:
+  - scouter
+  - settings
+---
+- launchApp
+
+- assertVisible:
+    id: "home-screen"
+
+# 1. Switch to Scouter tab -> verify PowerReading, lifetime totals, BossRadar, Roadmap
+- tapOn:
+    id: "nav-tab-scouter"
+- assertVisible:
+    id: "scouter-power-reading"
+- assertVisible:
+    id: "scouter-stats-card"
+- assertVisible:
+    id: "total-push"
+- assertVisible:
+    id: "total-pull"
+- assertVisible:
+    id: "total-squat"
+- assertVisible:
+    id: "total-rope"
+- assertVisible:
+    id: "scouter-boss-radar"
+- assertVisible:
+    id: "scouter-level-roadmap"
+
+# 2. Open Settings via gear button in Scouter AppBar
+- tapOn:
+    id: "scouter-gear-btn"
+- assertVisible:
+    id: "settings-row-cloud"
+- assertVisible:
+    id: "settings-row-delete"
+
+# 3. Verify Delete account requires confirmation overlay
+- tapOn:
+    id: "settings-delete-btn"
+- assertVisible:
+    id: "delete-confirm-overlay"
+- tapOn:
+    id: "cancel-delete-btn"
+- assertNotVisible:
+    id: "delete-confirm-overlay"

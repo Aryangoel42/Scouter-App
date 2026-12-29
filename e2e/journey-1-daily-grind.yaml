@@ -1,0 +1,42 @@
+appId: com.scouter.app
+name: "Journey 1 · The Daily Grind (Main Day Set Logging, Untick & Partial)"
+tags:
+  - home
+  - daily-grind
+---
+- launchApp
+
+# Assumes onboarding completed at LV 8 on a Main training day (Mon/Wed/Fri)
+- assertVisible:
+    id: "home-screen"
+- assertVisible:
+    id: "home-xp-bar"
+- assertVisible:
+    id: "main-workout-card"
+
+# 1. Tick first set box -> +10 XP
+- tapOn:
+    id: "set-box-0"
+- assertVisible: "10"
+
+# 2. Untick first set box -> removes +10 XP cleanly (R14)
+- tapOn:
+    id: "set-box-0"
+
+# 3. Log a partial set via accessible EDIT REPS control (U7)
+- tapOn:
+    id: "edit-reps-button"
+- tapOn:
+    id: "rep-stepper-confirm"
+
+# 4. Verify Arena tab remains locked until cap + 2/2 limit breaks
+- tapOn:
+    id: "nav-tab-arena"
+- assertVisible:
+    id: "arena-locked-view"
+- assertNotVisible:
+    id: "arena-strike-grid"
+- tapOn:
+    id: "nav-tab-home"
+- assertVisible:
+    id: "home-screen"

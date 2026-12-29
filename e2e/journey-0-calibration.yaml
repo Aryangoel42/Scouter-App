@@ -1,0 +1,48 @@
+appId: com.scouter.app
+name: "Journey 0 · Consent and Scouter Calibration"
+tags:
+  - onboarding
+  - calibration
+---
+- launchApp:
+    clearState: true
+
+# 1. Consent gate (Stage 6.1)
+- assertVisible:
+    id: "consent-screen"
+- assertVisible:
+    id: "consent-analytics-toggle"
+- assertVisible: "OFF"
+- tapOn:
+    id: "consent-continue-button"
+
+# 2. Calibration default LV 8 / 11,280 readout (Stages 6.2-6.3)
+- assertVisible:
+    id: "calibration-screen"
+- assertVisible:
+    id: "vector-card-push"
+- assertVisible:
+    id: "vector-card-pull"
+- assertVisible: "11,280"
+
+# 3. Lock -> Edit Values -> Re-lock -> Enter Time Chamber
+- tapOn:
+    id: "cal-lock-button"
+- assertVisible:
+    id: "cal-edit-button"
+- assertVisible:
+    id: "cal-enter-button"
+- tapOn:
+    id: "cal-edit-button"
+- assertVisible:
+    id: "cal-lock-button"
+- tapOn:
+    id: "cal-lock-button"
+- tapOn:
+    id: "cal-enter-button"
+
+# 4. Lands on Home Day 1 at 0 XP
+- assertVisible:
+    id: "home-screen"
+- assertVisible:
+    id: "day1-banner"

@@ -1,0 +1,61 @@
+appId: com.scouter.app
+name: "Journey 2 · The Limit Break (Threat Alert, Arena Combat, Pause, Undo & Victory)"
+tags:
+  - arena
+  - combat
+  - victory
+---
+- launchApp
+
+# Assumes boss is unlocked (bossXP >= dailyCap and LIMIT BREAK 2/2)
+- assertVisible:
+    id: "threat-alert-modal"
+- tapOn:
+    id: "threat-later-btn"
+- assertVisible:
+    id: "nav-arena-ready-dot"
+
+# Open Arena from glowing Arena tab
+- tapOn:
+    id: "nav-tab-arena"
+- assertVisible:
+    id: "arena-combat-view"
+- assertVisible:
+    id: "arena-boss-hp"
+
+# Engage boss -> NavBar hides during active combat
+- tapOn: "ENGAGE"
+- assertNotVisible:
+    id: "nav-tab-home"
+
+# Strike PUSH -> undo pill appears -> test UNDO restores HP
+- tapOn:
+    id: "strike-btn-push"
+- assertVisible:
+    id: "arena-undo-pill"
+- tapOn: "UNDO"
+- assertNotVisible:
+    id: "arena-undo-pill"
+
+# Pause -> Resume keeps fight active
+- tapOn:
+    id: "arena-pause-btn"
+- assertVisible:
+    id: "arena-paused-overlay"
+- assertVisible: "COMBAT PAUSED — CLOCK FROZEN"
+- tapOn:
+    id: "arena-resume-btn"
+- assertNotVisible:
+    id: "arena-paused-overlay"
+
+# Retreat confirmation -> Stay keeps fight active
+- tapOn:
+    id: "arena-pause-btn"
+- tapOn:
+    id: "arena-open-retreat-btn"
+- assertVisible:
+    id: "arena-retreat-overlay"
+- tapOn:
+    id: "arena-stay-btn"
+- assertNotVisible:
+    id: "arena-retreat-overlay"

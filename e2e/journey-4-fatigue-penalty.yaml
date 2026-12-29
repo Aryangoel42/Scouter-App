@@ -1,0 +1,37 @@
+appId: com.scouter.app
+name: "Journey 4 · The Penalty (Senzu Bean Offer & Fatigue Clear)"
+tags:
+  - fatigue
+  - senzu-bean
+---
+- launchApp
+
+- assertVisible:
+    id: "home-screen"
+
+# Branch A: If Senzu Bean offer is active, decline to verify fatigued state
+- runFlow:
+    when:
+      visible:
+        id: "bean-offer-card"
+    commands:
+      - assertVisible:
+          id: "use-bean-btn"
+      - tapOn:
+          id: "decline-bean-btn"
+
+# Branch B: Fatigued state shows crimson banner + clear card; log 20m cardio clears fatigue
+- assertVisible:
+    id: "fatigue-banner"
+- assertVisible:
+    id: "fatigue-clear-card"
+- tapOn:
+    id: "clear-fatigue-cardio-btn"
+
+# Fatigue cleared confirmation banner restores normal Home
+- assertVisible:
+    id: "fatigue-cleared-banner"
+- tapOn:
+    id: "ack-fatigue-btn"
+- assertNotVisible:
+    id: "fatigue-cleared-banner"
