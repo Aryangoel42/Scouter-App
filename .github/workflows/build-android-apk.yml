@@ -41,11 +41,12 @@ jobs:
         working-directory: app
         run: |
           npx expo prebuild --platform android --non-interactive --no-install
-          echo "android.kotlinVersion=1.9.25" >> android/gradle.properties
+          sed -i 's/1\.9\.24/1.9.25/g' android/build.gradle android/gradle.properties
+          grep -n "kotlinVersion" android/build.gradle android/gradle.properties || true
 
       - name: Build release APK
         working-directory: app/android
-        run: ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a,armeabi-v7a --no-daemon
+        run: ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a,armeabi-v7a -PkotlinVersion=1.9.25 --no-daemon
 
       - name: Prepare and verify APK
         working-directory: app
