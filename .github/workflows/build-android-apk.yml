@@ -39,7 +39,9 @@ jobs:
 
       - name: Expo prebuild (Android)
         working-directory: app
-        run: npx expo prebuild --platform android --non-interactive --no-install
+        run: |
+          npx expo prebuild --platform android --non-interactive --no-install
+          echo "android.kotlinVersion=1.9.25" >> android/gradle.properties
 
       - name: Build release APK
         working-directory: app/android
