@@ -1,5 +1,12 @@
-import React from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import React, { useRef } from 'react';
+import {
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+  type GestureResponderEvent,
+  type LayoutChangeEvent,
+} from 'react-native';
 import { ChamferBox } from './ChamferBox';
 import { bevels, colors, spacing, strokes, textStyles } from './theme';
 
@@ -35,9 +42,32 @@ export function Slider({
   const pct = ((safeVal - min) / span) * 100;
   const mid = Math.round((min + max) / 2);
 
+  const trackWidthRef = useRef<number>(0);
+
   const nudge = (delta: number): void => {
     if (disabled) return;
     onChange(clampValue(safeVal + delta, min, max));
+  };
+
+  const handleTrackLayout = (event: LayoutChangeEvent): void => {
+    trackWidthRef.current = event.nativeEvent.layout.width;
+  };
+
+  const updateFromLocationX = (locationX: number): void => {
+    if (disabled) return;
+    const width = trackWidthRef.current;
+    if (width <= 0) return;
+    const ratio = Math.max(0, Math.min(1, locationX / width));
+    const raw = min + ratio * span;
+    const snapped = Math.round((raw - min) / step) * step + min;
+    const next = clampValue(snapped, min, max);
+    if (next !== safeVal) {
+      onChange(next);
+    }
+  };
+
+  const handleTrackTouch = (event: GestureResponderEvent): void => {
+    updateFromLocationX(event.nativeEvent.locationX);
   };
 
   return (
@@ -93,7 +123,15 @@ export function Slider({
           <Text style={[textStyles.telemetry.style, styles.stepLabel]}>−</Text>
         </Pressable>
 
-        <View style={styles.trackArea}>
+        <View
+          testID="slider-track"
+          onLayout={handleTrackLayout}
+          onStartShouldSetResponder={() => !disabled}
+          onMoveShouldSetResponder={() => !disabled}
+          onResponderGrant={handleTrackTouch}
+          onResponderMove={handleTrackTouch}
+          style={styles.trackArea}
+        >
           <ChamferBox
             bevel={bevels.sm}
             fillColor={colors['slate-raised']}

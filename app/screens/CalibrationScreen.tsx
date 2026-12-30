@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import {
   Banner,
   Button,
@@ -258,7 +259,11 @@ export function CalibrationScreen({
   ] as const;
 
   return (
-    <View testID={testID ?? 'calibration-screen'} style={styles.root}>
+    <SafeAreaView
+      testID={testID ?? 'calibration-screen'}
+      style={styles.root}
+      edges={['top', 'left', 'right']}
+    >
       <ScouterVisor
         state={visorState}
         powerValue={evaluated.power}
@@ -303,8 +308,7 @@ export function CalibrationScreen({
 
           const tierOptions: TierOption[] = vecConfig.tiers.map((t) => ({
             tier: t.tier,
-            label: `T${t.tier}`,
-            subtitle: t.name,
+            label: t.name,
           }));
 
           const unitLabel = vecConfig.unit === 'seconds' ? 's' : 'reps';
@@ -423,7 +427,7 @@ export function CalibrationScreen({
           />
         )}
       </View>
-    </View>
+    </SafeAreaView>
   );
 }
 

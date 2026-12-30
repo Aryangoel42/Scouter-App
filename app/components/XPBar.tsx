@@ -21,7 +21,9 @@ export interface XPBarProps {
 }
 
 export function formatHudNumber(value: number): string {
-  return Math.round(value).toLocaleString('en-US');
+  const rounded = Math.round(value);
+  const sign = rounded < 0 ? '-' : '';
+  return `${sign}${String(Math.abs(rounded)).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}`;
 }
 
 export function computeFilledSegments(

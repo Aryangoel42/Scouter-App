@@ -1,3 +1,4 @@
+import './polyfills';
 import React, { useEffect } from 'react';
 import { AppState, StyleSheet, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';

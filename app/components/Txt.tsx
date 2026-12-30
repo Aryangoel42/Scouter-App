@@ -1,5 +1,5 @@
 import React from 'react';
-import { Text, type StyleProp, type TextProps, type TextStyle } from 'react-native';
+import { Platform, Text, type StyleProp, type TextProps, type TextStyle } from 'react-native';
 import { colors, textStyleByToken } from './theme';
 
 export type TxtVariant = keyof typeof textStyleByToken;
@@ -27,13 +27,18 @@ export function Txt({
   const content =
     uppercase && typeof children === 'string' ? children.toUpperCase() : children;
 
+  const resolvedTokenStyle: TextStyle =
+    Platform.OS === 'android'
+      ? { ...token.style, fontWeight: undefined }
+      : token.style;
+
   return (
     <Text
       {...rest}
       allowFontScaling={token.allowFontScaling}
       maxFontSizeMultiplier={token.maxFontSizeMultiplier}
       style={[
-        token.style,
+        resolvedTokenStyle,
         { color: colors[color] },
         align ? { textAlign: align } : undefined,
         style,

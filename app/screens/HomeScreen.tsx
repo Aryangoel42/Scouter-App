@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import {
   AppBar,
   Backdrop,
@@ -361,12 +362,12 @@ export function HomeScreen({
         source={sceneBackdrop('time-chamber')}
         variant={isFatigued ? 'alert' : 'screen'}
       />
-
-      <AppBar
-        streakDays={stats.streak}
-        senzuBeans={stats.senzuBeans}
-        syncPending={hasPendingWrites}
-      />
+      <SafeAreaView style={styles.safeArea} edges={['top', 'left', 'right']}>
+        <AppBar
+          streakDays={stats.streak}
+          senzuBeans={stats.senzuBeans}
+          syncPending={hasPendingWrites}
+        />
 
       <ScrollView
         style={styles.scroll}
@@ -672,6 +673,7 @@ export function HomeScreen({
           </HudCard>
         ) : null}
       </ScrollView>
+      </SafeAreaView>
 
       {/* Limit Break Bottom Sheet */}
       <BottomSheet
@@ -833,6 +835,9 @@ const styles = StyleSheet.create({
   root: {
     flex: 1,
     backgroundColor: colors.obsidian,
+  },
+  safeArea: {
+    flex: 1,
   },
   loadingWrap: {
     padding: spacing['space-4'],

@@ -1,45 +1,58 @@
 {
-  "expo": {
-    "name": "Scouter",
-    "slug": "scouter",
-    "version": "1.0.0",
-    "orientation": "portrait",
-    "userInterfaceStyle": "dark",
-    "backgroundColor": "#0b0e14",
-    "icon": "./assets/branding/scouter-app-icon-1024.png",
-    "splash": {
-      "image": "./assets/branding/scouter-horizontal-on-dark.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#0b0e14"
-    },
-    "newArchEnabled": true,
-    "ios": {
-      "supportsTablet": false,
-      "bundleIdentifier": "com.scouter.app",
-      "buildNumber": "1"
-    },
-    "android": {
-      "package": "com.scouter.app",
-      "versionCode": 1,
-      "backgroundColor": "#0b0e14",
-      "adaptiveIcon": {
-        "foregroundImage": "./assets/branding/scouter-app-icon-1024.png",
-        "backgroundColor": "#0b0e14"
-      }
-    },
-    "plugins": [
-      [
-        "expo-build-properties",
-        {
-          "ios": {
-            "deploymentTarget": "16.0"
-          },
-          "android": {
-            "minSdkVersion": 29
-          }
-        }
-      ],
-      "expo-font"
-    ]
-  }
+    "expo":  {
+                 "name":  "Scouter",
+                 "slug":  "scouter",
+                 "version":  "1.0.0",
+                 "orientation":  "portrait",
+                 "userInterfaceStyle":  "dark",
+                 "backgroundColor":  "#0b0e14",
+                 "icon":  "./assets/branding/scouter-app-icon-1024.png",
+                 "splash":  {
+                                "image":  "./assets/branding/scouter-horizontal-on-dark.png",
+                                "resizeMode":  "contain",
+                                "backgroundColor":  "#0b0e14"
+                            },
+                 "newArchEnabled":  true,
+                 "ios":  {
+                             "supportsTablet":  false,
+                             "bundleIdentifier":  "com.scouter.app",
+                             "buildNumber":  "1"
+                         },
+                 "android":  {
+                                 "package":  "com.scouter.app",
+                                 "versionCode":  1,
+                                 "backgroundColor":  "#0b0e14",
+                                 "adaptiveIcon":  {
+                                                      "foregroundImage":  "./assets/branding/scouter-app-icon-1024.png",
+                                                      "backgroundColor":  "#0b0e14"
+                                                  }
+                             },
+                 "plugins":  [
+                                 [
+                                     "expo-build-properties",
+                                     {
+                                         "ios":  {
+                                                     "deploymentTarget":  "16.0"
+                                                 },
+                                         "android":  {
+                                                         "minSdkVersion":  29,
+                                                         "kotlinVersion":  "1.9.25"
+                                                     }
+                                     }
+                                 ],
+                                 [
+                                     "expo-font",
+                                     {
+                                         "fonts":  [
+                                                       "./node_modules/@expo-google-fonts/press-start-2p/PressStart2P_400Regular.ttf",
+                                                       "./node_modules/@expo-google-fonts/space-mono/SpaceMono_400Regular.ttf",
+                                                       "./node_modules/@expo-google-fonts/jetbrains-mono/JetBrainsMono_400Regular.ttf",
+                                                       "./node_modules/@expo-google-fonts/jetbrains-mono/JetBrainsMono_500Medium.ttf",
+                                                       "./node_modules/@expo-google-fonts/jetbrains-mono/JetBrainsMono_700Bold.ttf"
+                                                   ]
+                                     }
+                                 ],
+                                 "expo-asset"
+                             ]
+             }
 }

@@ -13,7 +13,7 @@ export interface PowerReadingProps {
 }
 
 function formatPower(n: number): string {
-  return Math.max(0, Math.round(n)).toLocaleString('en-US');
+  return String(Math.max(0, Math.round(n))).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 }
 
 export function PowerReading({

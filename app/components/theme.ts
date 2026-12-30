@@ -1,4 +1,4 @@
-import type { TextStyle } from 'react-native';
+import { Platform, type TextStyle } from 'react-native';
 import resolved from './tokens.resolved.json';
 
 export const colors = resolved.colors;
@@ -66,7 +66,9 @@ function buildTextToken(name: TypeTokenName): ScouterTextToken {
     fontFamily: fontFor(family, def.fontWeight),
     fontSize: def.fontSize,
     lineHeight: def.lineHeight,
-    fontWeight: def.fontWeight as TextStyle['fontWeight'],
+    ...(Platform.OS === 'android'
+      ? {}
+      : { fontWeight: def.fontWeight as TextStyle['fontWeight'] }),
   };
 
   if ('letterSpacing' in def && typeof def.letterSpacing === 'number') {

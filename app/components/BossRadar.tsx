@@ -14,7 +14,7 @@ export interface BossRadarProps {
 }
 
 function fmt(n: number): string {
-  return Math.max(0, Math.round(n)).toLocaleString('en-US');
+  return String(Math.max(0, Math.round(n))).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 }
 
 export function BossRadar({
