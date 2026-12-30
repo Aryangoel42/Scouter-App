@@ -55,7 +55,8 @@ import backdropTournamentShattered from '../assets/art/backdrops/backdrop-tourna
 import backdropEarthCrater from '../assets/art/backdrops/backdrop-earth-crater.webp';
 import backdropReactorRoom from '../assets/art/backdrops/backdrop-reactor-room.webp';
 
-import scouterRef3x from '../assets/art/scouter/scouter-reference@3x.webp';
+// Metro resolves scouter/scouter-reference@3x.webp via the scale-stripped specifier.
+import scouterRef3x from '../assets/art/scouter/scouter-reference.webp';
 import calibrationSil from '../assets/art/scouter/calibration-silhouette.webp';
 
 export interface LevelAssets {
