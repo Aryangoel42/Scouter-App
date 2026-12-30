@@ -33,7 +33,9 @@ jobs:
 
       - name: Install app dependencies
         working-directory: app
-        run: npm ci
+        run: |
+          npm ci
+          npx expo install expo-asset
 
       - name: Expo prebuild (Android)
         working-directory: app
