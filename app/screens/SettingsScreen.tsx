@@ -445,7 +445,13 @@ export function SettingsScreen({
               <Button
                 testID="settings-cloud-btn"
                 variant="ghost"
-                label={accountLinked ? 'Synced' : 'Link account'}
+                label={
+                  accountLinked
+                    ? hasPendingWrites
+                      ? 'Pending'
+                      : 'Synced'
+                    : 'Link account'
+                }
                 onPress={() => {
                   if (conflictSummary) {
                     setConflictVisible(true);

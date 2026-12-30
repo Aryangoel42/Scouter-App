@@ -40,7 +40,9 @@ function padTwo(n: number): string {
 }
 
 function formatNumber(n: number): string {
-  return Math.round(n).toLocaleString('en-US');
+  const rounded = Math.round(n);
+  const sign = rounded < 0 ? '-' : '';
+  return `${sign}${String(Math.abs(rounded)).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}`;
 }
 
 export function ScouterVisor({

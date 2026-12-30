@@ -1,5 +1,6 @@
 import React from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import {
   assetsFor,
   Backdrop,
@@ -70,8 +71,8 @@ export function VictoryScreen({
   return (
     <View testID="victory-screen" style={styles.root}>
       <Backdrop source={levelAssets.backdrop} variant="splash" />
-
-      <ScrollView
+      <SafeAreaView style={styles.safeArea} edges={['top', 'left', 'right']}>
+        <ScrollView
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
       >
@@ -159,6 +160,7 @@ export function VictoryScreen({
           onPress={handleReturn}
         />
       </View>
+      </SafeAreaView>
     </View>
   );
 }
@@ -167,6 +169,9 @@ const styles = StyleSheet.create({
   root: {
     flex: 1,
     backgroundColor: colors.obsidian,
+  },
+  safeArea: {
+    flex: 1,
   },
   scrollContent: {
     padding: spacing['space-4'],

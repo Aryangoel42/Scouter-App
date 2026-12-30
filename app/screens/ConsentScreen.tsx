@@ -5,6 +5,7 @@ import {
   StyleSheet,
   View,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import {
   Button,
   ChamferBox,
@@ -57,7 +58,11 @@ export function ConsentScreen({
   }, [acceptConsent, analyticsOptIn, navigation, onContinue, submitting]);
 
   return (
-    <View testID={testID ?? 'consent-screen'} style={styles.root}>
+    <SafeAreaView
+      testID={testID ?? 'consent-screen'}
+      style={styles.root}
+      edges={['top', 'left', 'right']}
+    >
       <ScrollView
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
@@ -149,7 +154,7 @@ export function ConsentScreen({
           }}
         />
       </View>
-    </View>
+    </SafeAreaView>
   );
 }
 

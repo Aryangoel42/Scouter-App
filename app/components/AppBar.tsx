@@ -67,9 +67,9 @@ export function AppBar({
 
       <View style={styles.right}>
         {syncPending ? (
-          <Txt variant="telemetry-sm" color="ink-muted">
-            LOCAL CACHE · SYNC PENDING
-          </Txt>
+          <View accessible accessibilityLabel="Local cache, sync pending">
+            <Badge label="LOCAL" tone="muted" />
+          </View>
         ) : null}
         {streakDays !== undefined ? (
           <Badge label={`${Math.max(0, Math.round(streakDays))}D`} tone="green" />

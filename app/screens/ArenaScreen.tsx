@@ -8,6 +8,7 @@ import {
   StyleSheet,
   View,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import {
   AppBar,
   assetsFor,
@@ -366,14 +367,14 @@ export function ArenaScreen({
   return (
     <View testID="arena-screen" style={styles.root}>
       <Backdrop source={levelAssets.backdrop} variant="screen" />
-
-      <AppBar
-        testID="arena-app-bar"
-        title="ARENA"
-        syncPending={hasPendingWrites}
-        muted={!settings.soundEnabled}
-        onToggleMute={handleToggleMute}
-      />
+      <SafeAreaView style={styles.safeArea} edges={['top', 'left', 'right']}>
+        <AppBar
+          testID="arena-app-bar"
+          title="ARENA"
+          syncPending={hasPendingWrites}
+          muted={!settings.soundEnabled}
+          onToggleMute={handleToggleMute}
+        />
 
       {isLockedView ? (
         <ScrollView
@@ -566,6 +567,7 @@ export function ArenaScreen({
           ) : null}
         </ScrollView>
       )}
+      </SafeAreaView>
 
       {/* Paused overlay (Stage 6.13 / D2) */}
       <Overlay
@@ -655,6 +657,9 @@ const styles = StyleSheet.create({
   root: {
     flex: 1,
     backgroundColor: colors.obsidian,
+  },
+  safeArea: {
+    flex: 1,
   },
   scrollContent: {
     padding: spacing['space-4'],
